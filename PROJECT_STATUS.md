@@ -1,7 +1,7 @@
 # Project Status — AI-AGENT-SYSTEM
 
 **Last Updated**: 2026-12-28
-**Current Stage**: Documentation Complete · Phase 0 Implemented & Verified (awaiting Ollama download completion & user review before Phase 1)
+**Current Stage**: Documentation Complete · Phase 0 Complete & Verified (awaiting user approval to start Phase 1)
 
 ---
 
@@ -10,7 +10,7 @@
 | Phase | Name | Status | Scope Boundary | Key Deliverable |
 | :--- | :--- | :--- | :--- | :--- |
 | **Doc** | Master Documentation & Blueprint | **Completed** | Blueprint | 25-section Master Doc + 27 supporting docs |
-| **Phase 0** | Environment & LLM Gateway | **Completed (Ollama installing)** | Foundation | Isolated Python 3.12 `uv` `.venv`, LiteLLM Router, fallbacks, structured outputs, 9/9 pytest passing, live OpenRouter smoke test verified |
+| **Phase 0** | Environment & LLM Gateway | **Completed** | Foundation | Isolated Python 3.12 `uv` `.venv`, Ollama `qwen2.5-coder:3b` ONLINE & verified, LiteLLM Router, fallbacks, structured outputs, 9/9 pytest passing, live cloud + local smoke tests passed |
 | **Phase 1** | Core Backend & Execution Foundation | Pending | MVP Core | FastAPI control plane, workspace manager, hardened Docker sandbox, Git tools |
 | **Phase 2** | Agent Orchestration (LangGraph) | Pending | MVP Core | 5 logical roles, `SKILL.md` profiles, Postgres checkpoints, HITL gates, Tree-sitter Repo Map |
 | **Phase 3** | Frontend & Live Monitoring | Pending | **MVP Complete** | Next.js command centre, `@xyflow/react` DAG, SSE streaming, Proof-Backed HITL cards, Motion/3D hub |
