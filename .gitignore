@@ -1,0 +1,36 @@
+# Python & Virtual Environments
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Node / Frontend (Phase 3+)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Local Workspaces & Logs
+workspaces/
+logs/
+*.log
+*.db
+*.sqlite3
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
