@@ -11,7 +11,8 @@ from ai_factory.llm.schemas import ChatMessage, TokenUsage
 
 MESSAGE_OVERHEAD_TOKENS: int = 4
 CONVERSATION_OVERHEAD_TOKENS: int = 3
-_WORD_RE = re.compile(r"[A-Za-z]+|[0-9]+")
+_ALPHA_RE = re.compile(r"[A-Za-z]+")
+_DIGIT_RE = re.compile(r"[0-9]+")
 _CAMEL_RE = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?=[A-Z][a-z]|$)|[A-Z]|[0-9]+")
 _OPERATORS = (
     "...",
@@ -84,7 +85,7 @@ def estimate_text_tokens(text: str) -> int:
                 total += 1.0
                 index += len(operator)
             elif char.isalpha() and char.isascii():
-                match = re.match(r"[A-Za-z]+", text[index:])
+                match = _ALPHA_RE.match(text, index)
                 assert match is not None
                 word = match.group()
                 pieces = _CAMEL_RE.findall(word)
@@ -93,7 +94,7 @@ def estimate_text_tokens(text: str) -> int:
                 )
                 index += len(word)
             elif char.isdigit():
-                match = re.match(r"[0-9]+", text[index:])
+                match = _DIGIT_RE.match(text, index)
                 assert match is not None
                 digits = match.group()
                 total += math.ceil(len(digits) / 3.0)
@@ -145,7 +146,11 @@ def build_token_usage(
     if prompt is not None and completion is not None:
         source = "provider"
         provider_total = _usage_field(raw_usage, "total_tokens")
-        total = provider_total if provider_total is not None else prompt + completion
+        total = (
+            provider_total
+            if provider_total is not None and (provider_total > 0 or prompt + completion == 0)
+            else prompt + completion
+        )
     elif prompt is not None or completion is not None:
         source = "mixed"
         total = None

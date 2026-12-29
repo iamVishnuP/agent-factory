@@ -36,13 +36,17 @@ _SECRET_PATTERNS = (
     re.compile(r"gsk_[0-9A-Za-z\-_]{20,}"),
     re.compile(r"sk-or-v1-[0-9A-Za-z\-_]{20,}"),
     re.compile(r"sk-[0-9A-Za-z\-_]{20,}"),
-    re.compile(r"(?i)(authorization\s*[:=]\s*['\"]?bearer\s+)([^\s'\",;}\]\\]+)"),
+    re.compile(
+        r"(?i)(authorization['\"]?\s*[:=]\s*['\"]?bearer\s+)(?!\[REDACTED\])([^\s'\",;}\]\\]+)"
+    ),
     re.compile(r"(?i)(\bbearer\s+)([A-Za-z0-9\-._~+/]{12,}=*)"),
     re.compile(
         r"(?i)((?:x-goog-api-key|x-api-key|api[-_]?key|access[-_]?token|client[-_]?secret)"
-        r"\s*[:=]\s*['\"]?)([^\s'\",;}\]&\\]+)"
+        r"['\"]?\s*[:=]\s*['\"]?)(?!\[REDACTED\])([^\s'\",;}\]&\\]+)"
     ),
-    re.compile(r"(?i)([?&](?:key|api_key|apikey|token|access_token|secret)=)([^&\s'\"\)\]}]+)"),
+    re.compile(
+        r"(?i)([?&](?:key|api_key|apikey|token|access_token|secret)=)(?!\[REDACTED\])([^&\s'\"\)\]}]+)"
+    ),
 )
 _RECORD_STANDARD_ATTRS = frozenset(logging.makeLogRecord({}).__dict__)
 
@@ -84,11 +88,16 @@ def redact_object(
         result = {}
         for key, item in value.items():
             sensitive = str(key).casefold() in SENSITIVE_KEY_NAMES
-            result[key] = (
-                REDACTED_PLACEHOLDER
-                if sensitive and not isinstance(item, (Mapping, list, tuple, set, frozenset))
-                else redact_object(item, extra_secrets, _depth=_depth + 1, _max_depth=_max_depth)
-            )
+            if sensitive:
+                result[key] = (
+                    type(item)(REDACTED_PLACEHOLDER for _ in item)
+                    if isinstance(item, (list, tuple, set, frozenset))
+                    else REDACTED_PLACEHOLDER
+                )
+            else:
+                result[key] = redact_object(
+                    item, extra_secrets, _depth=_depth + 1, _max_depth=_max_depth
+                )
         return result
     if isinstance(value, list):
         return [
@@ -110,7 +119,7 @@ def redact_object(
 
 
 def redact_exception(exc: BaseException, extra_secrets: Iterable[str] = ()) -> str:
-    """Return a safe exception summary, including any chained exception text."""
+    """Return a safe summary of the exception itself."""
     return redact_secrets(
         "".join(traceback.format_exception_only(type(exc), exc)).strip(), extra_secrets
     )
@@ -124,8 +133,16 @@ class SecretRedactingFilter(logging.Filter):
         self._secrets = tuple(secrets)
 
     def filter(self, record: logging.LogRecord) -> bool:
-        record.msg = redact_object(record.msg, self._secrets)
-        record.args = redact_object(record.args, self._secrets)
+        if isinstance(record.msg, str) and record.args:
+            try:
+                record.msg = redact_secrets(record.getMessage(), self._secrets)
+                record.args = ()
+            except TypeError:
+                record.msg = redact_secrets(record.msg, self._secrets)
+                record.args = redact_object(record.args, self._secrets)
+        else:
+            record.msg = redact_object(record.msg, self._secrets)
+            record.args = redact_object(record.args, self._secrets)
         for name, value in tuple(record.__dict__.items()):
             if name not in _RECORD_STANDARD_ATTRS:
                 record.__dict__[name] = redact_object(value, self._secrets)
@@ -134,7 +151,7 @@ class SecretRedactingFilter(logging.Filter):
                 "".join(traceback.format_exception(*record.exc_info)), self._secrets
             )
             record.exc_info = None
-        if record.exc_text:
+        elif record.exc_text:
             record.exc_text = redact_secrets(record.exc_text, self._secrets)
         return True
 

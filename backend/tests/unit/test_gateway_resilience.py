@@ -113,17 +113,21 @@ async def test_direct_local_calls_are_serialized(alias: ModelAlias) -> None:
 
 @pytest.mark.asyncio
 async def test_cloud_to_local_fallback_calls_are_serialized() -> None:
+    async def delayed_local() -> Any:
+        await asyncio.sleep(0)
+        return completion("ollama/qwen2.5-coder:3b")
+
     router = ScriptedRouter(
         {
             "coder": [StatusError(429) for _ in range(4)],
-            "fast": [completion("groq/llama-3.3-70b-versatile") for _ in range(4)],
+            "fast": [StatusError(429) for _ in range(4)],
+            "openrouter_free": [StatusError(429) for _ in range(4)],
+            "local": [delayed_local for _ in range(4)],
         }
     )
-    # Coder's declared next target is fast; force that target to fail into local.
-    router.scripts["fast"] = deque([StatusError(429) for _ in range(4)])
-    router.scripts["local"] = deque([completion("ollama/qwen2.5-coder:3b") for _ in range(4)])
     gateway, _ = make_gateway(router, **{"LLM_LOCAL_MAX_CONCURRENCY": 1})
     await asyncio.gather(*(gateway.complete(msg(), alias=ModelAlias.CODER) for _ in range(4)))
+    assert router.calls.count("local") == 4
     assert router.peak_local == 1
 
 
@@ -172,6 +176,7 @@ async def test_local_semaphore_releases_before_retry_sleep_and_after_error() -> 
         router=router,
         sleep=lambda _delay: no_sleep(_delay),
     )
+
     # The mock router's active count drops in its finally block before the injected backoff.
     async def check_released(_delay: float) -> None:
         assert router.active_local == 0

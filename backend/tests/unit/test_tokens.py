@@ -55,3 +55,12 @@ def test_merge_token_usage_keeps_exactness_semantics() -> None:
     assert merged.usage_source == "mixed"
     assert merged.prompt_tokens is None and merged.total_tokens is None
     assert merged.estimated_total_tokens == 9
+
+
+def test_zero_provider_total_falls_back_to_component_sum() -> None:
+    usage = build_token_usage(
+        {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 0},
+        [],
+        "",
+    )
+    assert usage.total_tokens == 15

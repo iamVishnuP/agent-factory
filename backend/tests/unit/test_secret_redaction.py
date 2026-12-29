@@ -76,3 +76,42 @@ def test_filter_scrubs_args_extra_and_traceback() -> None:
     assert "dummy-api-value" not in str(record.private_data)
     assert "dummy-key-value" not in (record.exc_text or "")
     assert record.exc_info is None
+
+
+def test_quoted_json_and_python_dict_credentials_are_redacted() -> None:
+    text = """{"api_key": "json-secret-value", "Authorization": "Bearer shorttok"} """
+    python_dict = "{'x-goog-api-key': 'python-secret-value'}"
+    assert "json-secret-value" not in redact_secrets(text)
+    assert "shorttok" not in redact_secrets(text)
+    assert "python-secret-value" not in redact_secrets(python_dict)
+
+
+def test_percent_formatted_messages_and_extras_are_redacted() -> None:
+    record = logging.LogRecord(
+        "test",
+        logging.INFO,
+        __file__,
+        1,
+        "count=%d token=%s",
+        (42, "dummy-token-value"),
+        None,
+    )
+    record.private_data = {"api_key": ["dummy-api-value", "another-secret"]}
+    assert SecretRedactingFilter(["dummy-token-value"]).filter(record)
+    assert record.getMessage() == "count=42 token=[REDACTED]"
+    assert record.private_data["api_key"] == [REDACTED_PLACEHOLDER, REDACTED_PLACEHOLDER]
+
+
+def test_percent_formatted_string_message_redacts_after_interpolation() -> None:
+    record = logging.LogRecord(
+        "test", logging.INFO, __file__, 1, "%s=%s", ("api_key", "dummy-api-value"), None
+    )
+    assert SecretRedactingFilter().filter(record)
+    assert record.getMessage() == "api_key=[REDACTED]"
+
+
+def test_redaction_is_idempotent_for_redacted_values() -> None:
+    value = "?key=dummy-key-value"
+    once = redact_secrets(value)
+    assert once == "?key=[REDACTED]"
+    assert redact_secrets(once) == once

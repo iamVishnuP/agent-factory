@@ -363,7 +363,7 @@ class LLMGateway:
 
         # Named provider-backed fallback targets
         if openrouter_models and s.openrouter_api_key is not None:
-            openrouter_key = s.openrouter_api_key.get_secret_value()
+            openrouter_key = s.openrouter_api_key.get_secret_value().strip()
             for idx, or_model in enumerate(openrouter_models):
                 target_name = "openrouter_free" if idx == 0 else f"openrouter_free_{idx}"
                 entries.append(
@@ -379,7 +379,7 @@ class LLMGateway:
                 openrouter_fallback_names.append(target_name)
 
         if has_gemini and s.gemini_api_key is not None:
-            gemini_key = s.gemini_api_key.get_secret_value()
+            gemini_key = s.gemini_api_key.get_secret_value().strip()
             entries.extend(
                 [
                     {
@@ -424,7 +424,7 @@ class LLMGateway:
                             "model_name": alias.value,
                             "litellm_params": {
                                 "model": openrouter_models[0],
-                                "api_key": s.openrouter_api_key.get_secret_value(),
+                                "api_key": s.openrouter_api_key.get_secret_value().strip(),
                                 "timeout": s.request_timeout_seconds,
                             },
                         }
@@ -441,7 +441,7 @@ class LLMGateway:
                     "model_name": ModelAlias.FAST.value,
                     "litellm_params": {
                         "model": s.groq_fast_model,
-                        "api_key": s.groq_api_key.get_secret_value(),
+                        "api_key": s.groq_api_key.get_secret_value().strip(),
                         "timeout": s.request_timeout_seconds,
                     },
                 }
@@ -456,7 +456,7 @@ class LLMGateway:
                     "model_name": ModelAlias.FAST.value,
                     "litellm_params": {
                         "model": s.gemini_fast_model,
-                        "api_key": s.gemini_api_key.get_secret_value(),
+                        "api_key": s.gemini_api_key.get_secret_value().strip(),
                         "timeout": s.request_timeout_seconds,
                     },
                 }
@@ -470,7 +470,7 @@ class LLMGateway:
                     "model_name": ModelAlias.FAST.value,
                     "litellm_params": {
                         "model": openrouter_models[0],
-                        "api_key": s.openrouter_api_key.get_secret_value(),
+                        "api_key": s.openrouter_api_key.get_secret_value().strip(),
                         "timeout": s.request_timeout_seconds,
                     },
                 }
@@ -811,14 +811,18 @@ class LLMGateway:
 
         for attempt in range(max_attempts):
             try:
-                raw, target, candidate_index, attempt_retries, attempt_failed = (
-                    await self._dispatch_with_fallback(
-                        effective_alias=effective_alias,
-                        payload_messages=payload,
-                        temperature=temperature,
-                        max_tokens=max_tokens,
-                        json_mode=response_model is not None,
-                    )
+                (
+                    raw,
+                    target,
+                    candidate_index,
+                    attempt_retries,
+                    attempt_failed,
+                ) = await self._dispatch_with_fallback(
+                    effective_alias=effective_alias,
+                    payload_messages=payload,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    json_mode=response_model is not None,
                 )
             except LLMGatewayError as exc:
                 total_retries += exc.retry_count
