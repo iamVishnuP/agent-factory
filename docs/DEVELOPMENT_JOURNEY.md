@@ -125,7 +125,7 @@ Technologies are introduced **just-in-time**—only in the phase that genuinely 
 | Phase | Title | Duration (Cum. Wks) | Primary Milestone | Dev 1 Hrs | Dev 2 Hrs | Variance % | Key Technologies Introduced | Branch Name |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
 | **0** | Environment & Provider-Independent LLM Gateway | ✅ Done | Isolated `.venv` + LiteLLM Router + Ollama 3B | — | — | — | `uv`, Python 3.12, LiteLLM, Pydantic v2, pytest, ruff, Ollama `qwen2.5-coder:3b` | `main` (merged) |
-| **0.1** | Final LLM Gateway Stabilization & Two-Developer Planning | 🟡 Pending Final Verification | Concurrency, deterministic resilience, redaction & unified plan | — | — | — | Local semaphore fix, deterministic cooldown tests, token estimator, OpenRouter config, DB-less usage tracker, recursive redaction | `phase/phase-0.1-stabilization-and-journey` |
+| **0.1** | Final LLM Gateway Stabilization & Two-Developer Planning | ✅ Done & Verified | Concurrency, deterministic resilience, redaction & unified plan | — | — | — | Local semaphore fix, deterministic cooldown tests, token estimator, OpenRouter config, DB-less usage tracker, recursive redaction | `phase/phase-0.1-stabilization-and-journey` |
 | **1** | Backend API Foundation, Project Workspaces & Frontend Foundation | 1.5 wk (0 → 1.5) | FastAPI control plane + Next.js shell + CI | 40 h | 40 h | 0.0% | FastAPI, Uvicorn, Node 22 + pnpm, Next.js App Router, React 19, Tailwind v4, shadcn/ui, Motion, TanStack Query, `openapi-typescript`, MSW, Vitest, Playwright, GitHub Actions | `phase/phase-1-api-frontend-foundation` |
 | **2** | Database Architecture & Persistence | 1.5 wk (1.5 → 3.0) | Durable PostgreSQL persistence + Wizard + Schemathesis | 40 h | 40 h | 0.0% | Docker Desktop (WSL2), Docker Compose, PostgreSQL 16 (`pgvector`), SQLAlchemy 2.0 async, `asyncpg`, Alembic, Schemathesis, `react-hook-form` + `zod`, TanStack Table | `phase/phase-2-database-persistence` |
 | **3** | Secure File Operations & Isolated Docker Sandbox | 1.5 wk (3.0 → 4.5) | Path-jailed tools, `SEARCH/REPLACE`, hardened Python sandbox | 41 h | 40 h | 2.4% | Docker SDK for Python, `ai-factory-sandbox:py312`, Git CLI, `SEARCH/REPLACE`, Shiki viewer, diff viewer, ANSI renderer | `phase/phase-3-secure-files-sandbox` |
@@ -176,7 +176,7 @@ All 16 baseline architectural workstreams map cleanly across Phases 1–15 witho
 - **Key capabilities delivered**: Capability-based routing aliases (`reasoning`, `coder`, `fast`, `local`), `CLOUD_FREE` vs. `LOCAL_ONLY` execution modes, Groq 6,000-token prompt promotion guard, structured JSON extraction with corrective retries, Rich CLI diagnostics (`status`, `smoke`), and baseline unit tests (`9/9` passing).
 - **Historical Archive**: [Phase 0 Implementation Plan](archive/PHASE_0_IMPLEMENTATION.md)
 
-### Phase 0.1 — Final LLM Gateway Stabilization & Two-Developer Planning *(Implemented — Pending Final Verification)*
+### Phase 0.1 — Final LLM Gateway Stabilization & Two-Developer Planning *(Completed & Verified)*
 
 - **What was hardened**: Closed all six Phase 0 gateway stability and safety gaps while consolidating project documentation into this unified two-developer plan:
   1. **Target-Level Ollama Concurrency Guard**: Moved fallback traversal into `LLMGateway` so `self._local_semaphore` (`max_concurrency=1`) strictly gates *both* direct `local` calls and `CLOUD_FREE` → `local` fallbacks.
