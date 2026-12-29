@@ -1,6 +1,6 @@
 # RAG & Knowledge Engineering Architecture — AI-AGENT-SYSTEM
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 
 ## 1. Pragmatic Philosophy: Hybrid Code Intelligence
 

@@ -1,3 +1,5 @@
+> [!NOTE] Historical Archive — Superseded by [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md), the current phased execution guide.
+
 # AI-AGENT-SYSTEM — Master Technical Documentation
 
 **Project Name**: AI Software Factory (`AI-AGENT-SYSTEM`)
@@ -11,11 +13,11 @@
 
 This Master Documentation is the authoritative index and complete specification. Detailed deep-dives, schemas, and Mermaid diagrams live in the modular supporting documents below:
 
-- **Architecture**: [System](architecture/SYSTEM_ARCHITECTURE.md) · [Agents](architecture/AGENT_ARCHITECTURE.md) · [LLM Gateway](architecture/LLM_GATEWAY_ARCHITECTURE.md) · [RAG](architecture/RAG_ARCHITECTURE.md) · [Database](architecture/DATABASE_ARCHITECTURE.md) · [Frontend](architecture/FRONTEND_ARCHITECTURE.md) · [Security](architecture/SECURITY_ARCHITECTURE.md)
-- **Design & UX**: [UI/UX Guidelines](design/UI_UX_GUIDELINES.md) · [Design System](design/DESIGN_SYSTEM.md) · [Animation & 3D Strategy](design/ANIMATION_AND_3D_STRATEGY.md)
-- **Development**: [Roadmap](development/DEVELOPMENT_ROADMAP.md) · [Phase 0 Guide](development/PHASE_0_IMPLEMENTATION.md) · [Environment Setup](development/ENVIRONMENT_SETUP.md) · [Contributing](development/CONTRIBUTING.md) · [Git Workflow](development/GIT_WORKFLOW.md)
-- **Research**: [Repository Analysis](research/REPOSITORY_ANALYSIS.md) · [Technology Comparison](research/TECHNOLOGY_COMPARISON.md) · [Free LLM Providers](research/FREE_LLM_PROVIDER_RESEARCH.md) · [Learning Resources](research/LEARNING_RESOURCES.md)
-- **Diagrams**: [System Overview](diagrams/SYSTEM_OVERVIEW.md) · [Agent Workflow](diagrams/AGENT_WORKFLOW.md) · [Database ERD](diagrams/DATABASE_ERD.md) · [LLM Gateway Flow](diagrams/LLM_GATEWAY_FLOW.md)
+- **Architecture**: [System](../architecture/SYSTEM_ARCHITECTURE.md) · [Agents](../architecture/AGENT_ARCHITECTURE.md) · [LLM Gateway](../architecture/LLM_GATEWAY_ARCHITECTURE.md) · [RAG](../architecture/RAG_ARCHITECTURE.md) · [Database](../architecture/DATABASE_ARCHITECTURE.md) · [Frontend](../architecture/FRONTEND_ARCHITECTURE.md) · [Security](../architecture/SECURITY_ARCHITECTURE.md)
+- **Design & UX**: [UI/UX Guidelines](../design/UI_UX_GUIDELINES.md) · [Design System](../design/DESIGN_SYSTEM.md) · [Animation & 3D Strategy](../design/ANIMATION_AND_3D_STRATEGY.md)
+- **Development**: [Roadmap](DEVELOPMENT_ROADMAP.md) · [Phase 0 Guide](PHASE_0_IMPLEMENTATION.md) · [Environment Setup](../reference/ENVIRONMENT_SETUP.md) · [Contributing](../development/CONTRIBUTING.md) · [Git Workflow](../reference/GIT_WORKFLOW.md)
+- **Research**: [Repository Analysis](../research/REPOSITORY_ANALYSIS.md) · [Technology Comparison](../research/TECHNOLOGY_COMPARISON.md) · [Free LLM Providers](../research/FREE_LLM_PROVIDER_RESEARCH.md) · [Learning Resources](../research/LEARNING_RESOURCES.md)
+- **Diagrams**: [System Overview](../diagrams/SYSTEM_OVERVIEW.md) · [Agent Workflow](../diagrams/AGENT_WORKFLOW.md) · [Database ERD](../diagrams/DATABASE_ERD.md) · [LLM Gateway Flow](../diagrams/LLM_GATEWAY_FLOW.md)
 
 ---
 
@@ -94,7 +96,7 @@ AI-AGENT-SYSTEM solves this by combining **deterministic software engineering pr
 
 ## Section 5 — System Architecture
 
-> Deep-dive specs: [SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md) · [SYSTEM_OVERVIEW.md](diagrams/SYSTEM_OVERVIEW.md)
+> Deep-dive specs: [SYSTEM_ARCHITECTURE.md](../architecture/SYSTEM_ARCHITECTURE.md) · [SYSTEM_OVERVIEW.md](../diagrams/SYSTEM_OVERVIEW.md)
 
 The platform follows a **decoupled 3-plane architecture**:
 1. **Presentation Plane (TypeScript / Next.js)**: Renders the AI Command Centre, React Flow workflow graph, Proof-Backed HITL Review Cards, code viewer, and selective 3D hub. Contains **zero** AI/business logic.
@@ -142,7 +144,7 @@ flowchart TB
 
 ## Section 6 — Multi-Agent System
 
-> Deep-dive specs: [AGENT_ARCHITECTURE.md](architecture/AGENT_ARCHITECTURE.md) · [AGENT_WORKFLOW.md](diagrams/AGENT_WORKFLOW.md)
+> Deep-dive specs: [AGENT_ARCHITECTURE.md](../architecture/AGENT_ARCHITECTURE.md) · [AGENT_WORKFLOW.md](../diagrams/AGENT_WORKFLOW.md)
 
 ### 6.1 Why 1 Orchestrator + 5 Logical Roles (Not 9 Separate Agents)
 Every inter-agent handoff is a lossy compression step that increases token consumption and contract drift. We separate **logical roles** (distinct responsibilities in the state machine) from **executing instances** (workers instantiated on demand with `SKILL.md` profiles):
@@ -165,7 +167,7 @@ Every inter-agent handoff is a lossy compression step that increases token consu
 
 ## Section 7 — LLM Engineering
 
-> Deep-dive specs: [LLM_GATEWAY_ARCHITECTURE.md](architecture/LLM_GATEWAY_ARCHITECTURE.md) · [LLM_GATEWAY_FLOW.md](diagrams/LLM_GATEWAY_FLOW.md)
+> Deep-dive specs: [LLM_GATEWAY_ARCHITECTURE.md](../architecture/LLM_GATEWAY_ARCHITECTURE.md) · [LLM_GATEWAY_FLOW.md](../diagrams/LLM_GATEWAY_FLOW.md)
 
 Agents **never** import `google-genai`, `groq`, or `ollama` directly. Every LLM call passes through our internal **`LLMGateway`** wrapping **`litellm.Router`**.
 
@@ -183,7 +185,7 @@ Agents **never** import `google-genai`, `groq`, or `ollama` directly. Every LLM 
 
 ## Section 8 — Free LLM Providers and Models
 
-> Full verified research table & terms: [FREE_LLM_PROVIDER_RESEARCH.md](research/FREE_LLM_PROVIDER_RESEARCH.md)
+> Full verified research table & terms: [FREE_LLM_PROVIDER_RESEARCH.md](../research/FREE_LLM_PROVIDER_RESEARCH.md)
 
 ### Verified Viable $0 Providers (Late 2026)
 1. **Google Gemini API (Free Tier — Primary Cloud)**: No card required; Flash ~5–15 RPM, Pro ~5 RPM / ~100 RPD, ~250K TPM, resets midnight PT; 128K–1M+ context; strong native tool calling & JSON Schema. *Caveat*: Prompts used for training outside EEA/UK/CH—never send secrets.
@@ -201,7 +203,7 @@ Agents **never** import `google-genai`, `groq`, or `ollama` directly. Every LLM 
 
 ## Section 9 — RAG and Knowledge Engineering
 
-> Deep-dive spec: [RAG_ARCHITECTURE.md](architecture/RAG_ARCHITECTURE.md)
+> Deep-dive spec: [RAG_ARCHITECTURE.md](../architecture/RAG_ARCHITECTURE.md)
 
 ### Why We Use **Hybrid Code Intelligence** (Not Naive Code RAG)
 - **For Live Code Navigation**: Use **Tree-sitter AST parsing + NetworkX Personalized PageRank Repo Map** (adapted from Aider) capped at 2,000 tokens. Vector embeddings destroy call-graph structure; Repo Maps preserve exact signatures and imports.
@@ -236,7 +238,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 12 — Frontend and User Experience
 
-> Deep-dive specs: [FRONTEND_ARCHITECTURE.md](architecture/FRONTEND_ARCHITECTURE.md) · [UI_UX_GUIDELINES.md](design/UI_UX_GUIDELINES.md) · [DESIGN_SYSTEM.md](design/DESIGN_SYSTEM.md) · [ANIMATION_AND_3D_STRATEGY.md](design/ANIMATION_AND_3D_STRATEGY.md)
+> Deep-dive specs: [FRONTEND_ARCHITECTURE.md](../architecture/FRONTEND_ARCHITECTURE.md) · [UI_UX_GUIDELINES.md](../design/UI_UX_GUIDELINES.md) · [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) · [ANIMATION_AND_3D_STRATEGY.md](../design/ANIMATION_AND_3D_STRATEGY.md)
 
 ### Selected Frontend Stack (Optimized for Integrated Graphics)
 - **Framework**: Next.js (App Router) + React + TypeScript.
@@ -262,7 +264,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 14 — Database Design
 
-> Deep-dive specs: [DATABASE_ARCHITECTURE.md](architecture/DATABASE_ARCHITECTURE.md) · [DATABASE_ERD.md](diagrams/DATABASE_ERD.md)
+> Deep-dive specs: [DATABASE_ARCHITECTURE.md](../architecture/DATABASE_ARCHITECTURE.md) · [DATABASE_ERD.md](../diagrams/DATABASE_ERD.md)
 
 - **Single Primary Store**: **PostgreSQL 16 + `pgvector`** holds relational metadata (`projects`, `runs`, `tasks`, `artifacts`, `approval_gates`, `llm_call_logs`, `eval_results`), LangGraph `checkpoints`, and `knowledge_chunks` (`vector(384)` + `tsvector`).
 - **Ephemeral Broker**: **Redis 7** handles ARQ job queues and live SSE Pub/Sub events.
@@ -272,7 +274,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 15 — Code Execution and Security
 
-> Deep-dive spec: [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md)
+> Deep-dive spec: [SECURITY_ARCHITECTURE.md](../architecture/SECURITY_ARCHITECTURE.md)
 
 - **Threat Model**: Untrusted LLM-generated code, prompt injection via uploaded docs, infinite loops/fork bombs, host filesystem escape, and API key leakage.
 - **Hardened Docker Sandbox**:
@@ -287,7 +289,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 16 — Technology Stack
 
-> Complete comparison & links: [TECHNOLOGY_COMPARISON.md](research/TECHNOLOGY_COMPARISON.md)
+> Complete comparison & links: [TECHNOLOGY_COMPARISON.md](../research/TECHNOLOGY_COMPARISON.md)
 
 | Technology | Layer | Language | License | Phase Introduced | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -316,7 +318,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 17 — Development Workflow and Collaboration
 
-> Full guides: [TEAM_RESPONSIBILITIES.md](../TEAM_RESPONSIBILITIES.md) · [GIT_WORKFLOW.md](development/GIT_WORKFLOW.md) · [CONTRIBUTING.md](development/CONTRIBUTING.md)
+> Full guides: [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md) · [GIT_WORKFLOW.md](../reference/GIT_WORKFLOW.md) · [CONTRIBUTING.md](../development/CONTRIBUTING.md)
 
 - **Branching**: `main` (protected, always passing tests) ← `develop` ← `feat/<area>-<slug>` / `fix/<area>-<slug>`.
 - **Commits**: Conventional Commits (`feat(llm): add groq rate-limit cooldown`).
@@ -327,7 +329,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 18 — Development Roadmap
 
-> Detailed phase tasks & exit criteria: [DEVELOPMENT_ROADMAP.md](development/DEVELOPMENT_ROADMAP.md) · [PHASE_0_IMPLEMENTATION.md](development/PHASE_0_IMPLEMENTATION.md)
+> Detailed phase tasks & exit criteria: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) · [PHASE_0_IMPLEMENTATION.md](PHASE_0_IMPLEMENTATION.md)
 
 - **Phase 0**: Isolated `uv` env, Ollama `qwen2.5-coder:3b`, LiteLLM Router (Gemini, Groq, Ollama, OpenRouter), fallbacks, structured outputs, unit tests.
 - **Phase 1**: FastAPI control plane, workspace manager, hardened Docker sandbox, Git tools, Postgres setup.
@@ -341,7 +343,7 @@ We evaluate objectively across **4 layers** so every prompt, model, or RAG chang
 
 ## Section 19 — Environment Setup and Developer Guide
 
-> Full Windows automation & troubleshooting guide: [ENVIRONMENT_SETUP.md](development/ENVIRONMENT_SETUP.md)
+> Full Windows automation & troubleshooting guide: [ENVIRONMENT_SETUP.md](../reference/ENVIRONMENT_SETUP.md)
 
 - **Strict Isolation**: `uv` manages Python 3.12 and `.venv` strictly inside the repo. `frontend/node_modules` stays local. Secrets live in `.env` (gitignored), with `.env.example` committed.
 - **Zero-Manual Goal**: ORCA inspects and automates setup steps wherever possible, verifying every tool and model download before proceeding.
@@ -435,7 +437,7 @@ AI-AGENT-SYSTEM/
 
 ## Section 23 — Learning Roadmap
 
-> Curated courses, blogs & newsletters: [LEARNING_RESOURCES.md](research/LEARNING_RESOURCES.md)
+> Curated courses, blogs & newsletters: [LEARNING_RESOURCES.md](../research/LEARNING_RESOURCES.md)
 
 - **Phase 0**: Tokenization, inference APIs, structured outputs, rate-limit backoff, quantization (why 3B Q4 fits 16 GB RAM CPU).
 - **Phase 1**: Agent-Computer Interfaces (ACI), `SEARCH/REPLACE` diffs, Docker isolation primitives (namespaces, cgroups, capabilities).

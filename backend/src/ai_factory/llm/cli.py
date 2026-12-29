@@ -54,8 +54,7 @@ async def _cmd_smoke(gateway: LLMGateway, alias: ModelAlias, structured: bool) -
         ChatMessage(
             role="user",
             content=(
-                "Propose a tiny FastAPI Todo API with project_name, language, "
-                "and 2 REST endpoints."
+                "Propose a tiny FastAPI Todo API with project_name, language, and 2 REST endpoints."
             ),
         )
     ]
@@ -67,9 +66,12 @@ async def _cmd_smoke(gateway: LLMGateway, alias: ModelAlias, structured: bool) -
         max_tokens=256,
     )
     console.print(f"[green]Success![/green] provider={resp.provider} model={resp.model}")
+    actual_tokens = str(resp.usage.total_tokens) if resp.usage.total_tokens is not None else "n/a"
     console.print(
-        f"latency={resp.latency_ms}ms tokens={resp.usage.total_tokens} "
-        f"fallback={resp.fallback_used} retries={resp.structured_retries}"
+        f"latency={resp.latency_ms}ms usage_source={resp.usage.usage_source} "
+        f"actual_tokens={actual_tokens} estimated_tokens={resp.usage.estimated_total_tokens} "
+        f"fallback_used={resp.fallback_used} retry_count={resp.retry_count} "
+        f"structured_retries={resp.structured_retries}"
     )
     if resp.parsed is not None:
         console.print(resp.parsed.model_dump())

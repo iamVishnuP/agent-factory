@@ -24,12 +24,43 @@ class ChatMessage(BaseModel):
     content: str = Field(min_length=1)
 
 
-class TokenUsage(BaseModel):
-    """Normalized token consumption metrics returned by any provider."""
+UsageSource = Literal["provider", "estimated", "mixed"]
 
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
-    total_tokens: int = 0
+
+class TokenUsage(BaseModel):
+    """Normalized token metrics distinguishing provider counts from estimates."""
+
+    usage_source: UsageSource = "estimated"
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    total_tokens: int | None = None
+    estimated_prompt_tokens: int = 0
+    estimated_completion_tokens: int = 0
+    estimated_total_tokens: int = 0
+
+    @property
+    def is_estimated(self) -> bool:
+        return self.usage_source != "provider"
+
+    @property
+    def effective_prompt_tokens(self) -> int:
+        return (
+            self.prompt_tokens if self.prompt_tokens is not None else self.estimated_prompt_tokens
+        )
+
+    @property
+    def effective_completion_tokens(self) -> int:
+        return (
+            self.completion_tokens
+            if self.completion_tokens is not None
+            else self.estimated_completion_tokens
+        )
+
+    @property
+    def effective_total_tokens(self) -> int:
+        if self.total_tokens is not None:
+            return self.total_tokens
+        return self.effective_prompt_tokens + self.effective_completion_tokens
 
 
 class LLMResponse[T: BaseModel](BaseModel):
@@ -44,7 +75,9 @@ class LLMResponse[T: BaseModel](BaseModel):
     usage: TokenUsage = Field(default_factory=TokenUsage)
     latency_ms: int = 0
     fallback_used: bool = False
+    retry_count: int = 0
     structured_retries: int = 0
+    failed_targets: list[str] = Field(default_factory=list)
 
 
 class ProviderStatus(BaseModel):

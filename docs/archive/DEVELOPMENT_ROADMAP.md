@@ -1,6 +1,8 @@
+> [!NOTE] Historical Archive — Superseded by [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md), the current phased execution guide.
+
 # Development Roadmap — AI-AGENT-SYSTEM
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
 
 ## MVP vs. Advanced Scope Boundary
 - **Phases 0–3 = Core MVP**: End-to-end multi-agent AI Software Factory with $0 LLM Gateway, hardened Docker sandbox, 5-role LangGraph orchestrator, HITL gates, and live Next.js Command Centre generating verified **Python + FastAPI** applications.

@@ -1,6 +1,6 @@
 # Database Architecture — AI-AGENT-SYSTEM
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 > Diagram: [DATABASE_ERD.md](../diagrams/DATABASE_ERD.md)
 
 ## 1. Storage Strategy (Minimal Operational Footprint)
