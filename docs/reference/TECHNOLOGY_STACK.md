@@ -16,21 +16,21 @@ Every technology in AI-AGENT-SYSTEM is chosen against three non-negotiable const
 | :--- | :--- | :--- | :--- | :--- |
 | **Python Runtime & Env** | **Python 3.12 + `uv`** | Phase 0 | Fast deterministic lockfiles (`uv.lock`), isolated `backend/.venv`, modern typing | Global `pip`, Conda, Poetry |
 | **LLM Gateway** | **LiteLLM Router + Gateway Dispatch** | Phase 0 / 0.1 | Provider-agnostic capability aliases (`reasoning`, `coder`, `fast`, `local`), explicit cooldowns & fallbacks, zero vendor lock-in | Direct vendor SDK coupling |
-| **Agent Orchestrator** | **LangGraph (`StateGraph`)** | Phase 2 | Explicit stateful graph, durable `AsyncPostgresSaver` checkpoints, native `interrupt()` HITL | CrewAI (autonomous drift), MS Agent Framework (heavy), OpenAI Agents SDK |
-| **Agent Nodes & Contracts** | **PydanticAI + Pydantic v2** | Phase 0 / 2 | Type-safe agent outputs, structured validation retries, clean MCP compatibility | Untyped `dict[str, Any]` payloads |
+| **Agent Orchestrator** | **LangGraph (`StateGraph`)** | Phase 4 | Explicit stateful graph, durable `AsyncPostgresSaver` checkpoints, native `interrupt()` HITL | CrewAI (autonomous drift), MS Agent Framework (heavy), OpenAI Agents SDK |
+| **Agent Nodes & Contracts** | **PydanticAI + Pydantic v2** | Phase 0 / 5 | Type-safe agent outputs, structured validation retries, clean MCP compatibility (PydanticAI conditional on Phase 5 spike) | Untyped `dict[str, Any]` payloads |
 | **Backend API** | **FastAPI + Uvicorn** | Phase 1 | Async-first, native Pydantic v2 OpenAPI generation, clean SSE streaming | Flask, Django |
-| **Background Queue & Pub/Sub** | **Redis 7 + ARQ** | Phase 3 | Lightweight async worker queue + real-time SSE event fan-out | Celery (heavy broker/worker footprint) |
-| **Database & Hybrid RAG** | **PostgreSQL 16 + `pgvector` + `tsvector` + RRF** | Phase 1 / 5 | Single ACID database for app state, LangGraph checkpoints, HNSW vectors, and lexical search | Chroma (weak hybrid search), Qdrant/LanceDB (extra service not needed yet) |
-| **Local Embeddings** | **`fastembed` (`BAAI/bge-small-en-v1.5`)** | Phase 5 | Fast ONNX CPU embeddings (384-dim), $0 cost, runs offline without GPU | Paid OpenAI embeddings, heavy PyTorch stack |
-| **Code Intelligence** | **Tree-sitter + NetworkX PageRank Repo Map** | Phase 1 | Structural symbol/reference map capped at 2,000 tokens without wasting context | Raw full-repo file stuffing |
-| **Execution Sandbox** | **Hardened Docker (`ai-factory-sandbox:py312`)** | Phase 1 | Real `pytest` / `ruff` / `mypy` execution with `--network=none`, non-root user, resource limits | Host `subprocess` execution |
-| **Observability** | **OpenTelemetry + Arize Phoenix** | Phase 3 | Single lightweight Docker container, OpenInference traces, modular for future Langfuse | Multi-service heavy APM stacks |
-| **Evaluations** | **DeepEval + Ragas** | Phase 6 | Automated `pytest`-compatible agent correctness and RAG faithfulness benchmarks | Ad-hoc manual prompt vibes |
-| **Frontend Core** | **Next.js (App Router) + React 19 + Strict TypeScript** | Phase 3 | Clean split-pane command-centre UI, App Router SSR/client boundary, strict typing | Plain SPA without structured routing |
-| **UI & Motion** | **Tailwind CSS v4 + shadcn/ui (Radix) + Motion** | Phase 3 | WCAG 2.1 AA keyboard/ARIA primitives, full code ownership, declarative state motion | Paid component kits |
-| **Workflow Graph** | **`@xyflow/react` + ELK.js** | Phase 3 | Interactive live LangGraph DAG with nested subflow layout | Dagre (unmaintained), Cytoscape.js |
-| **Selective 3D** | **React Three Fiber + Three.js + Drei** | Phase 3 | Main Dashboard hero hub only; clamped `dpr` and reduced-motion SVG fallback | Heavy Spline scenes |
-| **API Type Sync** | **`openapi-typescript`** | Phase 3 | Generates TS interfaces directly from FastAPI `/openapi.json` | Hand-duplicated frontend types |
+| **Background Queue & Pub/Sub** | **Redis 7 + ARQ** | Phase 7 | Lightweight async worker queue + real-time SSE event fan-out | Celery (heavy broker/worker footprint) |
+| **Database & Hybrid RAG** | **PostgreSQL 16 + `pgvector` + `tsvector` + RRF** | Phase 2 / 11 | Single ACID database for app state, LangGraph checkpoints, HNSW vectors, and lexical search | Chroma (weak hybrid search), Qdrant/LanceDB (extra service not needed yet) |
+| **Local Embeddings** | **`fastembed` (`BAAI/bge-small-en-v1.5`)** | Phase 11 | Fast ONNX CPU embeddings (384-dim), $0 cost, runs offline without GPU | Paid OpenAI embeddings, heavy PyTorch stack |
+| **Code Intelligence** | **Tree-sitter + NetworkX PageRank Repo Map** | Phase 6 | Structural symbol/reference map capped at 2,000 tokens without wasting context | Raw full-repo file stuffing |
+| **Execution Sandbox** | **Hardened Docker (`ai-factory-sandbox:py312`)** | Phase 3 | Real `pytest` / `ruff` / `mypy` execution with `--network=none`, non-root user, resource limits (`node22` image added in Phase 10) | Host `subprocess` execution |
+| **Observability** | **OpenTelemetry + Arize Phoenix** | Phase 12 | Single lightweight Docker container, OpenInference traces, modular for future Langfuse | Multi-service heavy APM stacks |
+| **Evaluations** | **DeepEval + Ragas** | Phase 13 | Automated `pytest`-compatible agent correctness and RAG faithfulness benchmarks | Ad-hoc manual prompt vibes |
+| **Frontend Core** | **Next.js (App Router) + React 19 + Strict TypeScript** | Phase 1 | Clean split-pane command-centre UI, App Router SSR/client boundary, strict typing | Plain SPA without structured routing |
+| **UI & Motion** | **Tailwind CSS v4 + shadcn/ui (Radix) + Motion** | Phase 1 | WCAG 2.1 AA keyboard/ARIA primitives, full code ownership, declarative state motion | Paid component kits |
+| **Workflow Graph** | **`@xyflow/react` + ELK.js** | Phase 4 | Interactive live LangGraph DAG with nested subflow layout | Dagre (unmaintained), Cytoscape.js |
+| **Selective 3D** | **React Three Fiber + Three.js + Drei** | Phase 9 | Main Dashboard hero hub only; clamped `dpr` and reduced-motion SVG fallback | Heavy Spline scenes |
+| **API Type Sync** | **`openapi-typescript`** | Phase 1 | Generates TS interfaces directly from FastAPI `/openapi.json` | Hand-duplicated frontend types |
 
 ---
 
@@ -52,14 +52,14 @@ Limits below reflect the verified research snapshot in [FREE_LLM_PROVIDER_RESEAR
 
 ## 3. Target Generated Stack (What the Factory Builds)
 
-- **Phases 1–4A**: **Python 3.12 + FastAPI** backend projects, verified automatically inside the Docker sandbox with `pytest`, `ruff`, and `mypy`.
-- **Phase 4B+**: Full-stack **Python + FastAPI + Next.js** applications across coordinated Git worktrees.
+- **Phases 1–9**: **Python 3.12 + FastAPI** backend projects, verified automatically inside the Docker sandbox with `pytest`, `ruff`, and `mypy`.
+- **Phase 10+**: Full-stack **Python + FastAPI + Next.js** applications across coordinated Git worktrees.
 
 ---
 
 ## 4. Security & Hardware Performance Guardrails
 
-- **Hardened Docker Sandbox (Phase 1+)**: Runs generated code with `--network=none`, `--user 1000:1000`, `--cap-drop=ALL`, `--security-opt=no-new-privileges`, `--read-only`, `--tmpfs /tmp:rw,noexec,nosuid,size=64m`, `--memory=512m`, `--cpus=1.0`, `--pids-limit=64`, and a 60s timeout. Never mounts `/var/run/docker.sock`, host home directories, or `.env`.
+- **Hardened Docker Sandbox (Phase 3+)**: Runs generated code with `--network=none`, `--user 1000:1000`, `--cap-drop=ALL`, `--security-opt=no-new-privileges`, `--read-only`, `--tmpfs /tmp:rw,noexec,nosuid,size=64m`, `--memory=512m`, `--cpus=1.0`, `--pids-limit=64`, and a 60s timeout. Never mounts `/var/run/docker.sock`, host home directories, or `.env`.
 - **16 GB RAM & Intel iGPU Discipline**:
   - Keep `qwen2.5-coder:3b` as the daily local model; never pull 14B/32B local models without a dedicated GPU.
   - Lock `LLM_LOCAL_MAX_CONCURRENCY=1` so parallel agent tasks never thrash CPU threads.

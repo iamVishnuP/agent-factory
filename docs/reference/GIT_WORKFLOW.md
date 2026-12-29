@@ -2,7 +2,7 @@
 
 > **Canonical Reference** · Team Ownership: [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md) · Contributing Rules: [CONTRIBUTING.md](../development/CONTRIBUTING.md) · Execution Plan: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 
-This guide defines the practical GitHub workflow for our 2-developer team (**Developer 1** / Developer A in [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md) and **Developer 2** / Developer B). Commands are written for **Windows PowerShell**.
+This guide defines the practical GitHub workflow for our 2-developer team (**Dev 1** and **Dev 2** in [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md)). Commands are written for **Windows PowerShell**.
 
 ---
 
@@ -13,10 +13,11 @@ This repository uses a **Phase-Branch Integration Model** anchored on `main`, ra
 | Branch Pattern | Purpose | Branched From | Merged Into | Lifetime |
 | :--- | :--- | :--- | :--- | :--- |
 | **`main`** | Always-green, verified milestone releases | — | — (via Phase PR only) | Permanent |
-| **`phase/phase-<XX>-<slug>`** | Integration branch for the active 1–1.5 week phase (e.g., `phase/phase-0.1-stabilization-and-journey`, `phase/phase-01-backend-sandbox`) | `main` | `main` (via verified Phase PR) | 1–2 weeks (1 phase) |
+| **`phase/phase-<N>-<slug>`** | Integration branch for the active 1–2 week phase (e.g., `phase/phase-0.1-stabilization-and-journey`, `phase/phase-1-api-frontend-foundation`) | `main` | `main` (via verified Phase PR) | 1–2 weeks (1 phase) |
 | **`feature/<area>-<slug>`** | Individual developer feature work (e.g., `feature/llm-usage-tracker`, `feature/ui-workflow-dag`) | Active `phase/...` | Active `phase/...` (via PR) | 1–4 days |
 | **`fix/<area>-<slug>`** | Bug fixes & test hardening (e.g., `fix/llm-ollama-semaphore`, `fix/sandbox-timeout`) | Active `phase/...` | Active `phase/...` (via PR) | Hours–2 days |
-| **`docs/<slug>`** | Standalone documentation & ADR updates (e.g., `docs/phase-01-api-contracts`) | Active `phase/...` (or `main` for urgent doc typos) | Active `phase/...` (or `main`) | Hours–2 days |
+| **`test/<area>-<slug>`** | Test corpora, E2E/regression suites & acceptance verification (e.g., `test/red-team-corpus`, `test/mvp-e2e-axe`) | Active `phase/...` | Active `phase/...` (via PR) | Hours–3 days |
+| **`docs/<slug>`** | Standalone documentation & ADR updates (e.g., `docs/phase-1-api-contracts`) | Active `phase/...` (or `main` for urgent doc typos) | Active `phase/...` (or `main`) | Hours–2 days |
 | **`chore/<slug>`** | Tooling, CI, dependency bumps (e.g., `chore/github-actions-ci`) | Active `phase/...` | Active `phase/...` | Hours–1 day |
 
 ### Why Phase Branches Beat a Permanent `develop` Branch for 2 Developers
@@ -33,7 +34,7 @@ Configure protection on `main` under **GitHub Repository -> Settings -> Rules ->
 
 - **Target branch**: `main`
 - **Require a pull request before merging**: **ON** (Required approvals: `1`, Dismiss stale approvals on new pushes: **ON**, Require conversation resolution: **ON**)
-- **Require status checks to pass before merging**: **ON** once GitHub Actions CI is enabled (Require branches up to date: **ON**; checks: `backend-lint`, `backend-test`, plus `frontend-check` starting Phase 3)
+- **Require status checks to pass before merging**: **ON** once GitHub Actions CI is enabled (Require branches up to date: **ON**; checks: `backend-lint`, `backend-test`, plus `frontend-check` starting Phase 1)
 - **Block force pushes**: **ON**
 - **Restrict deletions**: **ON**
 - **Do not allow bypassing**: **ON** once both developers are active
@@ -47,10 +48,10 @@ Configure protection on `main` under **GitHub Repository -> Settings -> Rules ->
 
 ### PR Size & Merge Rules
 
-- **Size target**: Keep PRs **under 400 changed lines** (excluding `uv.lock`, `package-lock.json`, or generated OpenAPI files). Split larger changes into **Contract PR -> Implementation PR -> Tests/Docs PR**.
+- **Size target**: Keep PRs **under 400 changed lines** (excluding `uv.lock`, `pnpm-lock.yaml`, or generated OpenAPI files). Split larger changes into **Contract PR -> Implementation PR -> Tests/Docs PR**.
 - **Draft PRs**: Open a Draft PR early when proposing shared contract changes (`config.py`, Pydantic schemas, API payloads) or tracking a multi-commit phase branch.
 - **Merge strategy**:
-  - `feature/`, `fix/`, `docs/`, `chore/` -> active `phase/...`: **Squash and merge** (delete merged branch).
+  - `feature/`, `fix/`, `test/`, `docs/`, `chore/` -> active `phase/...`: **Squash and merge** (delete merged branch).
   - `phase/...` -> `main`: **Create a merge commit** (or squash with a full milestone summary) once all phase exit criteria pass.
 
 ### Standard PR Description Template
@@ -74,7 +75,7 @@ Save or paste this template when opening PRs (can also be added as `.github/PULL
 - [ ] `uv run ruff check src tests` (0 errors)
 - [ ] `uv run ruff format --check src tests` (formatted)
 - [ ] `uv run pytest -v` (all tests pass; paste count)
-- [ ] Frontend checks (Phase 3+: `npm run lint`, `npx tsc --noEmit`, `npm run build`)
+- [ ] Frontend checks (Phase 1+: `pnpm lint`, `pnpm tsc --noEmit`, `pnpm test`, `pnpm build`)
 - [ ] Checked `git diff --cached --name-only` — zero secrets, `.env`, `.venv`, or `logs/` committed
 ```
 
@@ -97,9 +98,9 @@ When reviewing your partner's PR, verify:
 
 Assign one developer as **Phase Integrator** per phase (alternating: e.g., Developer 1 for odd phases, Developer 2 for even phases):
 
-- **Phase kickoff**: Cuts `phase/phase-XX-<slug>` from up-to-date `main` and pushes it so both developers branch from the same commit.
+- **Phase kickoff**: Cuts `phase/phase-<N>-<slug>` from up-to-date `main` and pushes it so both developers branch from the same commit.
 - **Mid-phase**: Reviews shared contract PRs promptly and keeps the phase branch green.
-- **Phase close**: Runs the full end-to-end phase verification suite, updates `PROJECT_STATUS.md` and [CHANGELOG.md](../../CHANGELOG.md), and opens the `phase/phase-XX-<slug>` -> `main` PR. **The other developer reviews and approves the merge into `main`.**
+- **Phase close**: Runs the full end-to-end phase verification suite, updates `PROJECT_STATUS.md` and [CHANGELOG.md](../../CHANGELOG.md), and opens the `phase/phase-<N>-<slug>` -> `main` PR. **The other developer reviews and approves the merge into `main`.**
 
 ### 3-Step Contract-First Rule for Shared Files
 
@@ -107,7 +108,7 @@ Shared contract files are `backend/src/ai_factory/config.py`, [.env.example](../
 
 1. **Agree & PR first**: Open a small contract PR (< 100 LOC) changing only the schema/interface and docs before coding dependent features.
 2. **Partner sign-off**: The other developer reviews and approves within 24 hours.
-3. **Merge & sync**: Merge into `phase/phase-XX-...`, notify your partner, and both developers merge the updated phase branch into their feature branches before building on top.
+3. **Merge & sync**: Merge into `phase/phase-<N>-...`, notify your partner, and both developers merge the updated phase branch into their feature branches before building on top.
 
 ---
 
@@ -214,17 +215,17 @@ uv run python -m ai_factory.llm.cli status
 uv run python -m ai_factory.llm.cli smoke --alias local --structured
 ```
 
-### Frontend Checks (Phase 3+ — Run from `frontend/`)
+### Frontend Checks (Phase 1+ — Run from `frontend/`)
 
 ```powershell
 cd frontend
-npm run lint
-npx tsc --noEmit
-npm test
-npm run build
+pnpm lint
+pnpm tsc --noEmit
+pnpm test
+pnpm build
 ```
 
-*(When FastAPI endpoints change in Phase 3+, regenerate API types from `/openapi.json` via `openapi-typescript` and commit the updated types.)*
+*(When FastAPI endpoints change in Phase 1+, regenerate API types from `/openapi.json` via `openapi-typescript` and commit the updated types.)*
 
 ---
 
@@ -236,7 +237,7 @@ Never commit any of the following (verify they stay ignored in `.gitignore`):
 | :--- | :--- | :--- |
 | **Environment secrets** | `.env`, `.env.local`, `.env.*.local` | Commit only [.env.example](../../.env.example) with blank placeholders |
 | **API keys & tokens** | `AIza...` (Gemini), `gsk_...` (Groq), `sk-or-v1-...` (OpenRouter), `ghp_`/`gho_`/`github_pat_` (GitHub) | Store only in local `.env` or OS keyring; load via `pydantic.SecretStr` |
-| **Virtual environments** | `.venv/`, `backend/.venv/`, `frontend/node_modules/` | Reproducible via `uv sync` and `npm ci` + lockfiles |
+| **Virtual environments** | `.venv/`, `backend/.venv/`, `frontend/node_modules/` | Reproducible via `uv sync` and `pnpm install --frozen-lockfile` + lockfiles |
 | **Runtime artifacts & logs** | `logs/`, `*.log`, `logs/llm_usage.jsonl`, `workspaces/`, `*.db`, `*.sqlite3` | Local-only; never tracked in Git |
 | **Local scratch & model weights** | Ollama GGUF blobs, `.swarm/`, `.vscode/`, `.idea/` | Keep Ollama in system store; never commit `.swarm/` |
 

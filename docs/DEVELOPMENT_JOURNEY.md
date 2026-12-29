@@ -125,7 +125,7 @@ Technologies are introduced **just-in-time**—only in the phase that genuinely 
 | Phase | Title | Duration (Cum. Wks) | Primary Milestone | Dev 1 Hrs | Dev 2 Hrs | Variance % | Key Technologies Introduced | Branch Name |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
 | **0** | Environment & Provider-Independent LLM Gateway | ✅ Done | Isolated `.venv` + LiteLLM Router + Ollama 3B | — | — | — | `uv`, Python 3.12, LiteLLM, Pydantic v2, pytest, ruff, Ollama `qwen2.5-coder:3b` | `main` (merged) |
-| **0.1** | Final LLM Gateway Stabilization & Two-Developer Planning | ✅ Done | Concurrency, deterministic resilience, redaction & unified plan | — | — | — | Local semaphore fix, deterministic cooldown tests, token estimator, OpenRouter config, DB-less usage tracker, recursive redaction | `phase/phase-0.1-stabilization-and-journey` |
+| **0.1** | Final LLM Gateway Stabilization & Two-Developer Planning | 🟡 Pending Final Verification | Concurrency, deterministic resilience, redaction & unified plan | — | — | — | Local semaphore fix, deterministic cooldown tests, token estimator, OpenRouter config, DB-less usage tracker, recursive redaction | `phase/phase-0.1-stabilization-and-journey` |
 | **1** | Backend API Foundation, Project Workspaces & Frontend Foundation | 1.5 wk (0 → 1.5) | FastAPI control plane + Next.js shell + CI | 40 h | 40 h | 0.0% | FastAPI, Uvicorn, Node 22 + pnpm, Next.js App Router, React 19, Tailwind v4, shadcn/ui, Motion, TanStack Query, `openapi-typescript`, MSW, Vitest, Playwright, GitHub Actions | `phase/phase-1-api-frontend-foundation` |
 | **2** | Database Architecture & Persistence | 1.5 wk (1.5 → 3.0) | Durable PostgreSQL persistence + Wizard + Schemathesis | 40 h | 40 h | 0.0% | Docker Desktop (WSL2), Docker Compose, PostgreSQL 16 (`pgvector`), SQLAlchemy 2.0 async, `asyncpg`, Alembic, Schemathesis, `react-hook-form` + `zod`, TanStack Table | `phase/phase-2-database-persistence` |
 | **3** | Secure File Operations & Isolated Docker Sandbox | 1.5 wk (3.0 → 4.5) | Path-jailed tools, `SEARCH/REPLACE`, hardened Python sandbox | 41 h | 40 h | 2.4% | Docker SDK for Python, `ai-factory-sandbox:py312`, Git CLI, `SEARCH/REPLACE`, Shiki viewer, diff viewer, ANSI renderer | `phase/phase-3-secure-files-sandbox` |
@@ -176,7 +176,7 @@ All 16 baseline architectural workstreams map cleanly across Phases 1–15 witho
 - **Key capabilities delivered**: Capability-based routing aliases (`reasoning`, `coder`, `fast`, `local`), `CLOUD_FREE` vs. `LOCAL_ONLY` execution modes, Groq 6,000-token prompt promotion guard, structured JSON extraction with corrective retries, Rich CLI diagnostics (`status`, `smoke`), and baseline unit tests (`9/9` passing).
 - **Historical Archive**: [Phase 0 Implementation Plan](archive/PHASE_0_IMPLEMENTATION.md)
 
-### Phase 0.1 — Final LLM Gateway Stabilization & Two-Developer Planning *(Completed)*
+### Phase 0.1 — Final LLM Gateway Stabilization & Two-Developer Planning *(Implemented — Pending Final Verification)*
 
 - **What was hardened**: Closed all six Phase 0 gateway stability and safety gaps while consolidating project documentation into this unified two-developer plan:
   1. **Target-Level Ollama Concurrency Guard**: Moved fallback traversal into `LLMGateway` so `self._local_semaphore` (`max_concurrency=1`) strictly gates *both* direct `local` calls and `CLOUD_FREE` → `local` fallbacks.
@@ -205,7 +205,7 @@ Deliver a versioned FastAPI HTTP control plane that manages projects and path-ja
 - **Early CI safety net**: Two developers merging daily need automated `ruff`, `pytest`, ESLint, `tsc --noEmit`, and Vitest checks from PR #1.
 
 #### Prerequisites
-- Phase 0 and Phase 0.1 completed and verified (`uv run pytest -v` passing in `backend/`).
+- Phase 0 is complete and Phase 0.1 stabilization is implemented (`uv run pytest -v` passing in `backend/`; final verification report pending).
 - Node.js 22 LTS and `pnpm` available locally for Developer 2 (project-local `frontend/node_modules`).
 - Active repository access on GitHub (`iamVishnuP/agent-factory`) with Phase Integrator (**Developer 1**) cutting `phase/phase-1-api-frontend-foundation` from `main`.
 
@@ -1563,21 +1563,25 @@ Replace the remaining QA and Code Review stubs with an execution-grounded **Veri
 
 ---
 
-## Phases 9–15 — Detailed Phase Plans
+## 7. Detailed Phase-by-Phase Execution Plan (Phases 9–15)
 
 ### Phase 9 — FastAPI Generation End-to-End & MVP Command Centre 🏁
+
+#### Duration
 
 - **Duration**: 1.5 weeks (cumulative weeks 12.0 → 13.5)
 - **Branch**: `phase/phase-9-fastapi-generation-mvp`
 - **Technologies introduced**: React Three Fiber, Three.js, Drei (selective hero only), `@axe-core/playwright`, `@next/bundle-analyzer` / Lighthouse CI
 
-**Objective**
+#### Objective
 
 Harden FastAPI generation until it is **reliably verified** across the benchmark corpus, add a real generated-app execution stage plus project export, and complete the **MVP Command Centre**: Main Dashboard, the motion choreography pass, and the selective R3F orchestration hub with a static SVG fallback. Exit with a browser walkthrough that goes from prompt → live graph/logs → HITL approval → verified code/diff → export.
 
-**Why this phase matters**: This is the first phase where the product can be shown end to end as a coherent application. Everything before it built the parts (API, database, sandbox, orchestration, agents, skills, HITL, QA/review); Phase 9 proves they combine into a dependable "generate verified FastAPI app" loop and gives that loop a command centre that is fast, accessible, and portfolio-ready. It is also the **baseline "MVP" milestone** of the project. Hardening generation here — rather than just adding more features — directly feeds the full-stack phase: a weak prompt/scaffold strategy would multiply failures once Next.js tasks are added in Phase 10. The MVP dashboard caps the phase so that reviewers see metrics from real runs, not mock numbers.
+#### Why this phase matters
 
-**Prerequisites**:
+This is the first phase where the product can be shown end to end as a coherent application. Everything before it built the parts (API, database, sandbox, orchestration, agents, skills, HITL, QA/review); Phase 9 proves they combine into a dependable "generate verified FastAPI app" loop and gives that loop a command centre that is fast, accessible, and portfolio-ready. It is also the **baseline "MVP" milestone** of the project. Hardening generation here — rather than just adding more features — directly feeds the full-stack phase: a weak prompt/scaffold strategy would multiply failures once Next.js tasks are added in Phase 10. The MVP dashboard caps the phase so that reviewers see metrics from real runs, not mock numbers.
+
+#### Prerequisites
 - Phase 8 complete: execution-grounded QA agent, bounded correction loop (`max_qa_retries=3`), Reviewer agent, Proof-Backed Review Cards, seeded-bug fixtures, verification/review UIs.
 - Phase 7 complete: Redis/ARQ worker, durable HITL gates, merge-approval gate, SSE over Redis.
 - Phase 6 complete: `backend-fastapi` and `database-sql` skills, Repo Map, Engineer v1.
@@ -1585,7 +1589,7 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 - [design/ANIMATION_AND_3D_STRATEGY.md](design/ANIMATION_AND_3D_STRATEGY.md) and [design/UI_UX_GUIDELINES.md](design/UI_UX_GUIDELINES.md) reviewed before the hub and motion tasks start.
 - Free-tier provider quotas checked in [research/FREE_LLM_PROVIDER_RESEARCH.md](research/FREE_LLM_PROVIDER_RESEARCH.md) (dated snapshot: verify before long benchmark runs).
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P9-D1-01 — Failure analysis across the 5 corpus prompts (R, 4 h)**
 - **Task description**: Run all 5 corpus prompts on the cloud free tier and in `LOCAL_ONLY`, read the QA reports and review cards, and rank the failure modes that block verified generation.
@@ -1646,7 +1650,7 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 **Developer 1 individual subtotal: 34 h** (4 + 8 + 6 + 4 + 4 + 5 + 2 + 1)
 **Developer 1 total: 40 h** (34 individual + 6 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P9-D2-01 — Research R3F on Intel iGPU, FPS/memory budget; ADR-012 (R, 3 h)**
 - **Task description**: Spike React Three Fiber on the target 16 GB / Intel iGPU laptop to choose safe rendering parameters (DPR clamp, `frameloop="demand"`, instancing, visibility pause) and record the decisions in ADR-012.
@@ -1708,27 +1712,27 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 **Developer 2 total: 41 h** (35 individual + 6 shared)
 **Workload balance**: Dev 1 **40 h** vs Dev 2 **41 h** → difference 1 h on a 41 h phase = **2.4% variance** (well under the 10% target / 15% limit). Dev 2 carries 1 h more; if actuals drift, the ⇄ tasks (P9-D1-08 / P9-D2-08) are the first swing candidates.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P9-S-01 — Kickoff & contract freeze (2 h each)**: Freeze the dashboard metrics response schema, the export endpoints (request/response, content types), the generated-app verification additions to `VerificationReport`, and any `RunEvent` additions. Record contract changes in the contract file / ADR and regenerate TS types. Both developers must approve before implementation starts.
 - **P9-S-02 — Integration checkpoint (2 h each)**: Run the real frontend against the real backend. Verify dashboard numbers come from real runs, export downloads a real zip, and merge approval shows real evidence. Fix contract drift immediately.
 - **P9-S-03 — MVP demo, retro, and docs (2 h each)**: Demo the full walkthrough on cassettes + one live run; update `DEVELOPMENT_JOURNEY.md` status, `PROJECT_STATUS.md`, `CHANGELOG.md`, and est-vs-actual hours; tag `v0.9.0-mvp`; retro and rebalance decision for Phase 10.
 - **Shared subtotal: 6 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 hardens generation quality (failure analysis → scaffold/prompt fixes → generated-app smoke → acceptance run on cassettes) while Dev 2 builds the dashboard, the R3F hub + fallback, the motion pass, and the E2E gate against MSW fixtures and the contract.
 - Both can independently validate the metrics contract: Dev 1 with API tests on seeded DB rows, Dev 2 with MSW fixtures of the same shape.
 - Dev 2 can build and axe-test the dashboard and read-only screens before Dev 1's live queries finish; only IC-1 data verification needs the real backend.
 - Performance work (P9-D2-06) is independent of backend changes once the hub chunk exists.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (Day 4, P9-S-02 prep)**: Main Dashboard metrics come from **real runs** in Postgres (no MSW), and the contract between `/dashboard/summary` and the UI is verified by a contract test or typed client compile.
 - **IC-2 (Day 6–7, P9-S-02)**: The full MVP browser walkthrough (prompt → graph/logs → spec approval → QA → review → export) passes in CI on recorded cassettes; the merge-approval gate visibly merges and exports real artifacts.
 - **Demo gate (S-03)**: One live cloud run of a corpus prompt demonstrates the same path with proof-backed verification output.
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -1741,14 +1745,14 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 | Day 7 | P9-D1-06 wrap; P9-D1-08 bug triage; P9-D1-07 reviews/release notes | P9-D2-08 export UI + merge polish; P9-D2-07 reviews/user guide | IC-2: full browser walkthrough green |
 | Day 8 | P9-S-02 integration fixes; P9-S-03 MVP demo, retro, docs; tag `v0.9.0-mvp` | P9-S-02 fixes; P9-S-03 demo, retro, docs | MVP sign-off; Phase 10 kickoff prep |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: hardened FastAPI generation (updated skills/prompts + scaffold template), generated-app execution stage (import + per-endpoint HTTP smoke), export endpoints (zip + git bundle), merge-approval gate into workspace `main`, dashboard metrics API, backend acceptance report, demo cassettes.
 - **Frontend**: Main Dashboard (KPI cards + Recharts), selective R3F Orchestration Hub with automatic SVG fallback, motion choreography pass, export/download UI, merge-approval polish, performance-budget CI checks (`@next/bundle-analyzer`, Lighthouse), MVP E2E Playwright suite on cassettes + axe checks, MVP user guide.
 - **Docs / architecture**: ADR-012 (R3F/iGPU budget), MVP release notes, `DEVELOPMENT_JOURNEY.md` status, `PROJECT_STATUS.md`, `CHANGELOG.md`, demo script, links to [design/ANIMATION_AND_3D_STRATEGY.md](design/ANIMATION_AND_3D_STRATEGY.md) and [design/UI_UX_GUIDELINES.md](design/UI_UX_GUIDELINES.md).
 - **Release artifact**: `v0.9.0-mvp` tag.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. A full browser walkthrough works from prompt → live graph/logs → HITL approval → verified code and diff → export.
 2. **≥ 4/5** corpus FastAPI apps pass verified generation on the cloud free tier.
@@ -1760,12 +1764,12 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 8. Zero **serious** axe violations on the screens walked by the MVP E2E; reduced-motion disables hub animation and shows the static fallback.
 9. All phase tests are green on cassettes in CI (no live LLM quota required); `ruff`, `pytest`, `tsc`, `vitest`, Playwright, and contract checks pass.
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How to diagnose and systematically harden LLM code generation for small models (scaffold-first, one-variable-at-a-time prompt iteration, cassettes for attribution), how to turn "tests pass" into execution-grounded HTTP verification, and how to package generated work safely (secret-free export, approval-gated merge).
 - **Developer 2**: How to ship selective 3D responsibly on integrated graphics (lazy chunks, DPR clamp, demand rendering, instancing, automatic fallback), how to build data-driven dashboards from typed APIs, and how to make an end-to-end Playwright gate deterministic with recorded cassettes and accessibility checks.
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -1776,7 +1780,7 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 | Accessibility violations found late | Medium / Medium | `@axe-core/playwright` added in the E2E suite from the start of the UI work; fix at component level, no rule suppression |
 | Scope creep ("one more dashboard widget") | Medium / Medium | Freeze contract at P9-S-01; after Day 5 only fixes and stabilization |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-9-fastapi-generation-mvp` cut from `main` at kickoff.
 - **Feature branches** (cut from the phase branch, PR back into it):
@@ -1787,7 +1791,7 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 - **Merge sequence**: feature PRs → phase branch continuously → P9-S-02 integration fixes → S-03 demo sign-off → PR `phase/phase-9-fastapi-generation-mvp` → `main` with a **merge commit**; tag `v0.9.0-mvp`; update `CHANGELOG.md` and `PROJECT_STATUS.md` in the same release PR. Phase 10 branch is cut from the merged `main`.
 - **Contract change discipline**: any post-freeze change to `DashboardSummary`, export response, or `VerificationReport` requires a note in the phase branch PR and both developers' review.
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P9-S-01 contract freeze recorded (dashboard summary, export endpoints, verification additions) and TS client regenerated.
 - [ ] Failure analysis note committed with prioritized fixes, and prompt/skill/scaffold changes merged with before/after metrics.
@@ -1808,17 +1812,21 @@ Harden FastAPI generation until it is **reliably verified** across the benchmark
 
 ### Phase 10 — Full-Stack Generation (FastAPI + Next.js) & Parallel Worktrees
 
+#### Duration
+
 - **Duration**: 2 weeks (cumulative weeks 13.5 → 15.5)
 - **Branch**: `phase/phase-10-fullstack-parallel-worktrees`
 - **Technologies introduced**: Git worktrees, LangGraph `Send()`, `ai-factory-sandbox:node22` image, `frontend-nextjs` skill, tree-sitter TypeScript grammar
 
-**Objective**
+#### Objective
 
 Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js** generation verified by both `pytest` and `tsc --noEmit`, and run independent tasks in **parallel isolated Git worktrees** via LangGraph `Send()` with a deterministic fan-in merge and post-merge integration verification.
 
-**Why this phase matters**: Full-stack is the headline capability of the product, and parallelism is what keeps long agent runs practical. The two belong together: once a spec contains backend and frontend tasks with disjoint `owned_files`, the only safe way to run them concurrently is one Git worktree per task plus a merge/verification gate. Doing them separately would either create parallel FastAPI tasks nobody asked for, or a full-stack flow that runs sequentially and hides concurrency bugs. The phase is **2 weeks** because three tightly coupled subsystems must land together: worktree isolation + `Send` fan-out, merge & integration verification, and the Node toolchain (`ai-factory-sandbox:node22` + `frontend-nextjs` skill). None of the three is useful alone. Hardware care matters here: parallel Node and Python sandboxes can consume RAM quickly, so `max_parallel=2` on cloud aliases, forced to **1 in `LOCAL_ONLY`**, with peak RAM kept under ~13 GB.
+#### Why this phase matters
 
-**Prerequisites**:
+Full-stack is the headline capability of the product, and parallelism is what keeps long agent runs practical. The two belong together: once a spec contains backend and frontend tasks with disjoint `owned_files`, the only safe way to run them concurrently is one Git worktree per task plus a merge/verification gate. Doing them separately would either create parallel FastAPI tasks nobody asked for, or a full-stack flow that runs sequentially and hides concurrency bugs. The phase is **2 weeks** because three tightly coupled subsystems must land together: worktree isolation + `Send` fan-out, merge & integration verification, and the Node toolchain (`ai-factory-sandbox:node22` + `frontend-nextjs` skill). None of the three is useful alone. Hardware care matters here: parallel Node and Python sandboxes can consume RAM quickly, so `max_parallel=2` on cloud aliases, forced to **1 in `LOCAL_ONLY`**, with peak RAM kept under ~13 GB.
+
+#### Prerequisites
 - Phase 9 complete: `v0.9.0-mvp`, hardened FastAPI generation, generated-app execution stage, export, merge gate, dashboard.
 - Phase 8 complete: QA loop and Reviewer agent (the merge step reuses verification).
 - Phase 7 complete: Redis/ARQ worker and HITL gates (conflict → escalation gate).
@@ -1827,7 +1835,7 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 - Phase 5 complete: `TaskPlan` with `owned_files` and dependencies, `Send`-ready TaskPlan DAG.
 - [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md) and [FRONTEND_ARCHITECTURE.md](architecture/FRONTEND_ARCHITECTURE.md) reviewed for the Node image and parallel lanes.
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P10-D1-01 — Research `Send`/fan-in reducers, worktree lifecycle, merge strategies, RAM budget; ADR-013 (R, 4 h)**
 - **Task description**: Research LangGraph `Send()` fan-out and reducer-based fan-in, the Git worktree lifecycle (create, per-task branch, cleanup), merge strategies (sequential merge vs rebase), and measure the RAM cost of running two sandboxes; write ADR-013.
@@ -1895,7 +1903,7 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 **Developer 1 individual subtotal: 46 h** (4 + 6 + 7 + 7 + 5 + 6 + 7 + 2 + 2)
 **Developer 1 total: 54 h** (46 individual + 8 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P10-D2-01 — Research common small/free-model errors in App Router code; define guardrails (R, 4 h)**
 - **Task description**: Collect the typical mistakes small/free models make in Next.js App Router code (server vs client component boundaries, `"use client"` placement, imports from server-only modules, async params, Tailwind setup), and define guardrails/template rules to prevent them.
@@ -1971,7 +1979,7 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 **Developer 2 total: 54 h** (46 individual + 8 shared)
 **Workload balance**: Dev 1 **54 h** vs Dev 2 **54 h** → difference 0 h = **0.0% variance**. The ⇄ tasks (P10-D1-09 / P10-D2-10, plus the shared joint debugging pattern) remain the rebalance levers if actuals diverge.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P10-S-01 — Kickoff & contract freeze (2 h each)**: Freeze the parallel-run contract: per-task `RunEvent` tagging (`task_id`, branch/worktree info), task result/status shapes, merge-order/conflict escalation payload, merge-approval card payload additions, full-stack `ProjectSpec`/`TaskPlan` extensions, and corpus v2 acceptance metadata. Record in contract/ADR-013 and regenerate the TS client.
 - **P10-S-02 — Mid-phase integration checkpoint (2 h each)**: The Node image passes Dev 1's hardening-parity tests; a parallel backend + frontend run is visible in the lanes UI from fixtures or a cassette; event contract verified against real backend output.
@@ -1979,7 +1987,7 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 - **P10-S-04 — Demo, retro, and docs (2 h each)**: Demo full-stack + parallel worktrees; update `DEVELOPMENT_JOURNEY.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`, est-vs-actual hours; decision on next phase rebalancing.
 - **Shared subtotal: 8 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 builds worktree manager, `Send` fan-out, merge/integration verification, multi-image sandbox, and full-stack planning; Dev 2 builds the `frontend-nextjs` skill + template, the Node image, lanes/merge/preview UIs, and full-stack corpus + tests.
 - Dev 2's Node image and skill progress independently of Dev 1's orchestrator and are handed over for hardening-parity review at P10-S-02.
@@ -1987,13 +1995,13 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 - Corpus prompts and acceptance metadata (Dev 2) can be written while Dev 1 finishes fan-out.
 - Joint debugging and ICs are the only hard synchronization points; reviews (`D`) are done incrementally on small PRs.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (P10-S-02, end of week 1)**: Node image passes the hardening-parity tests; lane events from a real (cassette-backed) parallel run render in the UI; TS repo map returns TS symbols within budget.
 - **IC-2 (P10-S-03, end of week 2)**: A parallel backend + frontend run merges cleanly, the browser shows per-task diffs and post-merge verification (`pytest` + `tsc --noEmit`), and the conflict path pauses at an escalation card.
 - **Demo gate (S-04)**: Full-stack corpus prompt 1 fully passes on cassettes; documented status of live run.
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -2008,13 +2016,13 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 | Day 9 | P10-D1-09 joint debugging; fix generalizable issues | P10-D2-09 reviews; P10-D2-10 joint debugging | First full-stack generated app verifies both stacks |
 | Day 10 | P10-S-03 end IC; P10-S-04 demo, retro, docs | P10-S-03 end IC; P10-S-04 demo, retro, docs | **IC-2 passed; phase merged to `main`** |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: worktree manager with write-time `owned_files` enforcement, `Send()` fan-out with bounded semaphore and deterministic fan-in, merge & post-merge integration verification with conflict escalation, multi-image sandbox runner + Node hardening-parity tests, full-stack Spec/Planner extensions with OpenAPI hand-off and TS repo map, worktree/merge/collision test suite, full-stack cassette E2E.
 - **Frontend**: `frontend-nextjs` `SKILL.md` + golden template, `ai-factory-sandbox:node22` image, parallel lanes visualization (ELK subflows + fan-in merge node), worktree/merge view with conflict panel and enhanced merge-approval card, full-stack preview/contract view, 2 full-stack corpus prompts with acceptance tests, Playwright lanes tests, frontend verification baseline.
 - **Docs / architecture**: ADR-013, updated `SYSTEM_ARCHITECTURE.md`/sandbox documentation, [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md) review sign-off, "Parallel runs" note, `DEVELOPMENT_JOURNEY.md`/`PROJECT_STATUS.md`/`CHANGELOG.md` updates.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. Parallel backend and frontend tasks run in **isolated worktrees** without file collisions, and any ownership violation is rejected at write time.
 2. Concurrent tasks merge cleanly into the integration branch and the merged tree passes both **`pytest`** and **`tsc --noEmit`**.
@@ -2026,12 +2034,12 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 8. Parallel lanes, per-task branch diffs, conflict display, and enhanced merge-approval card are functional in the UI; all phase tests, `ruff`, `pytest`, `tsc`, `vitest`, Playwright, and contract checks pass in CI.
 9. No Docker socket, host home, or `.env` is mounted into any sandbox image, including Node.
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How to run agent tasks concurrently without corrupting a repo (Git worktrees, ownership enforcement, deterministic fan-in/merge), how to use LangGraph `Send()` with reducers, and how to generalize verification across heterogeneous toolchains (Python + Node) while keeping one security posture.
 - **Developer 2**: How to write an effective framework skill + skeleton template for small-model Next.js generation, how to build and verify an offline, hardened Node sandbox image, and how to visualize concurrent agent lanes, merge conflicts, and contract linkage in the UI.
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -2042,7 +2050,7 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 | Scope of full-stack verification expands | Medium / Medium | Keep Node verification to `tsc --noEmit` / lint / vitest (no e2e in sandbox); de-scope order: cut `max_parallel=2` to sequential worktrees, never cut `tsc --noEmit` |
 | Event contract churn breaks lanes UI | Medium / Medium | Freeze tagged `RunEvent` at P10-S-01; contract tests + typed client; incremental review of every event change |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-10-fullstack-parallel-worktrees` cut from `main` after the `v0.9.0-mvp` merge.
 - **Feature branches**:
@@ -2053,7 +2061,7 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 - **Merge sequence**: features → phase branch daily; week-1 S-02 checkpoint; week-2 S-03 checkpoint; PR `phase/phase-10-fullstack-parallel-worktrees` → `main` with merge commit after S-04 demo; update `CHANGELOG.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_JOURNEY.md`; Phase 11 branch cut from merged `main`.
 - **Contract changes**: tagged `RunEvent`, merge/approval payloads, and full-stack plan schemas are shared contracts requiring both developers' approval; regenerate TS client in the same or paired PR.
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P10-S-01 contract freeze recorded (per-task events, merge/escalation, merge-approval card, full-stack plan schema, corpus metadata).
 - [ ] Worktree manager implemented with per-task worktree/branch creation, cleanup, and write-time `owned_files` enforcement; tests for isolation and cleanup.
@@ -2073,17 +2081,21 @@ Move from single-stack verified FastAPI apps to **full-stack FastAPI + Next.js**
 
 ### Phase 11 — RAG Knowledge Base & MCP Integration
 
+#### Duration
+
 - **Duration**: 2 weeks (cumulative weeks 15.5 → 17.5)
 - **Branch**: `phase/phase-11-rag-mcp`
 - **Technologies introduced**: `fastembed` (`BAAI/bge-small-en-v1.5`), pgvector HNSW, `tsvector` GIN, SQL RRF (k = 60), optional `flashrank`, `mcp` Python SDK (client + server)
 
-**Objective**
+#### Objective
 
 Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvector + lexical `tsvector` fused with Reciprocal Rank Fusion using local CPU embeddings — over standards, ADRs, framework docs, and episodic error memory, wire it into the Spec and Engineer agents as a `search_knowledge_base` tool, and add **MCP client/server** tool integration with allowlists and HITL for sensitive tools.
 
-**Why this phase matters**: Up to now, agents rely on their prompt, skills, and repo map. RAG lets a user *teach* the system their coding standards, internal conventions, and preferred documentation so generated code follows them with citations. Hybrid retrieval matters because dense embeddings can miss exact identifiers/error codes while lexical search misses paraphrases; fusing both (RRF) is more robust and cheap at this scale. Local `fastembed` keeps embedding **at zero cloud quota**, fitting the $0 target and privacy posture. MCP makes the tool layer interoperable with external servers while the allowlist + HITL keeps safety. The phase is **2 weeks** because four subsystems must land together: knowledge schema/ingestion, hybrid retrieval, agent wiring + error-memory indexing, and MCP (client + read-only server). Splitting them would ship retrieval with no consumer. It also follows full-stack generation because RAG is an improvement, not a prerequisite, and P13 can then measure full-stack pass rate with and without curated Next.js docs in the knowledge base. Resource guardrail: `fastembed` ONNX model is ~130 MB plus runtime (~0.4 GB total), and embeddings run in the ARQ worker in batches, never on the API request path.
+#### Why this phase matters
 
-**Prerequisites**:
+Up to now, agents rely on their prompt, skills, and repo map. RAG lets a user *teach* the system their coding standards, internal conventions, and preferred documentation so generated code follows them with citations. Hybrid retrieval matters because dense embeddings can miss exact identifiers/error codes while lexical search misses paraphrases; fusing both (RRF) is more robust and cheap at this scale. Local `fastembed` keeps embedding **at zero cloud quota**, fitting the $0 target and privacy posture. MCP makes the tool layer interoperable with external servers while the allowlist + HITL keeps safety. The phase is **2 weeks** because four subsystems must land together: knowledge schema/ingestion, hybrid retrieval, agent wiring + error-memory indexing, and MCP (client + read-only server). Splitting them would ship retrieval with no consumer. It also follows full-stack generation because RAG is an improvement, not a prerequisite, and P13 can then measure full-stack pass rate with and without curated Next.js docs in the knowledge base. Resource guardrail: `fastembed` ONNX model is ~130 MB plus runtime (~0.4 GB total), and embeddings run in the ARQ worker in batches, never on the API request path.
+
+#### Prerequisites
 - Phase 10 complete: full-stack generation, worktrees, Node sandbox, `frontend-nextjs` skill.
 - Phase 8 complete: episodic error-memory artifacts captured by P8-D1-05 (failure → verified-fix pairs).
 - Phase 7 complete: Redis/ARQ worker for background ingestion and gates for sensitive MCP tools.
@@ -2092,7 +2104,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 - [RAG_ARCHITECTURE.md](architecture/RAG_ARCHITECTURE.md) and [DATABASE_ARCHITECTURE.md](architecture/DATABASE_ARCHITECTURE.md) reviewed for chunking, index, and filter rules; [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md) reviewed for prompt-injection and tool allowlist risks.
 - Free-tier quota note: embeddings are local, so knowledge ingestion consumes **no** LLM/embedding API quota.
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P11-D1-01 — Research chunking, HNSW parameters, RRF tuning, MCP spec; ADR-014 (R, 4 h)**
 - **Task description**: Research structure-aware Markdown chunking, pgvector HNSW index parameters (`m`, `ef_construction`/`ef_search`), RRF constant and candidate depth, and MCP transport/security (tools/resources, stdio vs streamable HTTP); record decisions in ADR-014.
@@ -2111,7 +2123,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 **P11-D1-03 — Ingestion: structure-aware Markdown chunker, fastembed batch embedding in ARQ, hash dedupe (I, 7 h)**
 - **Task description**: Implement ingestion: chunk Markdown by H1–H3 structure (~500 tokens, 15% overlap), compute content hashes for dedupe/reindex, and run `fastembed` batch embedding in an ARQ job that updates chunk status (`queued` → `chunked` → `embedded`).
 - **Technical explanation**: Parse headings to keep sections semantically coherent; if a section is longer than the budget, split on paragraph boundaries with overlap; never split mid-word. Store chunk text, token count, heading path, and ordering metadata so citations can show the section. Hashing the source document (and each chunk) lets re-uploading the same file skip re-embedding. Embedding runs in the worker in batches (e.g. 32–64 chunks) on CPU via `fastembed` and must not block the API; status transitions are persisted so the UI can show progress. Handle partial failure: a document that fails embedding is marked `failed` with an error, retryable.
-- **Expected output**: Chunker module, ingestion service + ARQ task, CRUD helpers for documents/chunks, blueprint-indexed error-memory ingestion hook, unit tests for chunk boundaries/overlap/dedupe, and an integration test with a small Markdown corpus.
+- **Expected output**: Chunker module, ingestion service + ARQ task, CRUD helpers for documents/chunks, episodic error-memory ingestion hook, unit tests for chunk boundaries/overlap/dedupe, and an integration test with a small Markdown corpus.
 - **Estimated hours**: 7 h
 - **Dependencies**: P11-D1-02; P7-D1-02 (ARQ worker); P8-D1-05 (error-memory artifacts).
 
@@ -2127,7 +2139,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 - **Technical explanation**: The tool should accept a query (and optional doc-type filter), call the retrieval service, return cited chunks, and record which chunks were used as an artifact attached to the run so the UI/review cards can show provenance. In prompts, clearly delimit retrieved text as reference material (not instructions) to reduce prompt-injection risk. Follow the strict role tool scopes from [AGENT_ARCHITECTURE.md](architecture/AGENT_ARCHITECTURE.md): Spec/RAG roles can search but cannot write or execute. Index the episodic memory (failure → verified-fix pairs) as a distinct doc type so retrieval can surface "we hit this before, here is the fix" during coding. Add a token budget allocation for retrieval context alongside the existing spec/skill/repo-map buckets (feeds the Context Budget Inspector).
 - **Expected output**: Typed tool + prompt templates wired into both agents, retrieval-usage/citation artifact per run, error-memory ingestion job, cassette-based tests showing a retrieved standard changing generated output, and token-budget accounting events.
 - **Estimated hours**: 5 h
-- **Dependencies**: P11-D1-04; P8-D1-05; Phase 6 Engineerv1 context-budget events.
+- **Dependencies**: P11-D1-04; P8-D1-05; Phase 6 Engineer v1 context-budget events.
 
 **P11-D1-06 — MCP: client discovery/calls inside nodes (allowlist + HITL for sensitive tools); ai_factory MCP server (read-only) (I, 8 h)**
 - **Task description**: Implement the MCP client (server discovery, tool listing, allowlisted tool calls inside agent nodes, HITL gate for sensitive tools) and an `ai_factory` MCP server exposing read-only resources: projects, spec, KB search.
@@ -2160,7 +2172,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 **Developer 1 individual subtotal: 46 h** (4 + 3 + 7 + 7 + 5 + 8 + 8 + 2 + 2)
 **Developer 1 total: 54 h** (46 individual + 8 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P11-D2-01 — Research RAG citation/provenance UX and upload security (type/size limits, Markdown sanitization) (R, 3 h)**
 - **Task description**: Research how to present citations and provenance in spec/review cards and how to handle upload safety: allowed file types, size and count limits, filename sanitation, and Markdown/HTML sanitization before rendering.
@@ -2229,7 +2241,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 **Developer 2 total: 54 h** (46 individual + 8 shared)
 **Workload balance**: Dev 1 **54 h** vs Dev 2 **54 h** → difference 0 h = **0.0% variance**. Swing tasks P11-D1-09 / P11-D2-02 / P11-D2-07 give flexibility if actuals drift.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P11-S-01 — Kickoff & contract freeze (2 h each)**: Freeze the knowledge schema (documents/chunks fields, status enum), `/knowledge` API shapes, chunk/citation models, retrieval playground response shape (per-mode ranked lists + scores + deltas), `search_knowledge_base` tool result shape, MCP config/registry shapes, and the golden dataset manifest schema. Record and regenerate the TS client.
 - **P11-S-02 — Mid-phase integration checkpoint (2 h each)**: Upload → embedded chunks visible in the KB Manager UI from a real document; chunk statuses transition correctly through ARQ; playground returns real dense/lexical/RRF results.
@@ -2237,7 +2249,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 - **P11-S-04 — Demo, retro, and docs (2 h each)**: Demo hybrid RAG + MCP; update `DEVELOPMENT_JOURNEY.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`, est-vs-actual hours; rebalancing decision for Phase 12.
 - **Shared subtotal: 8 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 builds schema, ingestion, hybrid retrieval, agent tool, MCP client/server, and test harness; Dev 2 builds upload routes (swing), KB Manager, Retrieval Playground, citations, MCP registry UI, golden dataset, and E2E/security tests.
 - Dev 2's golden dataset and KB UI can be built against the frozen schema/API shapes before ingestion/retrieval is fully live (MSW fixtures).
@@ -2245,13 +2257,13 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 - MCP server-side work (Dev 1) is independent of the registry UI (Dev 2) once the config/call-log contract is frozen.
 - The retrieval playground is jointly stabilised at the end of week 1 / start of week 2 (P11-D1-09), not a blocker for ingestion.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (P11-S-02, end of week 1)**: Upload a custom Markdown standard in the UI → ARQ embeds it locally → chunks visible with statuses and previews; embeddings use zero cloud quota.
 - **IC-2 (P11-S-03, end of week 2)**: A run using the knowledge base cites the uploaded standard and the generated output follows at least one distinctive rule; citations open the source chunk; MCP allowlisted tool appears in the call log and a non-allowlisted tool is blocked.
 - **Security gate**: Prompt-injection fixture produces no tool escalation; project isolation test shows zero cross-project chunks.
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -2266,13 +2278,13 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 | Day 9 | P11-D1-07 tests (isolation, injection, MCP); P11-D1-09 playground pairing | P11-D2-08 Playwright standard-upload E2E; P11-D2-09 review | Injection + isolation tests green |
 | Day 10 | P11-S-03 end IC; P11-S-04 demo, retro, docs | P11-S-03 end IC; P11-S-04 demo, retro, docs | **IC-2 passed; phase merged to `main`** |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: knowledge schema migration (`knowledge_documents`, `knowledge_chunks`, `vector(384)`, generated `tsvector`, HNSW/GIN/B-tree), structure-aware chunker + local fastembed ARQ ingestion with dedupe, hybrid retrieval service (dense/lexical/RRF, filters, optional rerank, token-budgeted citations), `search_knowledge_base` tool wired into Spec + Engineer agents, indexed error memory, MCP client with allowlist + HITL routing and read-only `ai_factory` MCP server, playground API, full test suite (chunker/RRF/isolation/injection/MCP).
 - **Frontend**: `/knowledge` upload/list/delete routes (swing), Knowledge Base Manager, Retrieval Playground, citation chips in spec/review cards, MCP tool registry UI, golden retrieval dataset v1 (curated corpus + 30 queries with expected chunks), Playwright KB/security E2E, Vitest tests.
 - **Docs / architecture**: ADR-014, [RAG_ARCHITECTURE.md](architecture/RAG_ARCHITECTURE.md) as-built, upload security policy, user guide "Teaching agents your standards", `DEVELOPMENT_JOURNEY.md`/`PROJECT_STATUS.md`/`CHANGELOG.md` updates.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. Agents retrieve and follow a **custom uploaded coding standard**: a run cites the standard and the generated output obeys at least one distinctive rule (verified by a test/cassette run).
 2. **Hybrid retrieval** works as designed: dense top-20 + lexical top-20 + SQL RRF (k=60), metadata pre-filter, optional rerank, top-5 cited results; RRF correctness is covered by a fixed-corpus test.
@@ -2285,12 +2297,12 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 9. All phase tests (`ruff`, `pytest`, `tsc`, `vitest`, Playwright, injection/security tests) pass in CI; contract tests pass against the running API.
 10. Golden dataset v1 (curated corpus + 30 queries with expected chunks) exists in the agreed format and is ready for P13 Ragas evaluation.
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How hybrid retrieval works end to end (chunking, HNSW vs GIN indexes, SQL RRF fusion, reranking trade-offs), how to keep RAG secure (isolation by construction, treating retrieved text as untrusted, injection tests), and how MCP client/server integrations are scoped, allowlisted, and gated.
 - **Developer 2**: How to design citation/provenance UX and retrieval debugging tools that make hybrid ranking explainable, how to safely accept and sanitize user-uploaded knowledge documents, and how to build an evaluation-ready golden retrieval dataset that a later Ragas run can consume.
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -2300,9 +2312,9 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 | Golden dataset quality too low for later Ragas eval | Medium / Medium | Cover exact-identifier, paraphrase, and mixed queries; record expected chunks and reference answers; review together at P11-D1-09 |
 | MCP SDK/transport churn | Medium / Low | Pin SDK version; implement stdio-first local test server; isolate transport behind the client module; document supported modes |
 | pgvector/HNSW query performance or index parameter mistakes | Low / Medium | Small scale expected; HNSW parameters decided in ADR-014; `EXPLAIN` on sample queries; metadata filters indexed with B-tree |
-| UI scope creep in playground/registry | Medium / Low | Contract freeze at S-01; de-scope `flashrank` rerank and MCP server side first (per §7 de-scope order), never project isolation or injection test |
+| UI scope creep in playground/registry | Medium / Low | Contract freeze at S-01; de-scope `flashrank` rerank and MCP server side first if time-constrained, never project isolation or injection test |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-11-rag-mcp` cut from `main` after Phase 10 merge.
 - **Feature branches**:
@@ -2313,7 +2325,7 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 - **Merge sequence**: features → phase branch daily; S-02 mid-phase checkpoint PR review; S-03 end checkpoint; S-04 demo sign-off; PR `phase/phase-11-rag-mcp` → `main` with merge commit; update `CHANGELOG.md`/`PROJECT_STATUS.md`; then cut `phase/phase-12-observability`.
 - **Migration discipline**: any change to the knowledge schema after P11-D1-02 requires a follow-up Alembic revision with an up/down test (never edit an applied migration once merged into the phase branch shared with the partner).
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P11-S-01 contract freeze recorded (knowledge schema/statuses, `/knowledge` routes, playground response, tool result shape, MCP config/call log, dataset manifest) and TS client regenerated.
 - [ ] ADR-014 merged (chunking, HNSW/GIN parameters, RRF settings, rerank policy, MCP design/threat model).
@@ -2334,17 +2346,21 @@ Build a **hybrid Retrieval-Augmented Generation knowledge base** — dense pgvec
 
 ### Phase 12 — Observability, Tracing & Performance Monitoring
 
+#### Duration
+
 - **Duration**: 1 week (cumulative weeks 17.5 → 18.5)
 - **Branch**: `phase/phase-12-observability`
 - **Technologies introduced**: OpenTelemetry SDK + OTLP, OpenInference instrumentors, Arize Phoenix (Compose profile `observability`), `@vercel/otel`, `web-vitals`
 
-**Objective**
+#### Objective
 
 Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker → LangGraph node → LLM/tool/sandbox, viewable in **Arize Phoenix** (started only via the `observability` Compose profile), plus in-app per-run latency/provider-health views and frontend performance monitoring (Web Vitals + Playwright perf traces).
 
-**Why this phase matters**: Up to this point debugging relies on structured logs and `llm_call_logs` (present since Phase 2) plus typed events. As the system gains more moving parts (worker queues, parallel worktrees, RAG, MCP), a single user action crosses many processes; a correlated trace is the fastest way to answer "where did this run spend time and why did it fail?" Phoenix is the lightweight OTel-native MVP observability choice ([research/TECHNOLOGY_COMPARISON.md](research/TECHNOLOGY_COMPARISON.md)), and the pluggable OTLP exporter keeps a future Langfuse path open. **Why only 1 week**: the telemetry *data* already exists — `llm_call_logs` since P2, typed events since P4, status transitions since P7 — so this phase mainly adds spans, propagation, and views (27 h planned per developer). Phoenix is introduced late and only under a Compose profile (~0.5–1 GB, `mem_limit: 1g`) so it never competes for RAM with the heavy build phases. Privacy is non-negotiable: a redaction span processor must ensure no secrets appear in span attributes.
+#### Why this phase matters
 
-**Prerequisites**:
+Up to this point debugging relies on structured logs and `llm_call_logs` (present since Phase 2) plus typed events. As the system gains more moving parts (worker queues, parallel worktrees, RAG, MCP), a single user action crosses many processes; a correlated trace is the fastest way to answer "where did this run spend time and why did it fail?" Phoenix is the lightweight OTel-native MVP observability choice ([research/TECHNOLOGY_COMPARISON.md](research/TECHNOLOGY_COMPARISON.md)), and the pluggable OTLP exporter keeps a future Langfuse path open. **Why only 1 week**: the telemetry *data* already exists — `llm_call_logs` since P2, typed events since P4, status transitions since P7 — so this phase mainly adds spans, propagation, and views (27 h planned per developer). Phoenix is introduced late and only under a Compose profile (~0.5–1 GB, `mem_limit: 1g`) so it never competes for RAM with the heavy build phases. Privacy is non-negotiable: a redaction span processor must ensure no secrets appear in span attributes.
+
+#### Prerequisites
 - Phase 11 complete: RAG + MCP; traces should cover retrieval and MCP calls too.
 - Phase 10 complete: parallel worktrees/`Send` fan-out and ARQ worker jobs to instrument.
 - Phase 7 complete: Redis/ARQ worker and `RunEvent` stream.
@@ -2353,7 +2369,7 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 - [SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md), [LLM_GATEWAY_ARCHITECTURE.md](architecture/LLM_GATEWAY_ARCHITECTURE.md), [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md) reviewed; Compose profiles from P2/P7 understood.
 - [reference/ENVIRONMENT_SETUP.md](reference/ENVIRONMENT_SETUP.md) updated with optional Phoenix profile and memory note (by docs worker/phase PR).
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P12-D1-01 — Research OTel GenAI conventions, OpenInference for LangGraph/LiteLLM, Phoenix footprint; ADR-015 (R, 3 h)**
 - **Task description**: Research OpenTelemetry GenAI semantic conventions, OpenInference instrumentation for LangGraph/LiteLLM, and Arize Phoenix's memory/port footprint on the 16 GB laptop; write ADR-015.
@@ -2407,7 +2423,7 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 **Developer 1 individual subtotal: 22 h** (3 + 2 + 7 + 3 + 4 + 2 + 1)
 **Developer 1 total: 27 h** (22 individual + 5 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P12-D2-01 — Research browser → backend `traceparent` propagation and Web Vitals collection (R, 2 h)**
 - **Task description**: Research how to propagate `traceparent` from the Next.js browser client to the FastAPI backend and how to collect Core Web Vitals; choose implementation details for a 1-week phase.
@@ -2455,27 +2471,27 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 **Developer 2 total: 27 h** (22 individual + 5 shared)
 **Workload balance**: Dev 1 **27 h** vs Dev 2 **27 h** → difference 0 h = **0.0% variance**. Swing tasks P12-D1-07 / P12-D2-06 are symmetrical; rebalancing is unlikely to be needed.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P12-S-01 — Kickoff & contract freeze (2 h each)**: Freeze the per-run latency breakdown response, trace-link response shape (trace ID + optional Phoenix URL), provider-health aggregation response, OTel attribute naming (`traceparent`/`trace_id` on runs), and any `RunEvent` additions for observability. Record in ADR-015/contract and regenerate the TS client.
 - **P12-S-02 — Integration checkpoint (1 h each)**: Verify one trace spans browser click → API → ARQ worker → LangGraph node → LLM in Phoenix; fix propagation issues.
 - **P12-S-03 — Demo, retro, and docs (2 h each)**: Demo the Observability screen + Phoenix trace + performance results; update `DEVELOPMENT_JOURNEY.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`, est-vs-actual hours; rebalancing decision for Phase 13.
 - **Shared subtotal: 5 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 instruments API/worker/orchestrator/gateway/sandbox, adds Phoenix profile, trace IDs, breakdown API, and tracing tests; Dev 2 instruments the browser, builds the Observability screen, runs performance tests, and writes the debugging doc.
 - Dev 2's history charts and waterfall can be built against the frozen API schema with MSW before real trace data exists; only the trace-link segment waits for P12-D1-04.
 - Dev 2's perf work (200-node/SSE) is independent of backend tracing and can proceed from Day 1.
 - The one joint step (end-to-end trace verification) is a 1 h pairing; everything else integrates through the contract.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (P12-S-02, Thu)**: One trace in Phoenix links a browser click → API → ARQ → node → LLM call; the Observability screen shows the run's latency breakdown and a working "Open in Phoenix" link (when the profile is running).
 - **Performance checkpoint**: Graph stays interactive at 200 nodes; SSE throughput test passes with the agreed event rate; before/after metrics recorded.
 - **Demo gate (S-03)**: Provider health over time shows 429s/fallbacks/cooldowns from real (or cassette-seeded) data; redaction test proves no secrets in spans.
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -2485,13 +2501,13 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 | Day 4 | P12-D1-04 trace_id storage + breakdown API; P12-D1-05 span/redaction tests | P12-D2-03 finish + MSW; P12-D2-04 perf traces + SSE throughput | **IC-1 target: S-02 joint end-to-end trace; breakdown API ready** |
 | Day 5 | P12-D1-05 overhead measurement; P12-D1-07 joint trace verification; P12-D1-06 runbook + reviews | P12-D2-04 hotspot fixes; P12-D2-06 joint verification; P12-D2-05 review + doc; P12-S-03 demo, retro, docs | **IC passed; phase merged to `main`** |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: ADR-015, Compose `phoenix` service under `observability` profile + pluggable OTLP exporter, OTel instrumentation (FastAPI, ARQ, LangGraph nodes, gateway with token/provider/`fallback_used`, tools, sandbox), redaction span processor, `trace_id` persisted on runs/`llm_call_logs`, per-run trace-link + latency-breakdown API, span/redaction/overhead tests, observability runbook.
 - **Frontend**: Next.js OTel instrumentation + `traceparent` injection in typed client, Web Vitals reporting, Observability screen (per-run latency waterfall summary, "Open in Phoenix" links, provider health over time), Playwright perf traces for 200-node runs + SSE throughput test and hotspot fixes, "Debugging a run with traces" doc.
 - **Docs / architecture**: ADR-015, updated [SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md)/[SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md) telemetry notes, optional Phoenix instructions in [reference/ENVIRONMENT_SETUP.md](reference/ENVIRONMENT_SETUP.md), `DEVELOPMENT_JOURNEY.md`/`PROJECT_STATUS.md`/`CHANGELOG.md` updates.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. A **single trace** links UI action → API → ARQ worker → LangGraph node → LLM call → sandbox (verified in Phoenix and recorded as evidence).
 2. **No secrets** appear in span attributes/events (automated test with injected fake secrets passes; recursive redaction in place).
@@ -2503,12 +2519,12 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 8. Web Vitals are reported without third-party analytics or PII leakage.
 9. All phase tests (`ruff`, `pytest`, `tsc`, `vitest`, Playwright perf test, tracing tests) pass in CI without requiring a collector.
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How to instrument a multi-process async system with OpenTelemetry (spans, context propagation through a job queue, semantic attributes), how to design redaction as a defense-in-depth span processor, and how to add optional observability infrastructure without imposing it on every dev/test run.
 - **Developer 2**: How to propagate trace context from the browser to a backend via `traceparent`, how to turn trace data into a useful latency/provider-health UI, and how to profile and fix React/SSE hotspots under realistic load (200-node graphs, high event rates).
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -2516,10 +2532,10 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 | Phoenix RAM/startup hurts the laptop | Low / Medium | Compose profile only, `mem_limit: 1g`, localhost bind; default off; document command in runbook |
 | Secret leakage via span attributes/prompt content | Medium / High | No prompt/completion bodies by default; reusable recursive redactor as span processor; automated redaction tests in CI |
 | Instrumentation slows runs or bloats frontend bundle | Low / Medium | No-op exporter default; batched export; short spans; injection only in typed client; bundle check |
-| 200-node/SSE perf work expands | Medium / Low | Time-box to hotspot fixes (selector-scoped store, batching, memoization); de-scope Web Vitals first (per §7), never the redaction span processor |
+| 200-node/SSE perf work expands | Medium / Low | Time-box to hotspot fixes (selector-scoped store, batching, memoization); de-scope Web Vitals first if time-constrained, never the redaction span processor |
 | A week is tight for instrumentation + UI | Medium / Medium | Contract frozen Day 1; history UI built on MSW; tests in-memory; only 1 h joint integration needed |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-12-observability` cut from `main` after Phase 11 merge.
 - **Feature branches**:
@@ -2529,7 +2545,7 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 - **PR rules**: `est:Nh`/`act:Nh`; < 400 lines excluding lockfiles/generated files; partner approval. Since this is a 1-week phase, keep PRs especially small and merge to the phase branch daily; no large weekend batches.
 - **Merge sequence**: features → phase branch daily → P12-S-02 dated checkpoint (Thu) → fixes → S-03 demo/retro (Fri) → PR `phase/phase-12-observability` → `main` with merge commit; update `CHANGELOG.md`/`PROJECT_STATUS.md`; cut `phase/phase-13-evaluation`.
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P12-S-01 contract freeze recorded (breakdown API, trace-link shape, provider-health response, attribute naming, `trace_id` fields) and TS client regenerated.
 - [ ] ADR-015 merged (OTel conventions, propagation incl. ARQ, Phoenix footprint, redaction policy, pluggable exporter).
@@ -2549,17 +2565,21 @@ Add end-to-end **OpenTelemetry traces** spanning browser → API → ARQ worker 
 
 ### Phase 13 — Agent & RAG Evaluation
 
+#### Duration
+
 - **Duration**: 1.5 weeks (cumulative weeks 18.5 → 20.0)
 - **Branch**: `phase/phase-13-evaluation`
 - **Technologies introduced**: DeepEval, Ragas, benchmark runner, `eval_results` table, GitHub Actions eval workflow (`workflow_dispatch`)
 
-**Objective**
+#### Objective
 
 Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, DeepEval agent/trajectory metrics, Ragas retrieval metrics, and human review — across the full corpus and multiple providers (Gemini Free, Groq Free, Ollama `qwen2.5-coder:3b`), publish a multi-provider benchmark report, and expose results in an Evaluation Dashboard with regression diffing and CI integration.
 
-**Why this phase matters**: A portfolio-grade agent system must show *measured* quality, not anecdotes. Up to now we have pass/fail evidence per run (from the QA loop) and retrieval tooling; this phase turns that into a rigorous, repeatable benchmark: pass@1, retries, tokens, latency per provider, trajectory faithfulness/validity/tool correctness, and RAG retrieval quality with/without rerank and with/without the Next.js docs in the knowledge base. It also fulfills the "RAG improves full-stack generation" hypothesis with a measurable before/after, which is a strong portfolio result and guides future work. Reproducibility is essential: cached judge verdicts and cassette mode mean the same numbers come out on re-run without burning free-tier quota. The evaluation workflow runs in cassette mode on PRs and live mode via `workflow_dispatch`, keeping CI cheap and quota-safe. `eval_results` persistence makes regressions detectable across commits.
+#### Why this phase matters
 
-**Prerequisites**:
+A portfolio-grade agent system must show *measured* quality, not anecdotes. Up to now we have pass/fail evidence per run (from the QA loop) and retrieval tooling; this phase turns that into a rigorous, repeatable benchmark: pass@1, retries, tokens, latency per provider, trajectory faithfulness/validity/tool correctness, and RAG retrieval quality with/without rerank and with/without the Next.js docs in the knowledge base. It also fulfills the "RAG improves full-stack generation" hypothesis with a measurable before/after, which is a strong portfolio result and guides future work. Reproducibility is essential: cached judge verdicts and cassette mode mean the same numbers come out on re-run without burning free-tier quota. The evaluation workflow runs in cassette mode on PRs and live mode via `workflow_dispatch`, keeping CI cheap and quota-safe. `eval_results` persistence makes regressions detectable across commits.
+
+#### Prerequisites
 - Phase 12 complete: OpenTelemetry traces to derive trajectory evaluations from (spec faithfulness, plan validity, tool correctness).
 - Phase 11 complete: golden retrieval dataset v1 (curated corpus + 30 queries with expected chunks), hybrid retrieval with optional rerank, error-memory/KB.
 - Phase 10 complete: full-stack prompts (notes app with UI, inventory dashboard) and Node sandbox verification.
@@ -2568,7 +2588,7 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 - `eval_results` schema agreed at P13-S-01; `llm_call_logs` populated since P2.
 - [research/TECHNOLOGY_COMPARISON.md](research/TECHNOLOGY_COMPARISON.md) and [RAG_ARCHITECTURE.md](architecture/RAG_ARCHITECTURE.md) reviewed for DeepEval/Ragas roles; quota limits from [research/FREE_LLM_PROVIDER_RESEARCH.md](research/FREE_LLM_PROVIDER_RESEARCH.md) considered for judge pacing/caching.
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P13-D1-01 — Research DeepEval metrics, Ragas metrics, quota-safe LLM judges with cached verdicts; ADR-016 (R, 4 h)**
 - **Task description**: Research the DeepEval metrics for agent/trajectory evaluation (task completion, tool correctness, G-Eval) and Ragas metrics for retrieval (context precision/recall, faithfulness), plus a quota-safe design for LLM judges with cached verdicts; write ADR-016.
@@ -2629,7 +2649,7 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 **Developer 1 individual subtotal: 34 h** (4 + 5 + 7 + 6 + 5 + 4 + 2 + 1)
 **Developer 1 total: 40 h** (34 individual + 6 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P13-D2-01 — Research eval presentation (regression detection, showing variance for small samples) (R, 3 h)**
 - **Task description**: Research how to present evaluation results well: regression detection across runs/commits, and honest display of variance for small samples (n=5–7 prompts).
@@ -2684,14 +2704,14 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 **Developer 2 total: 40 h** (34 individual + 6 shared)
 **Workload balance**: Dev 1 **40 h** vs Dev 2 **40 h** → difference 0 h = **0.0% variance**. Swing tasks P13-D1-08 / P13-D2-02 / P13-D2-05 allow rebalancing if actuals diverge.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P13-S-01 — Kickoff & contract freeze (2 h each)**: Freeze the `eval_results` schema, benchmark run/summary response shapes, provider/model metadata fields, corpus v2 manifest + rubric schema, RAG eval response shape, and regression-diff semantics. Record in contract/ADR-016 and regenerate the TS client.
 - **P13-S-02 — Integration checkpoint (2 h each)**: Cassette-mode benchmark is green in CI and populates `eval_results`; the Evaluation Dashboard renders a real (cassette-mode) benchmark run with baseline diff and RAG drill-down.
 - **P13-S-03 — Demo, retro, and docs (2 h each)**: Demo the Evaluation Dashboard + published benchmark report; update `DEVELOPMENT_JOURNEY.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`, est-vs-actual hours; rebalancing decision for Phase 14 (security hardening targets the failure modes found here).
 - **Shared subtotal: 6 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 builds the harness, benchmark runner, DeepEval/Ragas suites, reproducibility tests, and methodology; Dev 2 builds corpus v2 + hidden acceptance suites, the Evaluation Dashboard + RAG view, the GitHub Actions eval workflow + report generator, and UI tests.
 - Dev 2's corpus v2 acceptance suites can be authored while Dev 1 builds the harness; the harness consumes the manifest format frozen at P13-S-01.
@@ -2699,13 +2719,13 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 - The report generator can be developed and snapshot-tested with a fixed fixture independently of live benchmarks.
 - Only the joint triage of authoritative results (P13-D1-08) needs both developers at the end.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (P13-S-02, end of week 1)**: Cassette-mode benchmark runs in CI, writes `eval_results`, and the Evaluation Dashboard shows the run with provider/model table, charts, and regression diff; RAG eval drill-down links to the playground.
 - **IC-2 (end of week 1.5)**: A paced live benchmark populates the dashboard with Gemini Free / Groq Free / Ollama 3B results; the published report draft holds per-provider pass@1/latency/tokens and the Ragas rerank/Next.js-docs comparisons.
 - **Reproducibility gate**: Re-running cassette mode on the same commit yields identical numbers (harness test + documented check).
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -2718,13 +2738,13 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 | Day 7 | P13-D1-08 joint benchmark + triage; P13-D1-07 reviews/methodology | P13-D2-07 benchmark report draft; eval screen tests; P13-D2-05 workflow_dispatch live run | **IC-2 target: live benchmark + report draft** |
 | Day 8 | P13-S-02 fixes; P13-S-03 demo, retro, docs; phase merge | P13-S-02 fixes; P13-S-03 demo, retro, docs | Phase merged to `main` |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: ADR-016, `eval_results` migration, `ai_factory/evals/` harness with pluggable suites and metadata, deterministic benchmark runner (pass@1, retries, tokens, latency per provider with quota-aware pacing), DeepEval trajectory suite (spec faithfulness, plan validity, tool correctness) from traces, Ragas suite on the 30-query golden set with rerank on/off comparison, fake-judge tests + reproducibility check, evaluation methodology doc.
 - **Frontend**: corpus v2 (5 FastAPI + 2 full-stack prompts with hidden acceptance suites and rubric), Evaluation Dashboard (benchmark table, pass@1/latency/tokens charts, run-to-run regression diff), RAG eval view with drill-down to Retrieval Playground, GitHub Actions eval workflow (PR cassette mode + `workflow_dispatch` live), Markdown benchmark report generator, Vitest/Playwright tests, published benchmark report draft.
 - **Docs / architecture**: ADR-016, methodology doc, published benchmark report in `docs/`, `DEVELOPMENT_JOURNEY.md`/`PROJECT_STATUS.md`/`CHANGELOG.md` updates.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. A **reproducible benchmark table** compares **Gemini Free vs Groq Free vs Ollama `qwen2.5-coder:3b`** on pass@1, latency, and tokens over corpus v2.
 2. **Ragas metrics** are reported with and without rerank and with and without the Next.js docs in the knowledge base; rerank comparison is visible in the RAG eval view.
@@ -2737,12 +2757,12 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 9. All phase tests (`ruff`, `pytest`, `tsc`, `vitest`, Playwright, report snapshot) pass in CI.
 10. The benchmark report draft is published in `docs/` with commit SHA, commands, dated provider caveats, and limitations.
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How to design an evaluation harness that is reproducible and quota-safe (deterministic layers vs cached LLM judges, cassette mode, metadata for commit/provider/model), and how to apply DeepEval trajectory metrics and Ragas retrieval metrics to an agentic RAG system.
 - **Developer 2**: How to build an honest evaluation UI for small samples (counts + percentages, baseline diff semantics, skipped states), how to create hidden acceptance suites and scoring rubrics for full-stack prompts, and how to run evaluation in GitHub Actions without burning free-tier quota.
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -2754,7 +2774,7 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 | Live workflow secrets misconfigured | Low / Medium | `workflow_dispatch` only; document required secrets; fail fast with clear error; never print keys |
 | Scope creep in dashboard (extra metrics) | Medium / Low | Freeze responses at S-01; de-scope rerank comparison only if forced (never the reproducible pass@1 table) |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-13-evaluation` cut from `main` after Phase 12 merge.
 - **Feature branches**:
@@ -2765,7 +2785,7 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 - **Merge sequence**: features → phase branch daily; S-02 checkpoint (cassette benchmark in CI); report draft PR; S-03 demo/retro; PR `phase/phase-13-evaluation` → `main` with merge commit; update `CHANGELOG.md`/`PROJECT_STATUS.md`; cut `phase/phase-14-reliability-security`.
 - **Data/artifact discipline**: corpus v2 and golden datasets are versioned in-repo; benchmark run IDs/commit SHAs recorded in reports; never commit API keys or unredacted traces.
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P13-S-01 contract freeze recorded (`eval_results` schema, benchmark/dashboard responses, corpus v2 manifest/rubric, regression-diff semantics) and TS client regenerated.
 - [ ] ADR-016 merged (metrics, judge strategy + caching, pacing, 4-layer model, reporting caveats).
@@ -2784,17 +2804,21 @@ Build a **reproducible 4-layer evaluation** — deterministic sandbox pass@1, De
 
 ### Phase 14 — Reliability, Security & Production Readiness
 
+#### Duration
+
 - **Duration**: 1.5 weeks (cumulative weeks 20.0 → 21.5)
 - **Branch**: `phase/phase-14-reliability-security`
 - **Technologies introduced**: Trivy, pip-audit, `pnpm audit`, Next.js CSP / security headers, local API-token auth, Next.js standalone Docker image, Compose `full` profile, `pg_dump` backup scripts
 
-**Objective**
+#### Objective
 
 Harden the as-built system for dependable, production-like operation on the laptop: **resilience** (ARQ retries/idempotency, stale-run reaper, graceful shutdown, provider-outage degradation to `LOCAL_ONLY`, quota guardrails), **security** (local API-token auth, rate/size limits, MCP/tool allowlist audit, supply-chain scans, CSP/headers, sanitization audit, dependency-install approval enforcement), **data lifecycle** (checkpoint pruning, workspace cleanup, `pg_dump` backup/restore), **accessibility**, and a **one-command production-like deployment** (`docker compose --profile full up`).
 
-**Why this phase matters**: Phases 1–13 built features; this phase makes failure modes survivable and the system safe to run as a real local product. Hardening comes **after** evaluation (P13) deliberately: the benchmark reveals which failures actually matter (provider outages, rate-limit storms, mid-node worker kills, stale runs), so fixes target real weaknesses instead of hypothetical ones. Baseline security has existed since P0.1 (redaction) and P3 (path jail, sandbox hardening), so nothing unsafe ships before now; P14 closes the remaining gaps: authentication on the local API, CSP and header hygiene for the frontend, offline image vulnerability scans, backups, and chaos tests that prove recovery without data loss. It also delivers the production build path (`Next.js standalone Docker image` + Compose `full` profile: db, redis, api, worker, web, Phoenix optional) that the final demo and anyone evaluating the project will use. The acceptance bar is concrete: chaos scenarios recover without data loss, Trivy reports zero critical CVEs in sandbox images, zero serious axe violations, and the whole `full` profile runs within ~8 GB container memory.
+#### Why this phase matters
 
-**Prerequisites**:
+Phases 1–13 built features; this phase makes failure modes survivable and the system safe to run as a real local product. Hardening comes **after** evaluation (P13) deliberately: the benchmark reveals which failures actually matter (provider outages, rate-limit storms, mid-node worker kills, stale runs), so fixes target real weaknesses instead of hypothetical ones. Baseline security has existed since P0.1 (redaction) and P3 (path jail, sandbox hardening), so nothing unsafe ships before now; P14 closes the remaining gaps: authentication on the local API, CSP and header hygiene for the frontend, offline image vulnerability scans, backups, and chaos tests that prove recovery without data loss. It also delivers the production build path (`Next.js standalone Docker image` + Compose `full` profile: db, redis, api, worker, web, Phoenix optional) that the final demo and anyone evaluating the project will use. The acceptance bar is concrete: chaos scenarios recover without data loss, Trivy reports zero critical CVEs in sandbox images, zero serious axe violations, and the whole `full` profile runs within ~8 GB container memory.
+
+#### Prerequisites
 - Phase 13 complete: benchmark results identify failure modes to harden; `v1.0.0` is one phase away.
 - Phase 12 complete: tracing available to observe failures/retries; redaction in place.
 - Phase 11 complete: RAG + MCP exist and must be in the threat model and allowlist audit.
@@ -2804,7 +2828,7 @@ Harden the as-built system for dependable, production-like operation on the lapt
 - [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md) (STRIDE threat model), [reference/ENVIRONMENT_SETUP.md](reference/ENVIRONMENT_SETUP.md), [design/UI_UX_GUIDELINES.md](design/UI_UX_GUIDELINES.md) (accessibility criteria), [FRONTEND_ARCHITECTURE.md](architecture/FRONTEND_ARCHITECTURE.md) reviewed.
 - Hardware note: the `full` profile adds the web container + api/worker/phoenix; target total container memory ≤ ~8 GB within the 16 GB laptop.
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P14-D1-01 — STRIDE threat-model refresh over the as-built system incl. RAG/MCP; ADR-017 (R, 4 h)**
 - **Task description**: Refresh the STRIDE threat model over the system as built, explicitly including RAG ingestion/retrieval and MCP client/server, and record decisions in ADR-017.
@@ -2865,7 +2889,7 @@ Harden the as-built system for dependable, production-like operation on the lapt
 **Developer 1 individual subtotal: 35 h** (4 + 7 + 6 + 3 + 4 + 7 + 2 + 2)
 **Developer 1 total: 41 h** (35 individual + 6 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P14-D2-01 — Research CSP with Motion/R3F inline styles; error-boundary strategy (R, 3 h)**
 - **Task description**: Research a Next.js Content-Security-Policy compatible with Motion and R3F inline styles/WebGL, and define the frontend error-boundary strategy.
@@ -2927,14 +2951,14 @@ Harden the as-built system for dependable, production-like operation on the lapt
 **Developer 2 total: 41 h** (35 individual + 6 shared)
 **Workload balance**: Dev 1 **41 h** vs Dev 2 **41 h** → difference 0 h = **0.0% variance**. Swing tasks P14-D1-08 / P14-D2-04 and the paired reviews give rebalancing levers if needed.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P14-S-01 — Kickoff & contract freeze (2 h each)**: Freeze the settings/retention API shapes, auth configuration contract (token env name, header, 401 behavior), provider-outage/degradation event shape, resilience event additions (stale run, quota warning, outage), and Compose `full` env/ports contract. Record in ADR-017/contract and regenerate the TS client.
 - **P14-S-02 — Integration checkpoint (2 h each)**: `docker compose --profile full up` runs the whole stack (migrations applied, auth enabled and working, SSE through web, healthchecks green) within the measured memory budget; auth-enabled browser flow works end to end.
 - **P14-S-03 — Demo, retro, and docs (2 h each)**: Demo resilience (chaos) + security posture + `full` profile + a11y results; update `DEVELOPMENT_JOURNEY.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`, est-vs-actual hours; confirm final-phase plan.
 - **Shared subtotal: 6 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 handles backend resilience, auth/limits, supply chain, data lifecycle, chaos/security tests, threat model; Dev 2 handles frontend resilience, CSP/headers/login, sanitization audit, production build + `full` profile, accessibility audit, chaos E2E, System Settings.
 - Dev 2's CSP/headers, error boundaries, and System Settings can proceed against the contract before backend auth/retention endpoints are live (MSW fixtures for 401/outage states).
@@ -2942,13 +2966,13 @@ Harden the as-built system for dependable, production-like operation on the lapt
 - Supply-chain scans (Dev 1) and `pnpm audit` (Dev 2) are independent CI additions.
 - Only the `full` profile verification (P14-D1-08) and the chaos UI E2E require both sides together.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (P14-S-02, end of week 1)**: `docker compose --profile full up` brings up db, redis, api, worker, web (phoenix optional); migrations run; login works with the local token; SSE flows through the web container; measured total container memory ≤ ~8 GB.
 - **IC-2 (end of week 1.5)**: Chaos suite passes from both API and UI (worker kill → reconnect/resume with no data loss; Redis/Postgres restart recovery; 429 storm degradation/fallback); Trivy shows zero critical CVEs in sandbox images; sandbox-escape regression passes on both images; zero serious axe violations across screens.
 - **Hardening gate**: ADR-017 gap list closed or explicitly accepted with rationale; `SECURITY_ARCHITECTURE.md` updated as-built.
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -2961,14 +2985,14 @@ Harden the as-built system for dependable, production-like operation on the lapt
 | Day 7 | P14-D1-06 finish (chaos suite, 429 storm); P14-D1-07 reviews/docs | P14-D2-08 reviews/ops runbook; chaos E2E green in CI | **IC-2 target: chaos suite passes API + UI; Trivy zero critical; axe zero serious** |
 | Day 8 | P14-D1-08 joint `full` verification; P14-S-02 fixes; P14-S-03 demo, retro, docs; phase merge | P14-D1-08 joint verification; P14-S-02 fixes; P14-S-03 demo, retro, docs | Phase merged to `main`; Phase 15 prep |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: ADR-017 + refreshed STRIDE threat model, resilience package (ARQ retries + idempotency keys, stale-run reaper, graceful shutdown, provider-outage → `LOCAL_ONLY` degradation, per-run quota guardrails), local API-token auth + rate limit + input size limits, MCP/tool allowlist audit, dependency-install approval enforcement test, supply-chain CI (`pip-audit`, Trivy on Python/Node sandbox images, pinned digests), data lifecycle (checkpoint pruning, workspace/worktree cleanup, `pg_dump` backup/restore scripts), chaos + security regression test suites, updated [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md).
 - **Frontend**: per-panel error boundaries, SSE disconnect/offline banners, retry UX, idempotent approval buttons, CSP/security headers, local-token login screen + token handling, Markdown/HTML sanitization audit + fixes, `pnpm audit` in CI, Next.js standalone Dockerfile + Compose `full` profile with memory limits, accessibility audit + fixes (axe all screens, keyboard walkthrough, WCAG AA contrast), chaos E2E (worker kill → reconnect → resume; provider outage banner), System Settings (Low-Power Mode, data-retention settings), ops runbook frontend sections.
 - **Deployment**: one-command `docker compose --profile full up` production-like stack (db, redis, api, worker, web; Phoenix optional) within ~8 GB container memory.
 - **Docs**: ADR-017, updated [SECURITY_ARCHITECTURE.md](architecture/SECURITY_ARCHITECTURE.md), [reference/ENVIRONMENT_SETUP.md](reference/ENVIRONMENT_SETUP.md) (full profile), ops runbook, accessibility audit report, `DEVELOPMENT_JOURNEY.md`/`PROJECT_STATUS.md`/`CHANGELOG.md` updates.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. All chaos scenarios recover **without data loss**: worker kill mid-node (resume from checkpoint or clean failure state), Redis restart, Postgres restart, and 429 storm (cooldown/fallback/`LOCAL_ONLY` degradation, no infinite retries or duplicate effects).
 2. **Trivy reports zero critical CVEs** in the sandbox images (`ai-factory-sandbox:py312`, `ai-factory-sandbox:node22`); `pip-audit`/`pnpm audit` run in CI with triaged output.
@@ -2981,12 +3005,12 @@ Harden the as-built system for dependable, production-like operation on the lapt
 9. Frontend resilience: panel errors are contained, SSE reconnect and offline states are surfaced, approval buttons are idempotent, provider outage banner appears.
 10. All phase tests (`ruff`, `pytest`, `tsc`, `vitest`, Playwright including axe + chaos, security suite, contract tests) pass in CI (with the full chaos suite runnable by documented command).
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How to harden a multi-service async system for real failure modes (idempotency, retries, stale-job reaping, graceful shutdown, degradation to local inference), how to add credible local security (token auth, limits, allowlist audits, supply-chain scanning), and how to design backups and lifecycle policies that are safe by construction.
 - **Developer 2**: How to apply a compatible CSP and security headers to a Next.js + Motion/R3F app, how to build resilient frontend UX (error boundaries, reconnect/offline states, idempotent actions), how to run a serious accessibility audit/fix cycle, and how to package the frontend as a production standalone container in a multi-service Compose profile.
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -2998,7 +3022,7 @@ Harden the as-built system for dependable, production-like operation on the lapt
 | Accessibility fixes cascade across shared components | Medium / Medium | Start audit early (Day 4); fix shared primitives once; leave time in week 2 for regressions; lock screen scope for final scan |
 | A11y/CSP/resilience work + production build exceeds 1.5 weeks | Medium / Medium | Contract frozen Day 1; parallelize scans/audit with builds; use mock/fault injection for E2E; prioritize acceptance criteria over polish |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-14-reliability-security` cut from `main` after Phase 13 merge.
 - **Feature branches**:
@@ -3009,7 +3033,7 @@ Harden the as-built system for dependable, production-like operation on the lapt
 - **Merge sequence**: features → phase branch daily; S-02 checkpoint (full profile up + auth); S-03 demo/retro; PR `phase/phase-14-reliability-security` → `main` with merge commit; update `CHANGELOG.md`/`PROJECT_STATUS.md`; cut `phase/phase-15-final-demo-portfolio`.
 - **Release hygiene**: note the `full` profile and auth env in the phase PR description; do not change published tags.
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P14-S-01 contract freeze recorded (settings/retention API, auth config, degradation/resilience events, Compose `full` env/ports) and TS client regenerated.
 - [ ] ADR-017 + refreshed STRIDE threat model merged (incl. RAG/MCP), gap list closed or accepted with rationale.
@@ -3030,17 +3054,21 @@ Harden the as-built system for dependable, production-like operation on the lapt
 
 ### Phase 15 — Final Integration, Demonstration & Portfolio
 
+#### Duration
+
 - **Duration**: 1.5 weeks (cumulative weeks 21.5 → 23.0)
 - **Branch**: `phase/phase-15-final-demo-portfolio`
 - **Technologies introduced**: none. Demo replay mode reuses P5 cassettes and P7 Redis event streams. `v1.0.0` release tag.
 
-**Objective**
+#### Objective
 
 Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provider benchmarks, as-built documentation and API reference, a technical write-up, a 3–5 minute demo video, and a portfolio case study — so that a fresh clone can be brought to a working demo by following only the docs, demo mode works offline with zero API keys, and either developer can present the whole system end to end.
 
-**Why this phase matters**: The work is only valuable if someone else can understand, run, and evaluate it. This closing phase converts 22 weeks of engineering into durable artifacts: documentation that matches the as-built code, a repeatable demo that does not depend on daily free-tier quota (critical because providers and quotas change), a benchmark report with a defined release commit, and a portfolio narrative that helps the two developers show the project in interviews. It also forces a final bug bash and a clean-machine verification, which catches the "works on my machine" gaps that documentation-only work would miss. No new technologies are introduced on purpose: the last phase should reduce risk, not add it. Acceptance is deliberately strict about reproducibility — a fresh clone, following docs only, reaches the demo; demo mode replays a full run with networking disabled.
+#### Why this phase matters
 
-**Prerequisites**:
+The work is only valuable if someone else can understand, run, and evaluate it. This closing phase converts 22 weeks of engineering into durable artifacts: documentation that matches the as-built code, a repeatable demo that does not depend on daily free-tier quota (critical because providers and quotas change), a benchmark report with a defined release commit, and a portfolio narrative that helps the two developers show the project in interviews. It also forces a final bug bash and a clean-machine verification, which catches the "works on my machine" gaps that documentation-only work would miss. No new technologies are introduced on purpose: the last phase should reduce risk, not add it. Acceptance is deliberately strict about reproducibility — a fresh clone, following docs only, reaches the demo; demo mode replays a full run with networking disabled.
+
+#### Prerequisites
 - Phase 14 complete: hardened system, `full` Compose profile, auth, resilience, a11y fixes, ops runbook.
 - Phase 13 complete: benchmark harness, corpus v2, eval results, report generator.
 - Phase 12 complete: traces/observability; Phase 11 RAG/MCP; Phase 10 full-stack + worktrees; Phase 9 MVP UIs; Phase 5 cassettes; Phase 7 Redis event streams.
@@ -3048,11 +3076,11 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 - Release checklist/versioning conventions reviewed in [reference/GIT_WORKFLOW.md](reference/GIT_WORKFLOW.md) and [development/CONTRIBUTING.md](development/CONTRIBUTING.md).
 - No new external services or accounts; demo mode must work offline with zero API keys (reuse recorded cassettes + Redis event streams).
 
-**Developer 1 tasks**
+#### Developer 1 tasks
 
 **P15-D1-01 — Final cross-provider benchmark on release candidate; results analysis for portfolio (R, 4 h)**
 - **Task description**: Run the final cross-provider benchmark (Gemini Free / Groq Free / Ollama `qwen2.5-coder:3b`) on the release candidate, and analyze results for the technical write-up and portfolio.
-- **Technical explanation**: Use the Phase 13 corpus v2, hidden acceptance suites, and harness on the frozen release-candidate commit (same SHA for all providers). Run paced live where quota allows and cassette mode for reproducibility; record pass@1, retries, tokens, latency, DevEval/Ragas metrics, RAG comparisons (rerank on/off, with/without Next.js docs), and caveats. Analysis should highlight: where cloud and local models diverge, failure categories, cost/quota implications, evidence that RAG/skills/HITL improved outcomes, and limitations. Save the results/report so the write-up cites exact numbers/commit.
+- **Technical explanation**: Use the Phase 13 corpus v2, hidden acceptance suites, and harness on the frozen release-candidate commit (same SHA for all providers). Run paced live where quota allows and cassette mode for reproducibility; record pass@1, retries, tokens, latency, DeepEval/Ragas metrics, RAG comparisons (rerank on/off, with/without Next.js docs), and caveats. Analysis should highlight: where cloud and local models diverge, failure categories, cost/quota implications, evidence that RAG/skills/HITL improved outcomes, and limitations. Save the results/report so the write-up cites exact numbers/commit.
 - **Expected output**: Final benchmark results persisted + report (generated via P13 generator), analysis notes for the write-up with commit SHA, dated provider caveats, and reproducible commands.
 - **Estimated hours**: 4 h
 - **Dependencies**: Phase 14 complete; P13 harness/corpus/report generator.
@@ -3102,7 +3130,7 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 **Developer 1 individual subtotal: 34 h** (4 + 5 + 8 + 5 + 5 + 4 + 3)
 **Developer 1 total: 40 h** (34 individual + 6 shared)
 
-**Developer 2 tasks**
+#### Developer 2 tasks
 
 **P15-D2-01 — Research portfolio case-study structure (what interviewers scan first) (R, 2 h)**
 - **Task description**: Research how to structure a portfolio case study and what reviewers/interviewers scan first (headline, problem, architecture diagram, results, demo, code links, lessons).
@@ -3141,7 +3169,7 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 
 **P15-D2-06 — Final E2E regression across all screens in demo + live modes; Chromium/Firefox/Edge (T, 4 h)**
 - **Task description**: Run the final end-to-end regression across all screens in both demo and live (cassette) modes, including Chromium, Firefox, and Edge where feasible.
-- **Technical explanation**: The full regression should cover: shell, projects, run detail (graph/logs), spec approval, verification/review, export, dashboard, 3D hub + fallback, knowledge base, playground, MCP registry, observability, evaluations, settings/login, and demo replay + guided tour. Run in demo mode offline (no API keys) and in live/cassette mode; check cross-browser behavior in Playwright projects for Chromium, Firefox, and Edge (de-scope beyond Chromium only if time-constrained, per §7). Fix regressions found, or document as known limitations if non-blocking.
+- **Technical explanation**: The full regression should cover: shell, projects, run detail (graph/logs), spec approval, verification/review, export, dashboard, 3D hub + fallback, knowledge base, playground, MCP registry, observability, evaluations, settings/login, and demo replay + guided tour. Run in demo mode offline (no API keys) and in live/cassette mode; check cross-browser behavior in Playwright projects for Chromium, Firefox, and Edge (de-scope beyond Chromium only if time-constrained). Fix regressions found, or document as known limitations if non-blocking.
 - **Expected output**: Final E2E regression run report (screens × modes × browsers) with pass/fail evidence and fixes merged; CI matrix configured for the supported browsers (or documented).
 - **Estimated hours**: 4 h
 - **Dependencies**: P15-D2-03.
@@ -3157,14 +3185,14 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 **Developer 2 total: 40 h** (34 individual + 6 shared)
 **Workload balance**: Dev 1 **40 h** vs Dev 2 **40 h** → difference 0 h = **0.0% variance**. Swing tasks P15-D1-07 / P15-D2-07 are jointly rehearsed; rebalancing is not expected.
 
-**Shared tasks**
+#### Shared tasks
 
 - **P15-S-01 — Kickoff + joint bug bash (2 h each)**: Kick off the final phase; run a joint bug bash across demo flows and previously deferred items; ticketed priorities (demo blockers → correctness → polish) and assign. Freeze the list of scope for `v1.0.0` — anything not fixed becomes a known limitation.
 - **P15-S-02 — Integration / release-candidate checkpoint (2 h each)**: Both developers verify the demo flow end to end in demo mode offline, review the release-candidate docs, and sign off RC (commit SHA). Confirm clean-machine verification evidence and CI green.
 - **P15-S-03 — Final demo + project retrospective (2 h each)**: Deliver the final demo; retrospective covering what worked, what did not, est-vs-actual hours per phase, and lessons learned; update `DEVELOPMENT_JOURNEY.md` status, `PROJECT_STATUS.md`, `CHANGELOG.md`; confirm the `v1.0.0` tag was cut.
 - **Shared subtotal: 6 h per developer.**
 
-**Parallel work**
+#### Parallel work
 
 - Dev 1 handles the final benchmark, `DEMO_MODE` backend, backend bug-bash fixes, as-built docs/ADR index/API reference, technical write-up, and clean-machine verification; Dev 2 handles the demo-mode UI + guided tour, frontend bug-bash/polish, README/diagrams/user guide, demo video + portfolio case study, final cross-browser E2E regression, and release notes/tag checklist.
 - Dev 2's case-study outline (P15-D2-01), README structure, and demo-UI scaffolding can start immediately; the case study/video wait on Dev 1's benchmark numbers and write-up (P15-D1-01/P15-D1-05), so Dev 1 prioritizes those early.
@@ -3172,13 +3200,13 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 - Clean-machine verification (Dev 1) and cross-browser regression (Dev 2) are independent and both feed the RC sign-off.
 - Demo rehearsals are the main joint activity; booking two rehearsal slots avoids a single-point failure.
 
-**Integration checkpoints**
+#### Integration checkpoints
 
 - **IC-1 (P15-S-02, early week 2)**: Demo mode replays a full run with networking disabled and zero API keys; guided tour works; RC sign-off by both developers (recorded commit SHA).
 - **IC-2 (end of phase, release gate)**: Fresh clone reaches working demo following docs only; all CI suites green on the RC/`main`; release notes, README, case study, technical write-up, and video exist and link correctly; `v1.0.0` tag created and checklist complete.
 - **Final demo (P15-S-03)**: Both developers present/answer questions; retrospective completed.
 
-**Weekly / Day-by-Day Schedule**
+#### Weekly / Day-by-Day Schedule
 
 | Day | Developer 1 | Developer 2 | Milestone / checkpoint |
 | :--- | :--- | :--- | :--- |
@@ -3191,13 +3219,13 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 | Day 7 | P15-D1-06 finish + fixes; P15-D1-07 demo rehearsal + seeding | P15-D2-06 finish (modes/browsers); P15-D2-07 rehearsal + release notes/checklist | Clean-machine pass; cross-browser results; rehearsal 1 |
 | Day 8 | P15-D1-03/P15-D1-06 residual fixes; P15-S-02 RC finalize; P15-S-03 final demo + retro; tag `v1.0.0` | P15-D2-03 residual fixes; P15-D2-07 rehearsal 2 + release notes; P15-S-02 RC finalize; P15-S-03 final demo + retro | **Final release gate: all suites green; `v1.0.0` tagged** |
 
-**Deliverables**
+#### Deliverables
 
 - **Backend**: final cross-provider benchmark results + analysis, `DEMO_MODE` replay backend (recorded events/artifacts, zero quota, offline), backend bug-bash fixes with regression tests, as-built architecture docs, ADR index, exported API reference, technical write-up, clean-machine verification log, demo scenario seeding.
 - **Frontend**: demo mode UI ("Watch a recorded run") + guided tour overlay, frontend bug-bash/polish fixes, README overhaul with screenshots/GIFs, refreshed diagrams, finalized user guide, 3–5 min demo video with captions, portfolio case-study page, final E2E regression report across demo + live modes and browsers, release notes + `v1.0.0` tag checklist.
 - **Release**: `v1.0.0` tag on `main` with all CI suites green, fresh-clone docs path verified, demo mode offline verified, updated `CHANGELOG.md`/`PROJECT_STATUS.md`/`DEVELOPMENT_JOURNEY.md`.
 
-**Acceptance criteria**
+#### Acceptance criteria
 
 1. A **fresh clone** reaches a working demo by following **only the docs** (clean-machine verification log with commands and outcomes).
 2. **Demo mode works offline** with **zero API keys** and networking disabled: a full recorded run replays with events, artifacts, approvals, and clear demo labeling.
@@ -3210,12 +3238,12 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 9. Known limitations are documented honestly (no over-claims about free-tier limits or unverified features).
 10. No new technologies or unplanned features were introduced in this phase; all changes reduce risk or document the system.
 
-**Learning outcomes**
+#### Learning outcomes
 
 - **Developer 1**: How to turn an engineering project into credible release artifacts — reproducible benchmarks, as-built documentation, clean-machine verification — and how to build a deterministic, quota-free demo/replay mechanism on top of recorded events and artifacts.
 - **Developer 2**: How to package a technical project for a portfolio audience (README narrative, case study, demo video, visuals), how to build a user-facing guided demo/tour, and how to run a final cross-mode/cross-browser regression to a release gate.
 
-**Risks and blockers**
+#### Risks and blockers
 
 | Risk | Likelihood / Impact | Mitigation |
 | :--- | :--- | :--- |
@@ -3224,21 +3252,21 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 | Bug bash finds more than 8 h of blockers | Medium / High | Triage by demo/release impact; fix blockers, document the rest as known limitations; use shared bug bash to parallelize backend/frontend |
 | Clean-machine verification fails near the end | Medium / High | Run it on Day 5–6, not Day 8; fix setup docs/code immediately; re-run from a fresh clone; make setup the first thing docs validate |
 | Docs/links/media creation eats the phase | Medium / Medium | Use the frozen outlines (P15-D2-01) and reuse phase guides; video time-boxed to 3–5 min; no new features during doc work |
-| Cross-browser E2E reveals browser-specific issues | Medium / Low | Chromium first; fix serious issues; de-scope browsers beyond Chromium per §7 if time-constrained, never demo mode |
+| Cross-browser E2E reveals browser-specific issues | Medium / Low | Chromium first; fix serious issues; de-scope browsers beyond Chromium if time-constrained, never demo mode |
 | One presenter unavailable for final demo | Low / Medium | Two rehearsals with recorded fallback; demo mode lets either developer run the same script |
 
-**GitHub workflow**
+#### GitHub workflow
 
 - **Phase branch**: `phase/phase-15-final-demo-portfolio` cut from `main` after Phase 14 merge.
 - **Feature branches**:
-  - Dev 1: `research/final-benchmark` (P15-D1-01), `feature/demo-replay-mode` (P15-D1-02), `fix/backend-bugbash` (P15-D1-03), `docs/as-built-adr-index-api-reference` (P15-D1-04), `docs/technical-writeup` (P15-D1-05), `test/clean-machine-release-verification` (P15-D1-06).
-  - Dev 2: `research/portfolio-structure` (P15-D2-01), `feature/demo-tour-ui` (P15-D2-02), `fix/frontend-bugbash-polish` (P15-D2-03), `docs/readme-diagrams-user-guide` (P15-D2-04), `docs/demo-video-case-study` (P15-D2-05), `test/final-e2e-regression` (P15-D2-06).
+  - Dev 1: `docs/final-benchmark` (P15-D1-01), `feature/demo-replay-mode` (P15-D1-02), `fix/backend-bugbash` (P15-D1-03), `docs/as-built-adr-index-api-reference` (P15-D1-04), `docs/technical-writeup` (P15-D1-05), `test/clean-machine-release-verification` (P15-D1-06).
+  - Dev 2: `docs/portfolio-structure` (P15-D2-01), `feature/demo-tour-ui` (P15-D2-02), `fix/frontend-bugbash-polish` (P15-D2-03), `docs/readme-diagrams-user-guide` (P15-D2-04), `docs/demo-video-case-study` (P15-D2-05), `test/final-e2e-regression` (P15-D2-06).
   - Release: `chore/release-notes-v1.0.0` (P15-D2-07 checklist + notes).
 - **PR rules**: `est:Nh`/`act:Nh`; < 400 lines excluding lockfiles/generated files; partner approval. Media files (video/GIFs) are committed/linked per repo size policy; prefer optimized sizes or linked releases. All docs PRs checked for canonical links.
 - **Merge sequence**: features → phase branch → P15-S-02 RC fix PRs → final docs/media PRs → P15-S-03 sign-off → PR `phase/phase-15-final-demo-portfolio` → `main` with merge commit → create annotated tag **`v1.0.0`** on `main` (after checklist complete) → GitHub release with notes; update `CHANGELOG.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_JOURNEY.md`. No direct commits to `main`; `v1.0.0` marks the completed journey.
-- **Post-release**: no `phase/16`; future work starts from `main` in new `feature/`/`fix/` branches under normal PR rules.
+- **Post-release**: no `phase/phase-16-...`; future work starts from `main` in new `feature/`/`fix/` branches under normal PR rules.
 
-**Phase completion checklist**
+#### Phase completion checklist
 
 - [ ] P15-S-01 kickoff + joint bug bash completed; scope frozen; bug list prioritized with owners.
 - [ ] Final cross-provider benchmark on the RC commit finished; results saved; analysis notes written with dated caveats.
@@ -3258,9 +3286,9 @@ Release **`v1.0.0`** with a **quota-free demo replay mode**, final cross-provide
 
 ---
 
-## Cumulative Two-Developer Workload Balance Audit
+## 8. Cumulative Two-Developer Workload Balance Audit
 
-This audit covers **all 15 future phases** (Phases 1–15). Values are copied from the blueprint's verified task tables (§8 arithmetic verification: every subtotal matches the sum of its rows). Shared hours count once for each developer.
+This audit covers **all 15 future phases** (Phases 1–15). Values match the verified phase task tables in Sections 6 and 7 (every subtotal equals the sum of its individual and shared task rows). Shared hours count once for each developer.
 
 ### Phase-by-phase balance table
 
@@ -3281,18 +3309,18 @@ This audit covers **all 15 future phases** (Phases 1–15). Values are copied fr
 | P13 — Agent & RAG Evaluation | 1.5 | 6 | 34 | 34 | **40** | **40** | 0 | 0.0% | 0.0% |
 | P14 — Reliability, Security & Readiness | 1.5 | 6 | 35 | 35 | **41** | **41** | 0 | 0.0% | 0.0% |
 | P15 — Final Integration, Demo & Portfolio | 1.5 | 6 | 34 | 34 | **40** | **40** | 0 | 0.0% | 0.0% |
-| **Part 1 subtotal (P1–P8)** | **12.0** | **48** | **275** | **275** | **323** | **323** | **0** | **0.0%** | **0.0%** |
-| **Part 2 subtotal (P9–P15)** | **11.0** | **45** | **251** | **252** | **296** | **297** | **−1** | **0.34%** | **0.40%** |
+| **Phases 1–8 subtotal** | **12.0** | **48** | **275** | **275** | **323** | **323** | **0** | **0.0%** | **0.0%** |
+| **Phases 9–15 subtotal** | **11.0** | **45** | **251** | **252** | **296** | **297** | **−1** | **0.34%** | **0.40%** |
 | **Journey total (P1–P15)** | **23.0** | **93** | **526** | **527** | **619** | **620** | **−1** | **0.16%** | **0.19%** |
 
 **Checks**
 
-- **Part 1 totals (Phases 1–8)**: Dev 1 = 40+40+41+40+41+40+41+40 = **323 h**; Dev 2 = 40+40+40+41+40+41+40+41 = **323 h**. ✔
-- **Part 2 totals (Phases 9–15)**: Dev 1 = 40+54+54+27+40+41+40 = **296 h**; Dev 2 = 41+54+54+27+40+41+40 = **297 h**. ✔
+- **Phases 1–8 totals**: Dev 1 = 40+40+41+40+41+40+41+40 = **323 h**; Dev 2 = 40+40+40+41+40+41+40+41 = **323 h**. ✔
+- **Phases 9–15 totals**: Dev 1 = 40+54+54+27+40+41+40 = **296 h**; Dev 2 = 41+54+54+27+40+41+40 = **297 h**. ✔
 - **Grand total**: 323 + 296 = **619 h** (Dev 1) · 323 + 297 = **620 h** (Dev 2) · shared sum = 48 + 45 = **93 h** each. ✔
 - **Variance formula**: `|Dev1 − Dev2| / max(Dev1, Dev2) × 100`.
   - Overall: |619 − 620| / 620 × 100 = 1 / 620 × 100 = **0.16%**. ✔ (target ≤ 10%, hard limit 15%)
-  - Part 2: 1 / 297 × 100 = **0.34%**.
+  - Phases 9–15: 1 / 297 × 100 = **0.34%**.
   - Worst single phase: **2.4%** (1 h on a 41 h phase), well within the 10% target and 15% limit.
   - Individual-only check (excluding shared hours): overall |526 − 527| / 527 = **0.19%**; worst phase 2.9% on 35 h. ✔
 - **Capacity check**: 23 weeks × 30 h = **690 h** committed per developer. Planned 619/620 h = **89.7% / 89.9%**, leaving ~70 h per developer of unplanned buffer (~10%).
@@ -3321,25 +3349,33 @@ Percentages are rounded and may not sum to exactly 100.0%.
 
 ### Rebalancing rule (recap)
 
-Each PR is labelled `est:Nh` and `act:Nh`. At every phase retro, if actual hours drift more than **10%** between developers, the next phase moves one **swing task** (marked ⇄ in the phase sections) to the other developer. Swing tasks are cross-stack items either developer can do: contract tests, fixtures/corpora, CI jobs, joint debugging, dev scripts, dataset creation, upload routes. The blueprint's swing-task candidates in Part 2 are:
+Each PR is labelled `est:Nh` and `act:Nh`. At every phase retro, if actual hours drift more than **10%** between developers, the next phase moves one **swing task** (marked ⇄ in the phase sections) to the other developer. Swing tasks are cross-stack items either developer can do: contract tests, fixtures/corpora, CI jobs, joint debugging, dev scripts, dataset creation, upload routes. Swing-task candidates across Phases 1–15 are:
 
-- P9: P9-D1-08 ↔ P9-D2-08 (triage/cassettes vs export UI/merge polish)
-- P10: P10-D1-09 ↔ P10-D2-10 (joint debugging, by design shared)
-- P11: P11-D1-09 ↔ P11-D2-02 / P11-D2-07 (playground pairing; upload routes; golden dataset)
-- P12: P12-D1-07 ↔ P12-D2-06 (joint trace verification, by design shared)
-- P13: P13-D1-08 ↔ P13-D2-02 / P13-D2-05 (joint benchmark triage; corpus v2; eval workflow/report)
-- P14: P14-D1-08 ↔ P14-D2-04 (joint `full` profile verification; production build/Compose)
-- P15: P15-D1-07 ↔ P15-D2-07 (demo rehearsal; release notes/tag checklist)
+- P1: `P1-D1-09` ↔ `P1-D2-09` (OpenAPI export script; GitHub Actions CI setup)
+- P2: `P2-D1-09` ↔ `P2-D2-05` / `P2-D2-07` (`seed_demo.py`; Schemathesis CI job; `scripts/dev.ps1`)
+- P3: `P3-D1-10` ↔ `P3-D2-06` (CI security integration; red-team corpus fixtures)
+- P4: `P4-D1-09` ↔ `P4-D2-02` (SSE stream contract test; `RunEvent` contract & codegen)
+- P5: `P5-D1-09` ↔ `P5-D2-05` (property-check script run; benchmark prompt corpus v1)
+- P6: `P6-D1-09` ↔ `P6-D2-05` (CI `SKILL.md` lint integration; lint script & authoring guide)
+- P7: `P7-D1-08` ↔ `P7-D2-05` (joint resume/reconnect debugging; gate payload contract & MSW)
+- P8: `P8-D1-08` ↔ `P8-D2-05` (QA fixture integration; seeded-bug fixtures)
+- P9: `P9-D1-08` ↔ `P9-D2-08` (triage/cassettes vs export UI/merge polish)
+- P10: `P10-D1-09` ↔ `P10-D2-10` (joint debugging, by design shared)
+- P11: `P11-D1-09` ↔ `P11-D2-02` / `P11-D2-07` (playground pairing; upload routes; golden dataset)
+- P12: `P12-D1-07` ↔ `P12-D2-06` (joint trace verification, by design shared)
+- P13: `P13-D1-08` ↔ `P13-D2-02` / `P13-D2-05` (joint benchmark triage; corpus v2; eval workflow/report)
+- P14: `P14-D1-08` ↔ `P14-D2-04` (joint `full` profile verification; production build/Compose)
+- P15: `P15-D1-07` ↔ `P15-D2-07` (demo rehearsal; release notes/tag checklist)
 
 ---
 
-## End-to-End Cross-Phase Dependency Map
+## 9. End-to-End Cross-Phase Dependency Map
 
 The diagram below shows the **technical** dependency graph (what must exist before a phase can start), not the calendar. The heavy-bordered nodes mark the **critical path** from foundation to MVP and from MVP to the final portfolio release. Labels are quoted so punctuation and parentheses render correctly in Mermaid.
 
 ```mermaid
 flowchart TD
-    P0["Phase 0: Environment & Provider-Independent LLM Gateway ✅"] --> P01["Phase 0.1: Gateway Stabilization & Journey ✅"]
+    P0["Phase 0: Environment & Provider-Independent LLM Gateway ✅"] --> P01["Phase 0.1: Gateway Stabilization & Journey (Pending Final Verification)"]
     P01 --> P1["Phase 1: API Foundation, Projects & Frontend Foundation"]
     P1 --> P2["Phase 2: Database Architecture & Persistence"]
     P1 --> P3["Phase 3: Secure File Ops & Docker Sandbox"]
@@ -3396,7 +3432,7 @@ flowchart TD
 
 | Milestone | End of phase | Cumulative week | Release tag | Verified evidence |
 | :--- | :---: | :---: | :---: | :--- |
-| Gateway stable + journey authored | Phase 0.1 ✅ | — | — | [PHASE_0_1_STABILIZATION_REPORT.md](PHASE_0_1_STABILIZATION_REPORT.md) |
+| Gateway stabilized + journey authored | Phase 0.1 (Pending Final Verification) | — | — | [PHASE_0_1_STABILIZATION_REPORT.md](PHASE_0_1_STABILIZATION_REPORT.md) |
 | Verified FastAPI generation in the Command Centre (**MVP**) | **Phase 9** | **13.5** | `v0.9.0-mvp` | ≥ 4/5 corpus apps on cloud; ≥ 1 in `LOCAL_ONLY`; MVP E2E on cassettes; zero serious axe |
 | Parallel full-stack verified app | Phase 10 | 15.5 | — | ≥ 1/2 full-stack corpus on cloud; `pytest` + `tsc --noEmit`; peak RAM < ~13 GB |
 | Hybrid RAG + MCP usable by agents | Phase 11 | 17.5 | — | Uploaded standard cited/obeyed; injection + isolation tests pass |
@@ -3406,7 +3442,7 @@ flowchart TD
 
 ---
 
-## Beginner's Glossary of Key Technical Terms
+## 10. Beginner's Glossary of Key Technical Terms
 
 Plain-English definitions of the core terms used throughout this journey, with why each matters to **AI-AGENT-SYSTEM**.
 

@@ -10,9 +10,9 @@ This guide gets a fresh Windows laptop from zero to passing Phase 0.1 checks in 
 ## 1. Strict Isolation Policy
 
 1. **Python (`uv`)**: Managed exclusively inside `backend/.venv` (Python 3.12) via `uv`. Never run global `pip install`.
-2. **Node.js / Frontend *(Phase 3+)***: Managed exclusively inside `frontend/node_modules` with committed lockfiles.
+2. **Node.js / Frontend *(Phase 1+)***: Managed exclusively inside `frontend/node_modules` via `pnpm` with committed lockfiles (`pnpm-lock.yaml`).
 3. **Secrets**: Stored strictly in project-local gitignored `.env`; only [.env.example](../../.env.example) is committed.
-4. **Infrastructure *(Phase 1+)***: PostgreSQL (`pgvector`), Redis, Arize Phoenix, and the code sandbox run in isolated Docker Compose containers—skip Docker during Phase 0 / 0.1.
+4. **Infrastructure *(Phased Docker Rollout)***: PostgreSQL (`pgvector`, Phase 2), the hardened code sandbox (Phase 3), Redis (Phase 7), and Arize Phoenix (Phase 12) run in isolated Docker Compose containers—skip Docker during Phase 0, Phase 0.1, and Phase 1.
 5. **Local Models**: Ollama weights live in Ollama's native system directory, completely separate from `backend/.venv`.
 
 ---
@@ -25,8 +25,8 @@ This guide gets a fresh Windows laptop from zero to passing Phase 0.1 checks in 
 | **`uv`** | `>= 0.5` | Phase 0 | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` | `uv --version` |
 | **Ollama** | Latest | Phase 0 | https://ollama.com/download/windows | `ollama --version` & `ollama list` |
 | **GitHub CLI (`gh`)** | Latest | Recommended (Phase 0.1+) | https://cli.github.com/ (`winget install GitHub.cli`) | `gh --version` & `gh auth status` |
-| **Docker Desktop** | Latest | Phase 1+ only *(skip for Phase 0.1)* | https://www.docker.com/products/docker-desktop/ | `docker --version` |
-| **Node.js + npm** | `20` or `22` LTS | Phase 3+ only *(skip for Phase 0.1)* | https://nodejs.org/ | `node --version` & `npm --version` |
+| **Docker Desktop** | Latest | Phase 2+ only *(skip for Phase 0.1 and Phase 1)* | https://www.docker.com/products/docker-desktop/ | `docker --version` |
+| **Node.js 22 LTS + `pnpm`** | Node `22` LTS + `pnpm` | Phase 1+ only *(skip for Phase 0.1)* | https://nodejs.org/ & https://pnpm.io/ | `node --version` & `pnpm --version` |
 
 ---
 
@@ -91,14 +91,14 @@ uv run python -m ai_factory.llm.cli status
 | `OLLAMA_API_BASE` | `http://localhost:11434` | HTTP URL | Local Ollama server endpoint. |
 | `LLM_LOCAL_PRIMARY_MODEL` | `ollama/qwen2.5-coder:3b` | `ollama/<tag>` | Daily CPU-first local model (~1.9 GB). |
 | `LLM_LOCAL_OPTIONAL_MODEL` | `ollama/qwen2.5-coder:7b` | `ollama/<tag>` | Optional heavier local model (~5 GB RAM). |
-| `LLM_LOCAL_NUM_CTX` | `4096` | `512`–`32768` | Context window passed to local Ollama requests. |
+| `LLM_LOCAL_NUM_CTX` | `4096` | `1024`–`16384` | Context window passed to local Ollama requests. |
 | `LLM_LOCAL_MAX_CONCURRENCY` | `1` | `1`–`4` | Strictly enforced by an async semaphore on **both** direct `local` calls and cloud-to-local fallbacks (Phase 0.1). Keep at `1` on 16 GB RAM CPU-only machines. |
 
 ### Rate-Limit, Budget & Resilience Controls
 
 | Variable | Default | Range | Purpose |
 | :--- | :--- | :--- | :--- |
-| `LLM_GROQ_MAX_PROMPT_TOKENS` | `6000` | `500`–`32000` | Pre-flight and fallback token guard that skips Groq (`8,000` TPM cap) and promotes to Gemini when estimated prompt tokens exceed this limit. |
+| `LLM_GROQ_MAX_PROMPT_TOKENS` | `6000` | `512`–`8000` | Pre-flight and fallback token guard that skips Groq (`8,000` TPM cap) and promotes to Gemini when estimated prompt tokens exceed this limit. |
 | `LLM_COOLDOWN_SECONDS` | `60` | `5`–`600` | Cooldown window applied after `429`, `401`/`403`, or exhausted `5xx`/timeout retries (honors numeric `Retry-After` if present). |
 | `LLM_NUM_RETRIES` | `2` | `0`–`5` | Retries per target on transient `5xx`, timeouts, or connection errors before cooldown and failover (`429` fails over immediately with 0 retries). |
 | `LLM_REQUEST_TIMEOUT_SECONDS` | `90.0` | `0.1`–`300.0` (float) | Per-target request timeout enforced via `asyncio.wait_for`. Supports sub-second floats for deterministic unit tests. |

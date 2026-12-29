@@ -1,4 +1,4 @@
-﻿# Project Status â€” AI-AGENT-SYSTEM
+# Project Status — AI-AGENT-SYSTEM
 
 **Last updated:** 2026-12-29
 **Current stage:** Phase 0 complete; Phase 0.1 stabilization implemented and pending final verification. Phase 1 is the next planned phase.
@@ -10,7 +10,7 @@ The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth fo
 | Phase | Name | Status | Milestone |
 | :--- | :--- | :--- | :--- |
 | **0** | Environment & Provider-Independent LLM Gateway | **Complete** | Isolated Python environment and provider-independent gateway foundation. |
-| **0.1** | LLM Gateway Stabilization & Two-Developer Planning | **Stabilization Implemented â€” Pending Final Verification** | Concurrency and resilience hardening, usage tracking, redaction, and unified journey. |
+| **0.1** | LLM Gateway Stabilization & Two-Developer Planning | **Stabilization Implemented — Pending Final Verification** | Concurrency and resilience hardening, usage tracking, redaction, and unified journey. |
 | **1** | Backend API and Frontend Foundation | Planned | FastAPI control plane, workspace foundation, Next.js shell, and CI. |
 | **2** | Database Architecture & Persistence | Planned | Durable PostgreSQL persistence and contract-backed UI flows. |
 | **3** | Secure File Operations & Isolated Docker Sandbox | Planned | Jailed file tools and hardened execution. |

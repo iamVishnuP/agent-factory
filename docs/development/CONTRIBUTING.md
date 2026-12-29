@@ -12,7 +12,7 @@
 - **Secret Hygiene**: Never log raw secrets or chain unredacted provider exceptions; route logs through `SecretRedactingFilter` and raise redacted `LLMGatewayError` `from None`.
 - **Tests**: Every new feature or bug fix requires unit tests (`pytest`). Mock external LLM HTTP calls in unit tests so CI runs fast with $0 API quota.
 
-### TypeScript (`frontend/`, Phase 3+)
+### TypeScript (`frontend/`, Phase 1+)
 - **Strict TypeScript** (`"strict": true`); no `any` escapes.
 - **API Types**: Regenerate from FastAPI `/openapi.json` via `openapi-typescript`—never hand-duplicate backend schemas.
 - **Accessibility**: Use shadcn/ui (Radix) primitives and respect `prefers-reduced-motion`.
@@ -22,7 +22,7 @@
 ## 2. Pull Request Checklist
 
 - [ ] Targets the active `phase/...` integration branch (or `main` for verified phase release PRs) with a focused diff (< 400 lines preferred).
-- [ ] `uv run ruff check src tests`, `uv run ruff format --check src tests`, and `uv run pytest -v` pass locally (plus `npm run lint`, `npx tsc --noEmit`, `npm run build` in Phase 3+).
+- [ ] `uv run ruff check src tests`, `uv run ruff format --check src tests`, and `uv run pytest -v` pass locally (plus `pnpm lint`, `pnpm tsc --noEmit`, `pnpm test`, `pnpm build` in Phase 1+).
 - [ ] Checked `git diff --cached --name-only` — zero secrets, `.env`, `.venv`, `logs/`, or `.swarm/` files committed.
 - [ ] Includes a 2-sentence **"AI Engineering Concept Demonstrated"** note in the PR description for cross-learning.
 - [ ] Updates `CHANGELOG.md` and relevant `docs/` if an architectural contract changed.
