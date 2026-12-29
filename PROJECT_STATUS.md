@@ -1,16 +1,16 @@
 # Project Status — AI-AGENT-SYSTEM
 
 **Last updated:** 2026-12-29
-**Current stage:** Phase 0 complete; Phase 0.1 stabilization implemented and pending final verification. Phase 1 is the next planned phase.
+**Current stage:** Phase 0 and Phase 0.1 complete & verified (`55/55` pytest, `ruff check` + `ruff format --check` clean, live Ollama + OpenRouter verified; Gemini/Groq live smoke tests skipped until keys added). Ready for Phase 1 approval.
 
-The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth for phase scope, owners, dependencies, and acceptance criteria. The [Phase 0.1 Stabilization Report](docs/PHASE_0_1_STABILIZATION_REPORT.md) will record final verification evidence.
+The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth for phase scope, owners, dependencies, and acceptance criteria. The [Phase 0.1 Stabilization Report](docs/PHASE_0_1_STABILIZATION_REPORT.md) records the complete Phase 0.1 verification evidence and sign-off.
 
 ## Phase progress tracker
 
 | Phase | Name | Status | Milestone |
 | :--- | :--- | :--- | :--- |
 | **0** | Environment & Provider-Independent LLM Gateway | **Complete** | Isolated Python environment and provider-independent gateway foundation. |
-| **0.1** | LLM Gateway Stabilization & Two-Developer Planning | **Stabilization Implemented — Pending Final Verification** | Concurrency and resilience hardening, usage tracking, redaction, and unified journey. |
+| **0.1** | LLM Gateway Stabilization & Two-Developer Planning | **Complete & Verified** | Concurrency and resilience hardening, usage tracking, redaction, unified journey, and verified `55/55` test & live Ollama/OpenRouter checks (`Gemini`/`Groq` live smoke skipped pending keys). |
 | **1** | Backend API and Frontend Foundation | Planned | FastAPI control plane, workspace foundation, Next.js shell, and CI. |
 | **2** | Database Architecture & Persistence | Planned | Durable PostgreSQL persistence and contract-backed UI flows. |
 | **3** | Secure File Operations & Isolated Docker Sandbox | Planned | Jailed file tools and hardened execution. |
