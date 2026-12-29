@@ -1,30 +1,32 @@
-# Project Status — AI-AGENT-SYSTEM
+﻿# Project Status â€” AI-AGENT-SYSTEM
 
-**Last Updated**: 2026-12-28
-**Current Stage**: Documentation Complete · Phase 0 Complete & Verified (awaiting user approval to start Phase 1)
+**Last updated:** 2026-12-29
+**Current stage:** Phase 0 complete; Phase 0.1 stabilization implemented and pending final verification. Phase 1 is the next planned phase.
 
----
+The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth for phase scope, owners, dependencies, and acceptance criteria. The [Phase 0.1 Stabilization Report](docs/PHASE_0_1_STABILIZATION_REPORT.md) will record final verification evidence.
 
-## Phase Progress Tracker
+## Phase progress tracker
 
-| Phase | Name | Status | Scope Boundary | Key Deliverable |
-| :--- | :--- | :--- | :--- | :--- |
-| **Doc** | Master Documentation & Blueprint | **Completed** | Blueprint | 25-section Master Doc + 27 supporting docs |
-| **Phase 0** | Environment & LLM Gateway | **Completed** | Foundation | Isolated Python 3.12 `uv` `.venv`, Ollama `qwen2.5-coder:3b` ONLINE & verified, LiteLLM Router, fallbacks, structured outputs, 9/9 pytest passing, live cloud + local smoke tests passed |
-| **Phase 1** | Core Backend & Execution Foundation | Pending | MVP Core | FastAPI control plane, workspace manager, hardened Docker sandbox, Git tools |
-| **Phase 2** | Agent Orchestration (LangGraph) | Pending | MVP Core | 5 logical roles, `SKILL.md` profiles, Postgres checkpoints, HITL gates, Tree-sitter Repo Map |
-| **Phase 3** | Frontend & Live Monitoring | Pending | **MVP Complete** | Next.js command centre, `@xyflow/react` DAG, SSE streaming, Proof-Backed HITL cards, Motion/3D hub |
-| **Phase 4** | Software Generation & Parallelism | Pending | Advanced | Verified FastAPI generation → Parallel Git worktrees → Full-stack FastAPI + Next.js generation |
-| **Phase 5** | RAG & MCP Integration | Pending | Advanced | `pgvector` + `tsvector` Hybrid RAG (RRF), local `fastembed`, MCP tool server/client |
-| **Phase 6** | Evaluation & Observability | Pending | Advanced | Arize Phoenix + OpenTelemetry, DeepEval & Ragas CI suite, multi-provider benchmark report |
+| Phase | Name | Status | Milestone |
+| :--- | :--- | :--- | :--- |
+| **0** | Environment & Provider-Independent LLM Gateway | **Complete** | Isolated Python environment and provider-independent gateway foundation. |
+| **0.1** | LLM Gateway Stabilization & Two-Developer Planning | **Stabilization Implemented â€” Pending Final Verification** | Concurrency and resilience hardening, usage tracking, redaction, and unified journey. |
+| **1** | Backend API and Frontend Foundation | Planned | FastAPI control plane, workspace foundation, Next.js shell, and CI. |
+| **2** | Database Architecture & Persistence | Planned | Durable PostgreSQL persistence and contract-backed UI flows. |
+| **3** | Secure File Operations & Isolated Docker Sandbox | Planned | Jailed file tools and hardened execution. |
+| **4** | LangGraph Orchestration & Live Event Streaming | Planned | Durable graph execution, checkpoints, and live SSE workflow view. |
+| **5** | Specialized Agent Roles & Task Delegation | Planned | Typed planning and engineering agents with bounded execution. |
+| **6** | Skills, Repository Context & Prompt Engineering | Planned | Skill loading, repository map, and context-aware prompts. |
+| **7** | Human Approval & Durable Job Queue | Planned | Resumable approval gates and background workers. |
+| **8** | Deterministic QA & Proof-Backed Review | Planned | Sandboxed verification and evidence-backed review. |
+| **9** | FastAPI Generation End-to-End & MVP Command Centre | Planned | MVP milestone with a complete generation and review flow. |
+| **10** | Full-Stack Generation & Parallel Worktrees | Planned | Coordinated backend/frontend generation. |
+| **11** | RAG Knowledge Base & MCP Integration | Planned | Hybrid knowledge retrieval and tool integration. |
+| **12** | Observability, Tracing & Performance Monitoring | Planned | End-to-end telemetry and performance views. |
+| **13** | Agent & RAG Evaluation | Planned | Reproducible quality benchmarks. |
+| **14** | Reliability, Security & Production Readiness | Planned | Security and operational hardening. |
+| **15** | Final Integration, Demonstration & Portfolio | Planned | Verified `v1.0.0` release and demonstration. |
 
----
+## Selected baseline
 
-## Approved Architectural Baselines
-
-- **Agents**: 1 LangGraph Orchestrator + 5 logical roles (*Spec & Architect*, *Task Planner*, *Software Engineer [Skill-parameterized]*, *Verifier & QA*, *Code Reviewer & Docs*).
-- **Backend**: Python 3.12 (`uv`), FastAPI, LangGraph, PydanticAI, LiteLLM, Pydantic v2, PostgreSQL 16 + `pgvector`, Redis + ARQ.
-- **Frontend**: TypeScript, Next.js (App Router), React, Tailwind CSS v4, shadcn/ui (Radix UI), Motion (`motion/react`), `@xyflow/react` + ELK.js, selective React Three Fiber + Drei.
-- **LLMs ($0 Budget)**: Google Gemini Free Tier, Groq Free Tier, OpenRouter `:free` (optional), Ollama local (`qwen2.5-coder:3b` primary CPU model, `qwen2.5-coder:7b` optional).
-- **Observability**: OpenTelemetry + Arize Phoenix (modular OTLP exporter for future Langfuse migration).
-- **Target Generated Stack**: Python + FastAPI first (Phases 1–4A), then Python + FastAPI + Next.js (Phase 4B).
+The planned stack uses Python 3.12, FastAPI, LangGraph, LiteLLM, Pydantic, PostgreSQL/pgvector, Redis/ARQ, and a Next.js/TypeScript frontend. Local inference targets Ollama `qwen2.5-coder:3b`; cloud free tiers are optional and subject to provider policy changes. See [Technology Stack](docs/reference/TECHNOLOGY_STACK.md) and the [system architecture](docs/architecture/SYSTEM_ARCHITECTURE.md).

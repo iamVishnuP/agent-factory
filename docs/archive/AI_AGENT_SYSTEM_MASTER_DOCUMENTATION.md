@@ -1,3 +1,5 @@
+> [!NOTE] Historical Archive — Superseded by [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md), the current phased execution guide.
+
 # AI-AGENT-SYSTEM — Master Technical Documentation
 
 **Project Name**: AI Software Factory (`AI-AGENT-SYSTEM`)

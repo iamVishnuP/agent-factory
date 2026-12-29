@@ -1,6 +1,6 @@
 # Animation, Motion & 3D Strategy — AI-AGENT-SYSTEM
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 > Hardware Constraint: **Intel Core i5 12th Gen, 16 GB RAM, Intel Integrated Graphics**
 
 ## 1. Library Research & Selection Summary

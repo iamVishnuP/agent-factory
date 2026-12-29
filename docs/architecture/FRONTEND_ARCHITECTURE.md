@@ -1,6 +1,6 @@
 # Frontend Architecture — AI-AGENT-SYSTEM
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 > Design Specs: [UI_UX_GUIDELINES.md](../design/UI_UX_GUIDELINES.md) · [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) · [ANIMATION_AND_3D_STRATEGY.md](../design/ANIMATION_AND_3D_STRATEGY.md)
 
 ## 1. Core Stack (TypeScript + Next.js App Router)

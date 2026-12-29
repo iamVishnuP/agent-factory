@@ -1,6 +1,6 @@
 # UI/UX Guidelines — AI Engineering Command Centre
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 
 ## 1. Design Philosophy & Reference Inspiration
 

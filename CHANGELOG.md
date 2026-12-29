@@ -1,18 +1,20 @@
 # Changelog
 
-All notable changes to **AI-AGENT-SYSTEM** are documented in this file.
-This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Conventional Commits](https://www.conventionalcommits.org/).
-
----
+All notable changes to **AI-AGENT-SYSTEM** are documented here. This follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## [Unreleased]
 
 ### Added
-- **Documentation Package (v1.0 Blueprint)**:
-  - Created `docs/AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md` covering all 25 architectural, engineering, security, UI/UX, and collaboration sections.
-  - Created 7 architecture specs (`docs/architecture/`), 5 development guides (`docs/development/`), 3 UI/UX & motion specs (`docs/design/`), 4 research reports (`docs/research/`), and 4 Mermaid diagram files (`docs/diagrams/`).
-  - Created root project files: `README.md`, `PROJECT_STATUS.md`, `TEAM_RESPONSIBILITIES.md`, `CHANGELOG.md`.
-- **Phase 0 (Completed & Verified)**:
-  - Automated Windows environment inspection and isolated Python 3.12.16 environment (`uv 0.14.0`, `backend/.venv`, `backend/uv.lock`).
-  - Installed Ollama `0.40.26` and pulled `qwen2.5-coder:3b` (1.9 GB) with live CPU structured-output verification.
-  - Implemented provider-independent `LLMGateway` (`LiteLLM Router`) supporting Gemini Free, Groq Free, OpenRouter `:free`, and local Ollama, with pre-flight Groq 6K token guard, `429` cooldown/fallback, local concurrency semaphore, secret-redacting logging, CLI, and 9 passing pytest unit tests.
+- Unified `docs/DEVELOPMENT_JOURNEY.md` as the primary phased execution guide for both developers, covering completed foundations and planned Phases 1–15.
+- Consolidated canonical stack, environment, and Git guidance under `docs/reference/` and added the Phase 0.1 stabilization report destination.
+- Organized superseded master documentation, roadmap, and Phase 0 implementation plan under `docs/archive/` with historical archive notices.
+
+### Changed
+- Updated the README, project status, and team ownership documentation to distinguish completed Phase 0 work, Phase 0.1 pending final verification, and planned future phases.
+- Repaired active documentation links and standardized feature branch naming to `feature/`.
+
+## [2026-12-28] — Phase 0 and v1.0 Blueprint History
+
+### Added
+- **Documentation Package (v1.0 Blueprint):** Created the 25-section master documentation and supporting architecture, development, design, research, and Mermaid diagram documents, along with the root project files.
+- **Phase 0 (Completed):** Established isolated Python 3.12 environment and Ollama `qwen2.5-coder:3b`; implemented the provider-independent LiteLLM gateway for Gemini, Groq, OpenRouter, and local Ollama, including token guard, cooldown/fallback, local concurrency, secret-redacting logging, CLI, and the recorded nine passing unit tests and smoke checks.

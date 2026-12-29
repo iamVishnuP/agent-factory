@@ -1,6 +1,6 @@
 # Free LLM Providers & Local Models Research (Verified Late 2026)
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 > Budget Constraint: **$0 API Spend** · Target Local Machine: **Windows, Intel i5 12th Gen, 16 GB RAM, CPU-first**
 
 ## 1. Verified Free Hosted APIs (No Credit Card Required)

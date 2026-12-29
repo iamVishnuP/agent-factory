@@ -1,6 +1,6 @@
 # Multi-Agent Architecture — AI-AGENT-SYSTEM
 
-> Parent Document: [AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md](../AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)
+> Parent Document: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 > Diagram: [AGENT_WORKFLOW.md](../diagrams/AGENT_WORKFLOW.md)
 
 ## 1. Orchestrator + 5 Logical Roles

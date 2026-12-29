@@ -1,55 +1,31 @@
 # AI-AGENT-SYSTEM — AI Software Factory
 
-> A multi-agent AI software engineering platform that transforms natural-language software requirements into verified, tested, and reviewed software projects—engineered from first principles for **$0 API cost** and deep practical mastery of **AI Engineering**.
+AI-AGENT-SYSTEM is a two-developer project to build a stateful, tool-using platform that turns software requirements into tested, reviewed projects. Its design targets provider-independent AI, deterministic verification, isolated execution, and a $0 API budget; third-party free-tier terms can change.
 
----
+## Start here
 
-## Overview
+**[Development Journey](docs/DEVELOPMENT_JOURNEY.md)** is the primary daily source of truth for the phased plan, current boundaries, task split, dependencies, deliverables, and acceptance criteria.
 
-**AI-AGENT-SYSTEM** is a stateful, tool-using multi-agent software engineering platform built with **Python 3.12 (LangGraph, PydanticAI, LiteLLM, FastAPI, PostgreSQL + pgvector)** and **TypeScript (Next.js, React, Tailwind CSS, shadcn/ui, React Flow, Motion, selective React Three Fiber)**.
+- [Phase 0.1 Stabilization Report](docs/PHASE_0_1_STABILIZATION_REPORT.md) — final evidence and Phase 1 readiness (report is being completed in the verification wave).
+- [Project status](PROJECT_STATUS.md) · [Team responsibilities](TEAM_RESPONSIBILITIES.md) · [Changelog](CHANGELOG.md)
 
-Unlike toy chatbots that simulate agents "chatting" about code, AI-AGENT-SYSTEM executes a controlled, inspectable engineering pipeline:
+### How Both Developers Use This Repo
 
-1. **Specification & Architecture** — Converts a natural-language prompt into a validated `ProjectSpec` (user stories, API contracts, schema, file plan).
-2. **Human-in-the-Loop (HITL) Gate** — Pauses execution via durable LangGraph checkpoints so a developer can inspect, edit, or approve the blueprint.
-3. **Task Planning** — Generates a typed **Task DAG** with explicit file ownership and skill profiles (`backend`, `frontend`, `database`).
-4. **Code Generation & Execution** — Software Engineer agent(s) apply `SEARCH/REPLACE` edits in isolated Git worktrees using `SKILL.md` profiles and Tree-sitter Repo Maps.
-5. **Deterministic Verification (QA)** — Runs *real* `pytest`, `ruff`, and type-checkers inside a hardened Docker sandbox (`--network=none`, non-root) and loops real stack traces back for bounded self-correction.
-6. **Code Review & Documentation** — Audits diffs against requirements and security rules, producing a **Proof-Backed Review Card** before final human approval.
+Start with the active phase in the Development Journey, agree on shared contracts before implementation, and work on `feature/` branches from the current phase branch. Dev 1 owns AI and backend implementation; Dev 2 owns frontend and product experience. Review each other’s PRs and use the phase integration checkpoints to connect the pieces. See the [Git workflow](docs/reference/GIT_WORKFLOW.md) and [contributing guide](docs/development/CONTRIBUTING.md).
 
----
+## Documentation
 
-## Key Engineering Highlights
+- **Reference:** [Technology stack](docs/reference/TECHNOLOGY_STACK.md) · [Environment setup](docs/reference/ENVIRONMENT_SETUP.md) · [Git workflow](docs/reference/GIT_WORKFLOW.md)
+- **Architecture:** [System](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Agents](docs/architecture/AGENT_ARCHITECTURE.md) · [Database](docs/architecture/DATABASE_ARCHITECTURE.md) · [Frontend](docs/architecture/FRONTEND_ARCHITECTURE.md) · [LLM gateway](docs/architecture/LLM_GATEWAY_ARCHITECTURE.md) · [RAG](docs/architecture/RAG_ARCHITECTURE.md) · [Security](docs/architecture/SECURITY_ARCHITECTURE.md)
+- **Design:** [UI/UX guidelines](docs/design/UI_UX_GUIDELINES.md) · [Design system](docs/design/DESIGN_SYSTEM.md) · [Animation and 3D strategy](docs/design/ANIMATION_AND_3D_STRATEGY.md)
+- **Diagrams:** [System overview](docs/diagrams/SYSTEM_OVERVIEW.md) · [Agent workflow](docs/diagrams/AGENT_WORKFLOW.md) · [Database ERD](docs/diagrams/DATABASE_ERD.md) · [LLM gateway flow](docs/diagrams/LLM_GATEWAY_FLOW.md)
+- **Research:** [Technology comparison](docs/research/TECHNOLOGY_COMPARISON.md) · [Free LLM provider research](docs/research/FREE_LLM_PROVIDER_RESEARCH.md) · [Repository analysis](docs/research/REPOSITORY_ANALYSIS.md) · [Learning resources](docs/research/LEARNING_RESOURCES.md)
+- **Historical:** [Archived v1.0 master blueprint](docs/archive/AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md) · [Archived roadmap](docs/archive/DEVELOPMENT_ROADMAP.md) · [Archived Phase 0 implementation plan](docs/archive/PHASE_0_IMPLEMENTATION.md)
 
-- **$0 Budget Multi-Provider LLM Gateway**: Powered by **LiteLLM Router** across **Google Gemini (Free Tier)**, **Groq (Free Tier)**, **OpenRouter (`:free`)**, and local CPU-friendly **Ollama (`qwen2.5-coder:3b` / `7b`)** with task-tier routing, token budgeting, and automatic `429` cooldown/fallback.
-- **1 Orchestrator + 5 Logical Roles**: Avoids the context-rot and coordination bloat of 9+ chatty agents by parameterizing a single Software Engineer engine with reusable **`SKILL.md`** profiles.
-- **Hybrid Code Intelligence**: Combines **Tree-sitter + PageRank Repo Maps** (for code structure) with **PostgreSQL `pgvector` + `tsvector` + Reciprocal Rank Fusion (RRF)** (for ADRs, coding standards, framework docs, and episodic error memory).
-- **Observability & 4-Layer Evaluation**: Instrumented via **OpenTelemetry + Arize Phoenix** (modular for future Langfuse adoption) and evaluated with deterministic sandbox tests + **DeepEval** + **Ragas**.
-- **AI Command-Centre UI**: Next.js + shadcn/ui + `@xyflow/react` (ELK.js) workflow graphs + Motion + selective low-poly React Three Fiber hub optimized for integrated graphics.
+## Implementation status
 
----
+Phase 0 environment and gateway foundation is complete. Phase 0.1 stabilization is implemented and pending final verification. Phases 1–15 are planned work; their scope in the journey is not a claim that those features are implemented.
 
-## Documentation Index
+## Hardware and isolation
 
-Start with the **[Master Documentation](docs/AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md)** (25 comprehensive sections), or jump directly to any module:
-
-| Category | Documents |
-| :--- | :--- |
-| **Master Spec** | [Master Documentation](docs/AI_AGENT_SYSTEM_MASTER_DOCUMENTATION.md) · [Project Status](PROJECT_STATUS.md) · [Team Responsibilities](TEAM_RESPONSIBILITIES.md) · [Changelog](CHANGELOG.md) |
-| **Architecture** | [System](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Agents](docs/architecture/AGENT_ARCHITECTURE.md) · [LLM Gateway](docs/architecture/LLM_GATEWAY_ARCHITECTURE.md) · [RAG](docs/architecture/RAG_ARCHITECTURE.md) · [Database](docs/architecture/DATABASE_ARCHITECTURE.md) · [Frontend](docs/architecture/FRONTEND_ARCHITECTURE.md) · [Security](docs/architecture/SECURITY_ARCHITECTURE.md) |
-| **Design & UX** | [UI/UX Guidelines](docs/design/UI_UX_GUIDELINES.md) · [Design System](docs/design/DESIGN_SYSTEM.md) · [Animation & 3D Strategy](docs/design/ANIMATION_AND_3D_STRATEGY.md) |
-| **Development** | [Development Roadmap](docs/development/DEVELOPMENT_ROADMAP.md) · [Phase 0 Implementation](docs/development/PHASE_0_IMPLEMENTATION.md) · [Environment Setup](docs/development/ENVIRONMENT_SETUP.md) · [Contributing](docs/development/CONTRIBUTING.md) · [Git Workflow](docs/development/GIT_WORKFLOW.md) |
-| **Research** | [Repository Analysis](docs/research/REPOSITORY_ANALYSIS.md) · [Technology Comparison](docs/research/TECHNOLOGY_COMPARISON.md) · [Free LLM Providers](docs/research/FREE_LLM_PROVIDER_RESEARCH.md) · [Learning Resources](docs/research/LEARNING_RESOURCES.md) |
-| **Diagrams** | [System Overview](docs/diagrams/SYSTEM_OVERVIEW.md) · [Agent Workflow](docs/diagrams/AGENT_WORKFLOW.md) · [Database ERD](docs/diagrams/DATABASE_ERD.md) · [LLM Gateway Flow](docs/diagrams/LLM_GATEWAY_FLOW.md) |
-
----
-
-## Project Status
-
-Currently entering **Phase 0 — Environment & Provider-Independent LLM Gateway**. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for live progress and milestones.
-
----
-
-## Hardware & Isolation Guarantee
-
-Engineered for a **Windows laptop (Intel Core i5 12th Gen, 16 GB RAM, Intel integrated graphics, CPU-first local inference)**. All Python dependencies live in a project-local `uv` `.venv` (Python 3.12), Node dependencies live in `frontend/node_modules`, and external services run in isolated Docker containers. Zero global package pollution.
+The target is a Windows laptop with an Intel Core i5 12th Gen, 16 GB RAM, Intel integrated graphics, and CPU-first local inference. Python dependencies use a project-local `uv` environment, frontend dependencies stay in the project, and external services run in Docker. Follow [environment setup](docs/reference/ENVIRONMENT_SETUP.md) for current prerequisites and commands.

@@ -1,3 +1,5 @@
+> [!NOTE] Historical Archive — Superseded by [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md), the current phased execution guide.
+
 # Phase 0 Implementation Specification — Environment & LLM Gateway
 
 > Parent Document: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md)
