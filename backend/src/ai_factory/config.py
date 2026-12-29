@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from enum import StrEnum
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import Field, SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class LLMMode(StrEnum):
@@ -67,6 +68,10 @@ class Settings(BaseSettings):
         default="openrouter/openrouter/free",
         alias="LLM_OPENROUTER_FREE_MODEL",
     )
+    openrouter_fallback_models: Annotated[list[str], NoDecode] = Field(
+        default_factory=list,
+        alias="LLM_OPENROUTER_FALLBACK_MODELS",
+    )
 
     # Local CPU-first Ollama settings (16 GB RAM Windows laptop)
     ollama_api_base: str = Field(default="http://localhost:11434", alias="OLLAMA_API_BASE")
@@ -90,12 +95,13 @@ class Settings(BaseSettings):
     )
     cooldown_seconds: int = Field(default=60, ge=5, le=600, alias="LLM_COOLDOWN_SECONDS")
     num_retries: int = Field(default=2, ge=0, le=5, alias="LLM_NUM_RETRIES")
-    request_timeout_seconds: int = Field(
-        default=90,
-        ge=5,
+    request_timeout_seconds: float = Field(
+        default=90.0,
+        ge=0.1,
         le=300,
         alias="LLM_REQUEST_TIMEOUT_SECONDS",
     )
+    usage_log_path: str | None = Field(default=None, alias="LLM_USAGE_LOG_PATH")
     structured_output_retries: int = Field(
         default=2,
         ge=0,
@@ -105,6 +111,47 @@ class Settings(BaseSettings):
 
     # Logging
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+
+    @field_validator("openrouter_fallback_models", mode="before")
+    @classmethod
+    def _parse_openrouter_fallback_models(cls, value: Any) -> list[str]:
+        if value is None or value == "":
+            return []
+        if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                return []
+            if stripped.startswith("["):
+                parsed = json.loads(stripped)
+                if not isinstance(parsed, list):
+                    raise ValueError("OpenRouter fallback models must be a JSON list")
+                value = parsed
+            else:
+                value = stripped.split(",")
+        if not isinstance(value, (list, tuple)):
+            raise ValueError("OpenRouter fallback models must be a list or comma-separated string")
+        return [str(model).strip() for model in value if str(model).strip()]
+
+    @field_validator("usage_log_path", mode="before")
+    @classmethod
+    def _normalize_usage_log_path(cls, value: Any) -> str | None:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return None
+        return str(value).strip()
+
+    def resolved_openrouter_models(self) -> list[str]:
+        """Return ordered, deduplicated models with LiteLLM's OpenRouter prefix."""
+        entries = [self.openrouter_free_model, *self.openrouter_fallback_models]
+        resolved: list[str] = []
+        for item in entries:
+            model = item.strip()
+            if not model:
+                continue
+            if not model.startswith("openrouter/"):
+                model = f"openrouter/{model}"
+            if model not in resolved:
+                resolved.append(model)
+        return resolved
 
     def has_key(self, secret: SecretStr | None) -> bool:
         """Return True if a SecretStr is set and non-empty."""
@@ -130,6 +177,8 @@ class Settings(BaseSettings):
             "local_num_ctx": self.local_num_ctx,
             "local_max_concurrency": self.local_max_concurrency,
             "groq_max_prompt_tokens": self.groq_max_prompt_tokens,
+            "openrouter_models": self.resolved_openrouter_models(),
+            "usage_log_enabled": self.usage_log_path is not None,
         }
 
 
