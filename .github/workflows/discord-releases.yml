@@ -1,9 +1,9 @@
-
 name: Discord GitHub Releases Notifications
 
 on:
   release:
-    types: [published, prereleased, released]
+    # `published` covers both stable releases and pre-releases (once each).
+    types: [published, edited, deleted, unpublished]
 
 jobs:
   notify-discord:
@@ -18,15 +18,38 @@ jobs:
           URL: ${{ github.event.release.html_url }}
           AUTHOR: ${{ github.event.release.author.login }}
           BODY: ${{ github.event.release.body }}
-          DRAFT: ${{ github.event.release.draft }}
           PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
-          case "$ACTION" in
-            published) STATUS="New release published" ;;
-            prereleased) STATUS="Pre-release published" ;;
-            released) STATUS="Release published" ;;
-            *) STATUS="Release update" ;;
-          esac
+          set -euo pipefail
+
+          if [ -z "${WEBHOOK:-}" ]; then
+            echo "::error::DISCORD_RELEASES_WEBHOOK_URL secret is not configured."
+            exit 1
+          fi
+
+          if [ "$ACTION" = "published" ]; then
+            if [ "$PRERELEASE" = "true" ]; then
+              STATUS="Pre-release published"
+            else
+              STATUS="New release published"
+            fi
+          else
+            case "$ACTION" in
+              edited) STATUS="Release edited" ;;
+              deleted) STATUS="Release deleted" ;;
+              unpublished) STATUS="Release unpublished" ;;
+              *) STATUS="Release update" ;;
+            esac
+          fi
+
+          TITLE="${TITLE:-}"
+          BODY="${BODY:-}"
+          AUTHOR="${AUTHOR:-}"
+          PRERELEASE="${PRERELEASE:-false}"
+
+          if [ -z "$TITLE" ]; then
+            TITLE="$TAG"
+          fi
 
           PAYLOAD=$(jq -n \
             --arg status "$STATUS" \
@@ -36,13 +59,14 @@ jobs:
             --arg author "$AUTHOR" \
             --arg body "$BODY" \
             '{
+              allowed_mentions: {parse: []},
               embeds: [{
                 title: $status,
                 description: ("**" + $title + "**\nTag: `" + $tag + "`"),
                 url: $url,
                 color: 5763719,
                 fields: [
-                  {name: "Published by", value: $author, inline: true},
+                  {name: "Published by", value: (if $author == "" then "N/A" else $author end), inline: true},
                   {name: "Release notes", value: (if $body == "" then "No release notes provided" else ($body | .[0:900]) end), inline: false}
                 ]
               }]

@@ -1,9 +1,11 @@
-
 name: Discord Branch Push Notifications
 
 on:
   push:
+    # Notify for pushes to every branch and tag (including new/deleted refs).
     branches:
+      - '**'
+    tags:
       - '**'
 
 permissions:
@@ -19,46 +21,100 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           REPOSITORY: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
           ACTOR: ${{ github.actor }}
-          
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           set -euo pipefail
 
-          COMMITS=$(jq -r '
-            [.commits[:5][]? |
-            "• " + (.message | split("\n")[0])]
-            | join("\n")
-          ' "$GITHUB_EVENT_PATH")
-
-          COUNT=$(jq '.commits | length' "$GITHUB_EVENT_PATH")
-          COMPARE=$(jq -r '.compare // empty' "$GITHUB_EVENT_PATH")
-
-          if [ -z "$COMMITS" ]; then
-            COMMITS="No commit details available."
+          if [ -z "${DISCORD_WEBHOOK_URL:-}" ]; then
+            echo "::error::DISCORD_WEBHOOK_URL secret is not configured."
+            exit 1
           fi
 
-          if [ "$COUNT" -gt 5 ]; then
+          BEFORE=$(jq -r '.before // ""' "$GITHUB_EVENT_PATH")
+          AFTER=$(jq -r '.after // ""' "$GITHUB_EVENT_PATH")
+          CREATED=$(jq -r '.created // false' "$GITHUB_EVENT_PATH")
+          DELETED=$(jq -r '.deleted // false' "$GITHUB_EVENT_PATH")
+          FORCED=$(jq -r '.forced // false' "$GITHUB_EVENT_PATH")
+          ZERO_SHA="0000000000000000000000000000000000000000"
+
+          COUNT=$(jq '.commits | length' "$GITHUB_EVENT_PATH")
+
+          COMMITS=$(jq -r '
+            [.commits[:10][]? |
+              "• `" + (.id[0:7]) + "` " +
+              ((.message | split("\n")[0]) | .[0:120]) +
+              (if (.author.username // "") != "" then " (@" + .author.username + ")"
+               elif (.author.name // "") != "" then " (" + .author.name + ")"
+               else "" end)
+            ] | join("\n")
+          ' "$GITHUB_EVENT_PATH")
+
+          if [ "$COUNT" -gt 10 ]; then
             COMMITS="$COMMITS
-          ...and $((COUNT - 5)) more commits."
+          ...and $((COUNT - 10)) more commit(s)."
+          fi
+
+          if [ "$REF_TYPE" = "tag" ]; then
+            REF_LABEL="Tag"
+          else
+            REF_LABEL="Branch"
+          fi
+
+          if [ "$DELETED" = "true" ]; then
+            if [ "$REF_TYPE" = "tag" ]; then
+              TITLE="Tag deleted: $BRANCH"
+              LINK="$REPO_URL/tags"
+            else
+              TITLE="Branch deleted: $BRANCH"
+              LINK="$REPO_URL/commit/$BEFORE"
+            fi
+            COMMITS="The $REF_TYPE was deleted."
+          elif [ "$REF_TYPE" = "tag" ]; then
+            TITLE="New tag pushed: $BRANCH"
+            LINK="$REPO_URL/releases/tag/$BRANCH"
+          elif [ "$CREATED" = "true" ] || [ "$BEFORE" = "$ZERO_SHA" ]; then
+            TITLE="New branch pushed: $BRANCH"
+            LINK="$REPO_URL/commit/$AFTER"
+          elif [ "$FORCED" = "true" ]; then
+            TITLE="Branch force-pushed: $BRANCH"
+            LINK="$REPO_URL/compare/$BEFORE...$AFTER"
+          else
+            TITLE="New push to $BRANCH"
+            LINK="$REPO_URL/compare/$BEFORE...$AFTER"
+          fi
+
+          if [ -z "$COMMITS" ]; then
+            if [ "$REF_TYPE" = "tag" ]; then
+              COMMITS="Tag was pushed."
+            else
+              COMMITS="No commit details available."
+            fi
           fi
 
           jq -n \
             --arg repo "$REPOSITORY" \
             --arg branch "$BRANCH" \
+            --arg ref_label "$REF_LABEL" \
             --arg actor "$ACTOR" \
             --arg commits "$COMMITS" \
-            --arg compare "$COMPARE" \
+            --arg count "$COUNT" \
+            --arg title "$TITLE" \
+            --arg url "$LINK" \
             '{
               username: "GitHub",
               allowed_mentions: {parse: []},
               embeds: [{
-                title: ("New push to " + $branch),
-                url: $compare,
-                description:
+                title: ($title | .[0:256]),
+                url: $url,
+                description: (
                   ("**Repository:** " + $repo +
-                   "\n**Branch:** `" + $branch + "`" +
+                   "\n**" + $ref_label + ":** `" + $branch + "`" +
                    "\n**Developer:** " + $actor +
-                   "\n\n**Commits:**\n" + $commits),
+                   "\n**Commits:** " + $count +
+                   "\n\n" + $commits) | .[0:4096]
+                ),
                 color: 5763719
               }]
             }' |
