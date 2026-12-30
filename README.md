@@ -11,7 +11,7 @@ AI-AGENT-SYSTEM is a two-developer project to build a stateful, tool-using platf
 
 ### How Both Developers Use This Repo
 
-Start with the active phase in the Development Journey, agree on shared contracts before implementation, and work on `feature/` branches from the current phase branch. Dev 1 owns AI and backend implementation; Dev 2 owns frontend and product experience. Review each other’s PRs and use the phase integration checkpoints to connect the pieces. See the [Git workflow](docs/reference/GIT_WORKFLOW.md) and [contributing guide](docs/development/CONTRIBUTING.md).
+Start with the active phase in the Development Journey, agree on shared contracts before implementation, and work on `feature/` branches from the current phase branch. Both developers work equally on **both backend/AI and frontend/product** (`~50%` each per phase) via balanced full-stack vertical slices (Track A and Track B). Review each other’s full-stack PRs and use the phase integration checkpoints to connect the pieces. See the [Git workflow](docs/reference/GIT_WORKFLOW.md) and [contributing guide](docs/development/CONTRIBUTING.md).
 
 ## Documentation
 

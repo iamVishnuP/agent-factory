@@ -2,7 +2,7 @@
 
 > **Canonical Reference** · Team Ownership: [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md) · Contributing Rules: [CONTRIBUTING.md](../development/CONTRIBUTING.md) · Execution Plan: [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md)
 
-This guide defines the practical GitHub workflow for our 2-developer team (**Dev 1** and **Dev 2** in [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md)). Commands are written for **Windows PowerShell**.
+This guide defines the practical GitHub workflow for our 2-developer full-stack team (**Dev 1 — Track A** and **Dev 2 — Track B** in [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md), with both developers working equally across `backend/` and `frontend/`). Commands are written for **Windows PowerShell**.
 
 ---
 
@@ -145,7 +145,7 @@ Shared contract files are `backend/src/ai_factory/config.py`, [.env.example](../
 ### Daily Conflict Prevention
 
 1. Fetch updates at the start of every session (`git fetch origin`).
-2. Stay within your assigned module ownership in [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md).
+2. Stay within your assigned phase tasks / vertical slice in [DEVELOPMENT_JOURNEY.md](../DEVELOPMENT_JOURNEY.md) and [TEAM_RESPONSIBILITIES.md](../../TEAM_RESPONSIBILITIES.md) so both developers avoid editing the same backend or frontend files concurrently.
 3. Keep PRs small (< 400 LOC) and merge every 1–3 days.
 
 ### Updating Your Feature Branch & Resolving Conflicts
