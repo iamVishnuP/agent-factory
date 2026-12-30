@@ -11,6 +11,7 @@ All notable changes to **AI-AGENT-SYSTEM** are documented here. This follows [Ke
 - Organized superseded master documentation, roadmap, and Phase 0 implementation plan under `docs/archive/` with historical archive notices.
 
 ### Changed
+- Rebalanced `docs/DEVELOPMENT_JOURNEY.md` (Phases 1–15), `TEAM_RESPONSIBILITIES.md`, `README.md`, and `docs/reference/GIT_WORKFLOW.md` from a single-layer split (Dev 1 backend / Dev 2 frontend) to **equal full-stack ownership** where both developers work ~50% on backend/AI and ~50% on frontend/UI in every phase (`269 h` BE / `257 h` FE for Dev 1; `257 h` BE / `270 h` FE for Dev 2; `0.16%` total-hours variance).
 - Marked Phase 0.1 **Complete & Verified** in `PROJECT_STATUS.md` (with `55/55` passing unit tests, clean lint/formatting, live Ollama/OpenRouter smoke verification, and Gemini/Groq live smoke tests noted as skipped pending API keys), updated `README.md` and `TEAM_RESPONSIBILITIES.md`, and confirmed readiness for Phase 1 approval.
 - Remediated Phase 0.1 independent review defects (`logging_config.py` quoted JSON/dict redaction and `%`-format/traceback fixes, `test_gateway_resilience.py` async local concurrency test, `tokens.py` $O(N)$ matching) and applied `ruff format` cleanly across all 15 backend source and test files.
 - Repaired active documentation links and standardized feature branch naming to `feature/`.
