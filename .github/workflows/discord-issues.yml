@@ -1,0 +1,61 @@
+
+name: Discord GitHub Issues Notifications
+
+on:
+  issues:
+    types: [opened, assigned, closed, reopened, labeled]
+  issue_comment:
+    types: [created]
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send issue notification
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_ISSUES_WEBHOOK_URL }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.issue.html_url }}
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          ACTOR: ${{ github.actor }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          case "$EVENT:$ACTION" in
+            issues:opened) STATUS="New issue opened" ;;
+            issues:assigned) STATUS="Issue assigned" ;;
+            issues:closed) STATUS="Issue closed" ;;
+            issues:reopened) STATUS="Issue reopened" ;;
+            issues:labeled) STATUS="Issue labeled" ;;
+            issue_comment:created) STATUS="New issue comment" ;;
+            *) STATUS="Issue update" ;;
+          esac
+
+          PAYLOAD=$(jq -n \
+            --arg status "$STATUS" \
+            --arg title "$TITLE" \
+            --arg url "$URL" \
+            --arg number "$NUMBER" \
+            --arg author "$AUTHOR" \
+            --arg actor "$ACTOR" \
+            --arg comment "$COMMENT" \
+            '{
+              embeds: [{
+                title: $status,
+                description: ("**#" + $number + " — " + $title + "**"),
+                url: $url,
+                color: 15105570,
+                fields: [
+                  {name: "Issue author", value: $author, inline: true},
+                  {name: "Triggered by", value: $actor, inline: true},
+                  {name: "Comment", value: (if $comment == "" then "N/A" else ($comment | .[0:900]) end), inline: false}
+                ]
+              }]
+            }')
+
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$WEBHOOK"
