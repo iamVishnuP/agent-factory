@@ -1,0 +1,68 @@
+
+name: Discord Branch Push Notifications
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          set -euo pipefail
+
+          COMMITS=$(jq -r '
+            [.commits[:5][]? |
+            "• " + (.message | split("\n")[0])]
+            | join("\n")
+          ' "$EVENT_PATH")
+
+          COUNT=$(jq '.commits | length' "$EVENT_PATH")
+          COMPARE=$(jq -r '.compare // empty' "$EVENT_PATH")
+
+          if [ -z "$COMMITS" ]; then
+            COMMITS="No commit details available."
+          fi
+
+          if [ "$COUNT" -gt 5 ]; then
+            COMMITS="$COMMITS
+          ...and $((COUNT - 5)) more commits."
+          fi
+
+          jq -n \
+            --arg repo "$REPOSITORY" \
+            --arg branch "$BRANCH" \
+            --arg actor "$ACTOR" \
+            --arg commits "$COMMITS" \
+            --arg compare "$COMPARE" \
+            '{
+              username: "GitHub",
+              allowed_mentions: {parse: []},
+              embeds: [{
+                title: ("New push to " + $branch),
+                url: $compare,
+                description:
+                  ("**Repository:** " + $repo +
+                   "\n**Branch:** `" + $branch + "`" +
+                   "\n**Developer:** " + $actor +
+                   "\n\n**Commits:**\n" + $commits),
+                color: 5763719
+              }]
+            }' |
+            curl --fail-with-body --silent --show-error \
+              -H "Content-Type: application/json" \
+              -X POST "$DISCORD_WEBHOOK_URL" \
+              --data-binary @-
