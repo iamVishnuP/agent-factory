@@ -1,0 +1,73 @@
+
+name: Discord Pull Request Notifications
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notification to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_PR_WEBHOOK_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_ACTION: ${{ github.event.action }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          REVIEWER: ${{ github.event.review.user.login }}
+          REVIEW_STATE: ${{ github.event.review.state }}
+          MERGED: ${{ github.event.pull_request.merged }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request_review" ]; then
+            ACTION="Review submitted"
+            DETAILS="Reviewer: $REVIEWER | Review: $REVIEW_STATE"
+          else
+            case "$PR_ACTION" in
+              opened) ACTION="Pull request opened" ;;
+              synchronize) ACTION="Pull request updated with new commits" ;;
+              reopened) ACTION="Pull request reopened" ;;
+              closed)
+                if [ "$MERGED" = "true" ]; then
+                  ACTION="Pull request merged"
+                else
+                  ACTION="Pull request closed without merging"
+                fi
+                ;;
+              *) ACTION="Pull request: $PR_ACTION" ;;
+            esac
+            DETAILS="Author: $PR_AUTHOR"
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg title "$PR_TITLE" \
+            --arg url "$PR_URL" \
+            --arg action "$ACTION" \
+            --arg details "$DETAILS" \
+            --arg head "$HEAD_BRANCH" \
+            --arg base "$BASE_BRANCH" \
+            '{
+              embeds: [{
+                title: $action,
+                description: ("**" + $title + "**"),
+                url: $url,
+                color: 5793266,
+                fields: [
+                  {name: "Details", value: $details, inline: false},
+                  {name: "Source branch", value: $head, inline: true},
+                  {name: "Target branch", value: $base, inline: true}
+                ]
+              }]
+            }')
+
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
