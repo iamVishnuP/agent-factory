@@ -1,0 +1,146 @@
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  Bot,
+  Code2,
+  Cpu,
+  FolderGit2,
+  FolderPlus,
+  GitBranch,
+  LayoutDashboard,
+  Settings,
+  TerminalSquare,
+  TestTube2,
+  type LucideIcon,
+} from "lucide-react";
+
+export interface NavScreenItem {
+  id: number;
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  phase: string;
+  implemented: boolean;
+  description: string;
+}
+
+export const COMMAND_CENTRE_SCREENS: NavScreenItem[] = [
+  {
+    id: 1,
+    label: "Main Dashboard",
+    href: "/",
+    icon: LayoutDashboard,
+    phase: "P1 / P9",
+    implemented: true,
+    description: "Command-centre overview, active projects, and live provider health.",
+  },
+  {
+    id: 2,
+    label: "Projects & Creation",
+    href: "/projects",
+    icon: FolderPlus,
+    phase: "P1",
+    implemented: true,
+    description: "Create and manage path-jailed project workspaces.",
+  },
+  {
+    id: 3,
+    label: "Project Workspace",
+    href: "/workspace",
+    icon: FolderGit2,
+    phase: "P2–P3",
+    implemented: false,
+    description: "Unified split-pane IDE combining graph, files, diffs, and logs.",
+  },
+  {
+    id: 4,
+    label: "Agent Monitor",
+    href: "/monitor",
+    icon: Activity,
+    phase: "P4",
+    implemented: false,
+    description: "Real-time run telemetry, token counters, and pause/cancel controls.",
+  },
+  {
+    id: 5,
+    label: "Agent Workflow",
+    href: "/workflow",
+    icon: GitBranch,
+    phase: "P4",
+    implemented: false,
+    description: "Interactive @xyflow/react + ELK.js LangGraph orchestration DAG.",
+  },
+  {
+    id: 6,
+    label: "Code Viewer",
+    href: "/code",
+    icon: Code2,
+    phase: "P3",
+    implemented: false,
+    description: "Syntax-highlighted file inspection and side-by-side git diffs.",
+  },
+  {
+    id: 7,
+    label: "File Explorer",
+    href: "/files",
+    icon: Bot,
+    phase: "P3",
+    implemented: false,
+    description: "Jailed workspace tree with Git status and task file-ownership badges.",
+  },
+  {
+    id: 8,
+    label: "Execution Logs",
+    href: "/logs",
+    icon: TerminalSquare,
+    phase: "P3–P4",
+    implemented: false,
+    description: "Virtualized live SSE console with severity and sandbox filters.",
+  },
+  {
+    id: 9,
+    label: "Test Results",
+    href: "/tests",
+    icon: TestTube2,
+    phase: "P8",
+    implemented: false,
+    description: "Deterministic pytest, ruff, and mypy verification proof matrix.",
+  },
+  {
+    id: 10,
+    label: "Evaluations",
+    href: "/evaluations",
+    icon: BarChart3,
+    phase: "P13",
+    implemented: false,
+    description: "DeepEval and Ragas pass@1 and retrieval quality benchmarks.",
+  },
+  {
+    id: 11,
+    label: "Knowledge Base",
+    href: "/knowledge",
+    icon: BookOpen,
+    phase: "P11",
+    implemented: false,
+    description: "Hybrid RAG document ingestion (pgvector + tsvector + RRF) and MCP.",
+  },
+  {
+    id: 12,
+    label: "Model Providers",
+    href: "/providers",
+    icon: Cpu,
+    phase: "P1",
+    implemented: true,
+    description: "Live $0 LLM Gateway routing, provider availability, cooldowns, and usage.",
+  },
+  {
+    id: 13,
+    label: "System Settings",
+    href: "/settings",
+    icon: Settings,
+    phase: "P14",
+    implemented: false,
+    description: "Theme, reduced motion, sandbox caps, and observability controls.",
+  },
+];

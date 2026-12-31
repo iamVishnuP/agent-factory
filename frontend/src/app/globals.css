@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+ * AI-AGENT-SYSTEM Design System Tokens (Tailwind v4 @theme in OKLCH)
+ * Default: Precision Telemetry Dark
+ * Supported: Crisp Technical Light ([data-theme="light"])
+ * See docs/design/DESIGN_SYSTEM.md
+ */
+:root,
+[data-theme="dark"] {
+  --bg-canvas: oklch(0.145 0.014 260);
+  --bg-surface: oklch(0.195 0.018 260);
+  --bg-elevated: oklch(0.235 0.02 260);
+  --fg-primary: oklch(0.96 0.008 250);
+  --fg-secondary: oklch(0.76 0.016 250);
+  --fg-muted: oklch(0.64 0.015 250);
+  --border-subtle: oklch(0.32 0.02 255 / 0.55);
+  --border-strong: oklch(0.42 0.025 255 / 0.75);
+  --accent-primary: oklch(0.75 0.14 225);
+  --accent-secondary: oklch(0.62 0.18 270);
+  --accent-foreground: oklch(0.14 0.015 260);
+  --status-running: oklch(0.78 0.14 205);
+  --status-passed: oklch(0.72 0.16 158);
+  --status-hitl: oklch(0.78 0.16 78);
+  --status-failed: oklch(0.66 0.21 18);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-canvas: oklch(0.985 0.004 250);
+  --bg-surface: oklch(1 0 0);
+  --bg-elevated: oklch(0.955 0.008 250);
+  --fg-primary: oklch(0.19 0.02 260);
+  --fg-secondary: oklch(0.38 0.02 255);
+  --fg-muted: oklch(0.48 0.018 255);
+  --border-subtle: oklch(0.86 0.012 255);
+  --border-strong: oklch(0.74 0.018 255);
+  --accent-primary: oklch(0.5 0.17 240);
+  --accent-secondary: oklch(0.48 0.19 270);
+  --accent-foreground: oklch(0.99 0.004 250);
+  --status-running: oklch(0.52 0.14 210);
+  --status-passed: oklch(0.48 0.15 158);
+  --status-hitl: oklch(0.55 0.16 70);
+  --status-failed: oklch(0.53 0.2 18);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-foreground: var(--fg-primary);
+  --color-secondary-foreground: var(--fg-secondary);
+  --color-muted-foreground: var(--fg-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-status-running: var(--status-running);
+  --color-status-passed: var(--status-passed);
+  --color-status-hitl: var(--status-hitl);
+  --color-status-failed: var(--status-failed);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
