@@ -161,7 +161,7 @@ jobs:
           (
             cd backend
             WORKSPACES_DIR="$WORKSPACES_TMP" LLM_MODE=CLOUD_FREE \
-              uv run uvicorn ai_factory.main:app --host 127.0.0.1 --port 8000
+              uv run uvicorn ai_factory.api.app:create_app --factory --host 127.0.0.1 --port 8000
           ) >"$API_LOG" 2>&1 &
           API_PID=$!
 
