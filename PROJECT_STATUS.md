@@ -1,7 +1,7 @@
 # Project Status — AI-AGENT-SYSTEM
 
 **Last updated:** 2026-12-31
-**Current stage:** Phase 1 complete & verified (`76/76` backend pytest, `ruff check` + `ruff format --check`, OpenAPI export + `pnpm gen:api` zero-drift, `pnpm lint`, `tsc --noEmit`, `4/4` Vitest, `next build`, and Playwright Chromium E2E smoke tests passing against both MSW and live FastAPI). Ready for Phase 2.
+**Current stage:** Phase 1 complete & verified (`77/77` backend pytest, `ruff check` + `ruff format --check`, OpenAPI export + `pnpm gen:api` zero-drift, `pnpm lint`, `tsc --noEmit`, `4/4` Vitest, `next build`, Playwright Chromium E2E smoke tests, and GitHub Actions CI including live-stack E2E). Ready for Phase 2.
 
 The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth for phase scope, owners, dependencies, and acceptance criteria. The [Phase 0.1 Stabilization Report](docs/PHASE_0_1_STABILIZATION_REPORT.md) records the complete Phase 0.1 verification evidence and sign-off.
 

@@ -197,6 +197,15 @@ async def test_problem_json_for_traversal_not_found_and_validation(tmp_path: Pat
         assert isinstance(invalid_body["errors"], list)
         assert len(invalid_body["errors"]) >= 1
 
+        # Whitespace-only name with explicit slug is rejected with 422 problem+json
+        blank_name = await client.post(
+            "/api/v1/projects",
+            json={"name": "   ", "slug": "valid-slug"},
+        )
+        assert blank_name.status_code == 422
+        assert blank_name.headers["content-type"].startswith(PROBLEM_MEDIA_TYPE)
+        assert blank_name.json()["type"].endswith("/invalid-workspace-path")
+
 
 @pytest.mark.asyncio
 async def test_access_logging_redacts_secrets_in_query(

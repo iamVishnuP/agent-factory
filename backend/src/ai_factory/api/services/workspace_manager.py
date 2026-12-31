@@ -52,6 +52,8 @@ class WorkspaceManager:
 
     def validate_and_normalize_slug(self, *, name: str, slug: str | None = None) -> str:
         """Validate user-supplied name/slug against path traversal and reserved names."""
+        if not name.strip():
+            raise InvalidWorkspaceError("Project name must not be empty or whitespace-only.")
         if _TRAVERSAL_RE.search(name):
             raise InvalidWorkspaceError(
                 "Project name must not contain path traversal or directory separator characters."

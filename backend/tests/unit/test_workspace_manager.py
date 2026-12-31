@@ -55,6 +55,7 @@ def test_slug_normalization_from_name(tmp_path: Path) -> None:
         ("Valid Name", "com1"),
         ("Valid Name", "---"),
         ("!!!", None),
+        ("   ", "valid-slug"),
     ],
 )
 def test_rejects_traversal_and_reserved_names(tmp_path: Path, name: str, slug: str | None) -> None:
