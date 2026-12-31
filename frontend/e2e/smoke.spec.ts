@@ -23,5 +23,7 @@ test("command-centre shell renders, navigates to providers, and creates a projec
   await page.getByLabel(/description/i).fill("Created by Phase 1 Playwright smoke test");
   await page.getByRole("button", { name: /create project/i }).click();
 
-  await expect(page.getByText(uniqueName)).toBeVisible();
+ await expect(
+  page.getByText(uniqueName, { exact: true })
+).toBeVisible();
 });
