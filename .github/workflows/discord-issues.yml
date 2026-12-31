@@ -1,0 +1,89 @@
+name: Discord GitHub Issues Notifications
+
+on:
+  issues:
+    types: [opened, edited, assigned, unassigned, closed, reopened, labeled, unlabeled, deleted]
+  issue_comment:
+    types: [created]
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    # issue_comment also fires for comments on pull requests; ignore those here.
+    if: ${{ github.event.issue.pull_request == null }}
+    steps:
+      - name: Send issue notification
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_ISSUES_WEBHOOK_URL }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.issue.html_url }}
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          ACTOR: ${{ github.actor }}
+          COMMENT: ${{ github.event.comment.body }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          LABEL: ${{ github.event.label.name }}
+          ASSIGNEE: ${{ github.event.assignee.login }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${WEBHOOK:-}" ]; then
+            echo "::error::DISCORD_ISSUES_WEBHOOK_URL secret is not configured."
+            exit 1
+          fi
+
+          COMMENT="${COMMENT:-}"
+          COMMENT_AUTHOR="${COMMENT_AUTHOR:-}"
+          LABEL="${LABEL:-}"
+          ASSIGNEE="${ASSIGNEE:-}"
+
+          case "$EVENT:$ACTION" in
+            issues:opened) STATUS="New issue opened" ;;
+            issues:edited) STATUS="Issue edited" ;;
+            issues:assigned) STATUS="Issue assigned" ;;
+            issues:unassigned) STATUS="Issue unassigned" ;;
+            issues:closed) STATUS="Issue closed" ;;
+            issues:reopened) STATUS="Issue reopened" ;;
+            issues:labeled) STATUS="Issue labeled" ;;
+            issues:unlabeled) STATUS="Issue unlabeled" ;;
+            issues:deleted) STATUS="Issue deleted" ;;
+            issue_comment:created) STATUS="New issue comment" ;;
+            *) STATUS="Issue update" ;;
+          esac
+
+          PAYLOAD=$(jq -n \
+            --arg status "$STATUS" \
+            --arg title "$TITLE" \
+            --arg url "$URL" \
+            --arg number "$NUMBER" \
+            --arg author "$AUTHOR" \
+            --arg actor "$ACTOR" \
+            --arg comment "$COMMENT" \
+            --arg comment_author "$COMMENT_AUTHOR" \
+            --arg label "$LABEL" \
+            --arg assignee "$ASSIGNEE" \
+            '{
+              allowed_mentions: {parse: []},
+              embeds: [{
+                title: $status,
+                description: ("**#" + $number + " — " + $title + "**"),
+                url: $url,
+                color: 15105570,
+                fields: ([
+                  {name: "Issue author", value: (if $author == "" then "N/A" else $author end), inline: true},
+                  {name: "Triggered by", value: $actor, inline: true}
+                ] + [
+                  (if $assignee != "" then {name: "Assignee", value: $assignee, inline: true} else empty end),
+                  (if $label != "" then {name: "Label", value: $label, inline: true} else empty end),
+                  (if $comment_author != "" then {name: "Comment author", value: $comment_author, inline: true} else empty end),
+                  (if $comment != "" then {name: "Comment", value: ($comment | .[0:900]), inline: false} else empty end)
+                ])
+              }]
+            }')
+
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$WEBHOOK"

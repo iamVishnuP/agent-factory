@@ -1,0 +1,160 @@
+name: Discord Pull Request Notifications
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+      - closed
+      - ready_for_review
+      - converted_to_draft
+      - review_requested
+      - labeled
+      - unlabeled
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notification to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_PR_WEBHOOK_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_ACTION: ${{ github.event.action }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.label }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          REVIEWER: ${{ github.event.review.user.login }}
+          REVIEW_STATE: ${{ github.event.review.state }}
+          REVIEW_BODY: ${{ github.event.review.body }}
+          REQUESTED_REVIEWER: ${{ github.event.requested_reviewer.login }}
+          REQUESTED_TEAM: ${{ github.event.requested_team.name }}
+          LABEL: ${{ github.event.label.name }}
+          ACTOR: ${{ github.actor }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${DISCORD_WEBHOOK_URL:-}" ]; then
+            echo "::error::DISCORD_PR_WEBHOOK_URL secret is not configured."
+            exit 1
+          fi
+
+          REQUESTED_REVIEWER="${REQUESTED_REVIEWER:-}"
+          REQUESTED_TEAM="${REQUESTED_TEAM:-}"
+          REVIEWER="${REVIEWER:-}"
+          REVIEW_STATE="${REVIEW_STATE:-}"
+          REVIEW_BODY="${REVIEW_BODY:-}"
+          MERGE_SHA="${MERGE_SHA:-}"
+          LABEL="${LABEL:-}"
+
+          DETAILS="Author: $PR_AUTHOR"
+
+          if [ "$EVENT_NAME" = "pull_request_review" ]; then
+            case "$PR_ACTION" in
+              submitted) ACTION="Pull request review submitted" ;;
+              dismissed) ACTION="Pull request review dismissed" ;;
+              edited) ACTION="Pull request review edited" ;;
+              *) ACTION="Pull request review: $PR_ACTION" ;;
+            esac
+
+            if [ "$PR_ACTION" = "dismissed" ]; then
+              REVIEW_STATE_LABEL="Dismissed"
+            else
+              case "$REVIEW_STATE" in
+                approved) REVIEW_STATE_LABEL="Approved" ;;
+                changes_requested) REVIEW_STATE_LABEL="Changes requested" ;;
+                commented) REVIEW_STATE_LABEL="Commented" ;;
+                dismissed) REVIEW_STATE_LABEL="Dismissed" ;;
+                *) REVIEW_STATE_LABEL="$REVIEW_STATE" ;;
+              esac
+            fi
+
+            DETAILS="Reviewer: $REVIEWER | Review: $REVIEW_STATE_LABEL"
+          else
+            case "$PR_ACTION" in
+              opened)
+                if [ "$PR_DRAFT" = "true" ]; then
+                  ACTION="Draft pull request opened"
+                else
+                  ACTION="Pull request opened"
+                fi
+                ;;
+              edited) ACTION="Pull request edited" ;;
+              synchronize) ACTION="Pull request updated with new commits" ;;
+              reopened) ACTION="Pull request reopened" ;;
+              ready_for_review) ACTION="Pull request marked ready for review" ;;
+              converted_to_draft) ACTION="Pull request converted to draft" ;;
+              review_requested)
+                ACTION="Pull request review requested"
+                if [ -n "$REQUESTED_REVIEWER" ]; then
+                  DETAILS="Author: $PR_AUTHOR | Reviewer: $REQUESTED_REVIEWER"
+                elif [ -n "$REQUESTED_TEAM" ]; then
+                  DETAILS="Author: $PR_AUTHOR | Team: $REQUESTED_TEAM"
+                fi
+                ;;
+              closed)
+                if [ "$MERGED" = "true" ]; then
+                  ACTION="Pull request merged"
+                  DETAILS="Author: $PR_AUTHOR | Merged by: $ACTOR"
+                else
+                  ACTION="Pull request closed without merging"
+                  DETAILS="Author: $PR_AUTHOR | Closed by: $ACTOR"
+                fi
+                ;;
+              labeled|unlabeled)
+                ACTION="Pull request $PR_ACTION"
+                DETAILS="Author: $PR_AUTHOR | Label: $LABEL"
+                ;;
+              *)
+                ACTION="Pull request: $PR_ACTION"
+                ;;
+            esac
+          fi
+
+          MERGE_URL=""
+          if [ "$MERGED" = "true" ] && [ -n "$MERGE_SHA" ]; then
+            MERGE_URL="$REPO_URL/commit/$MERGE_SHA"
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg title "$PR_TITLE" \
+            --arg url "$PR_URL" \
+            --arg action "$ACTION" \
+            --arg details "$DETAILS" \
+            --arg head "$HEAD_BRANCH" \
+            --arg base "$BASE_BRANCH" \
+            --arg review_body "$REVIEW_BODY" \
+            --arg merge_url "$MERGE_URL" \
+            '{
+              allowed_mentions: {parse: []},
+              embeds: [{
+                title: $action,
+                description: ("**" + $title + "**"),
+                url: $url,
+                color: 5793266,
+                fields: ([
+                  {name: "Details", value: $details, inline: false},
+                  {name: "Source branch", value: $head, inline: true},
+                  {name: "Target branch", value: $base, inline: true}
+                ] + [
+                  (if $merge_url != "" then {name: "Merge commit", value: $merge_url, inline: false} else empty end),
+                  (if $review_body != "" then {name: "Review", value: ($review_body | .[0:900]), inline: false} else empty end)
+                ])
+              }]
+            }')
+
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
