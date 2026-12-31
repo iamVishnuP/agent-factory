@@ -5,6 +5,12 @@ All notable changes to **AI-AGENT-SYSTEM** are documented here. This follows [Ke
 ## [Unreleased]
 
 ### Added
+- **Phase 1 — Backend API Foundation, Project Workspaces & Frontend Foundation (Both Tracks Complete):**
+  - Architecture Decision Records: `docs/adr/ADR-001-api-layering.md` and `docs/adr/ADR-002-frontend-foundation.md`.
+  - FastAPI control plane (`backend/src/ai_factory/api/`): app factory with lifespan wiring, strict CORS, `X-Request-ID` correlation + secret-redacting access logging middleware, RFC 7807 `application/problem+json` exception handlers, `/health`, `/ready`, `/api/v1/providers`, path-jailed `WorkspaceManager` with atomic `project.json` metadata, `ProjectRepository` protocol + in-memory implementation, and `/api/v1/projects` CRUD routes.
+  - Deterministic OpenAPI exporter (`scripts/export_openapi.py`) and committed `openapi.json` snapshot.
+  - Next.js App Router command-centre frontend (`frontend/`): React 19, strict TypeScript, Tailwind CSS v4 `@theme` OKLCH design tokens (dark default + light theme), shadcn/ui Radix primitives, 13-screen collapsible navigation shell wrapped in `<MotionConfig reducedMotion="user">`, `openapi-typescript` + `openapi-fetch` + TanStack Query pipeline, Projects & Provider Status screens, MSW mock handlers, Vitest + RTL tests, Playwright E2E smoke suite, and `backend/README.md` / `frontend/README.md`.
+  - GitHub Actions CI workflow (`.github/workflows/ci.yml`) running parallel backend (`ruff`, `pytest`, OpenAPI drift check) and frontend (`pnpm gen:api` drift check, `eslint`, `tsc --noEmit`, `vitest`, `next build`) jobs.
 - Created `docs/PHASE_0_1_STABILIZATION_REPORT.md` documenting all six Phase 0.1 gateway hardening changes (`2.1`–`2.6`), independent review defect remediations, full verification results (`55 passed` tests, `ruff check` and `ruff format --check` clean, live Ollama and OpenRouter structured smoke verification), and known limitations.
 - Unified `docs/DEVELOPMENT_JOURNEY.md` as the primary phased execution guide for both developers, covering completed foundations and planned Phases 1–15.
 - Consolidated canonical stack, environment, and Git guidance under `docs/reference/`.

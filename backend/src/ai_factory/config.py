@@ -112,6 +112,18 @@ class Settings(BaseSettings):
     # Logging
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
+    # API & Workspace settings (Phase 1)
+    api_host: str = Field(default="127.0.0.1", alias="API_HOST")
+    api_port: int = Field(default=8000, ge=1, le=65535, alias="API_PORT")
+    api_cors_origins: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"],
+        alias="API_CORS_ORIGINS",
+    )
+    workspaces_dir: Path = Field(
+        default_factory=lambda: Path(__file__).resolve().parents[3] / "workspaces",
+        alias="WORKSPACES_DIR",
+    )
+
     @field_validator("openrouter_fallback_models", mode="before")
     @classmethod
     def _parse_openrouter_fallback_models(cls, value: Any) -> list[str]:
@@ -131,6 +143,26 @@ class Settings(BaseSettings):
         if not isinstance(value, (list, tuple)):
             raise ValueError("OpenRouter fallback models must be a list or comma-separated string")
         return [str(model).strip() for model in value if str(model).strip()]
+
+    @field_validator("api_cors_origins", mode="before")
+    @classmethod
+    def _parse_api_cors_origins(cls, value: Any) -> list[str]:
+        if value is None or value == "":
+            return ["http://localhost:3000", "http://127.0.0.1:3000"]
+        if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                return ["http://localhost:3000", "http://127.0.0.1:3000"]
+            if stripped.startswith("["):
+                parsed = json.loads(stripped)
+                if not isinstance(parsed, list):
+                    raise ValueError("API_CORS_ORIGINS must be a JSON list")
+                value = parsed
+            else:
+                value = stripped.split(",")
+        if not isinstance(value, (list, tuple)):
+            raise ValueError("API_CORS_ORIGINS must be a list or comma-separated string")
+        return [str(origin).strip().rstrip("/") for origin in value if str(origin).strip()]
 
     @field_validator("usage_log_path", mode="before")
     @classmethod
@@ -179,6 +211,8 @@ class Settings(BaseSettings):
             "groq_max_prompt_tokens": self.groq_max_prompt_tokens,
             "openrouter_models": self.resolved_openrouter_models(),
             "usage_log_enabled": self.usage_log_path is not None,
+            "api_cors_origins": list(self.api_cors_origins),
+            "workspaces_dir": str(self.workspaces_dir),
         }
 
 

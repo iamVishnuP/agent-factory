@@ -1,7 +1,7 @@
 # Project Status — AI-AGENT-SYSTEM
 
-**Last updated:** 2026-12-29
-**Current stage:** Phase 0 and Phase 0.1 complete & verified (`55/55` pytest, `ruff check` + `ruff format --check` clean, live Ollama + OpenRouter verified; Gemini/Groq live smoke tests skipped until keys added). Ready for Phase 1 approval.
+**Last updated:** 2026-12-31
+**Current stage:** Phase 1 complete & verified (`76/76` backend pytest, `ruff check` + `ruff format --check`, OpenAPI export + `pnpm gen:api` zero-drift, `pnpm lint`, `tsc --noEmit`, `4/4` Vitest, `next build`, and Playwright Chromium E2E smoke tests passing against both MSW and live FastAPI). Ready for Phase 2.
 
 The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth for phase scope, owners, dependencies, and acceptance criteria. The [Phase 0.1 Stabilization Report](docs/PHASE_0_1_STABILIZATION_REPORT.md) records the complete Phase 0.1 verification evidence and sign-off.
 
@@ -11,7 +11,7 @@ The [Development Journey](docs/DEVELOPMENT_JOURNEY.md) is the source of truth fo
 | :--- | :--- | :--- | :--- |
 | **0** | Environment & Provider-Independent LLM Gateway | **Complete** | Isolated Python environment and provider-independent gateway foundation. |
 | **0.1** | LLM Gateway Stabilization & Two-Developer Planning | **Complete & Verified** | Concurrency and resilience hardening, usage tracking, redaction, unified journey, and verified `55/55` test & live Ollama/OpenRouter checks (`Gemini`/`Groq` live smoke skipped pending keys). |
-| **1** | Backend API and Frontend Foundation | Planned | FastAPI control plane, workspace foundation, Next.js shell, and CI. |
+| **1** | Backend API and Frontend Foundation | **Complete & Verified** | FastAPI control plane, path-jailed workspaces, Next.js command-centre shell, OpenAPI codegen, MSW/Vitest/Playwright, and GitHub Actions CI. |
 | **2** | Database Architecture & Persistence | Planned | Durable PostgreSQL persistence and contract-backed UI flows. |
 | **3** | Secure File Operations & Isolated Docker Sandbox | Planned | Jailed file tools and hardened execution. |
 | **4** | LangGraph Orchestration & Live Event Streaming | Planned | Durable graph execution, checkpoints, and live SSE workflow view. |

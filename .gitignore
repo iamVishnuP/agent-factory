@@ -17,10 +17,14 @@ build/
 .env.*.local
 !.env.example
 
-# Node / Frontend (Phase 3+)
+# Node / Frontend (Phase 1+)
 frontend/node_modules/
 frontend/.next/
 frontend/out/
+frontend/playwright-report/
+frontend/test-results/
+frontend/next-env.d.ts
+*.tsbuildinfo
 
 # Local Workspaces & Logs
 workspaces/
